@@ -11,3 +11,27 @@ CREATE TABLE IF NOT EXISTS demo_item (
     created_at TIMESTAMP(6) NOT NULL,
     updated_at TIMESTAMP(6) NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS nav_category (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(64) NOT NULL,
+    sort_order INT NOT NULL DEFAULT 0,
+    status VARCHAR(32) NOT NULL,
+    created_at TIMESTAMP(6) NOT NULL,
+    updated_at TIMESTAMP(6) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS navigation (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(128) NOT NULL,
+    description VARCHAR(512) NULL,
+    url VARCHAR(512) NOT NULL,
+    icon VARCHAR(512) NULL,
+    category_id BIGINT NOT NULL,
+    sort_order INT NOT NULL DEFAULT 0,
+    status VARCHAR(32) NOT NULL,
+    created_at TIMESTAMP(6) NOT NULL,
+    updated_at TIMESTAMP(6) NOT NULL,
+    CONSTRAINT fk_navigation_category
+        FOREIGN KEY (category_id) REFERENCES nav_category (id)
+);

@@ -1,0 +1,24 @@
+export type PublishStatus = 'ACTIVE' | 'INACTIVE'
+
+export interface NavigationLink {
+  id: number
+  name: string
+  description: string | null
+  url: string
+  icon: string | null
+  categoryId: number
+  sort: number
+  status: PublishStatus
+}
+
+export interface NavigationCategory {
+  id: number
+  name: string
+  sort: number
+  status: PublishStatus
+  links: NavigationLink[]
+}
+
+export interface NavigationTree {
+  categories: NavigationCategory[]
+}

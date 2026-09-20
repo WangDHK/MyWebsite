@@ -5,9 +5,11 @@ import com.jasper.platform.entity.DemoItemStatus;
 import com.jasper.platform.repository.DemoItemRepository;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Component
+@Order(1)
 public class DemoDataInitializer implements ApplicationRunner {
 
     private final DemoItemRepository demoItemRepository;

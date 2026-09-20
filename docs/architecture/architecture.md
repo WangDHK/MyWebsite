@@ -24,12 +24,18 @@ Browser
 - Backend follows Controller → Service → Repository → Entity
 - API boundary uses DTO records (e.g. `DemoItemResponse`)
 
-## Current vertical slice
+## Current modules
+
+### Demo smoke slice
 
 `GET /api/demo-items` returns active rows from `demo_item`.
 
-This proves the full stack path before real business modules (navigation, projects, etc.).
+### Navigation (read-only)
 
-## Explicit non-goals (Phase 1)
+- Tables: `nav_category`, `navigation`
+- API: `GET /api/navigation` → category tree with nested links
+- Frontend route: `/navigation`
 
-Redis, Nginx, Docker orchestration, auth/RBAC, GraphQL, microservices.
+## Explicit non-goals (current stage)
+
+Redis, Nginx, Docker orchestration, auth/RBAC, GraphQL, microservices, navigation write APIs.
