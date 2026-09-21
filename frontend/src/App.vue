@@ -32,6 +32,13 @@ function logout() {
             Navigation
           </RouterLink>
           <RouterLink
+            to="/projects"
+            class="text-zinc-400 transition hover:text-zinc-100"
+            exact-active-class="!text-teal-300"
+          >
+            Projects
+          </RouterLink>
+          <RouterLink
             to="/navigation/admin"
             class="text-zinc-400 transition hover:text-zinc-100"
             exact-active-class="!text-teal-300"

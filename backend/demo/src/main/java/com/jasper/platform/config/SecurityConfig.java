@@ -36,6 +36,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/demo-items").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/navigation").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/projects").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, authException) -> {

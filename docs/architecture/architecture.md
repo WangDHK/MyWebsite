@@ -57,6 +57,14 @@ Browser
 - Frontend routes: `/navigation`, `/navigation/admin` (auth), `/login`
 - Public page: client-side search by link name/description
 
+### Projects (P1 read-only)
+
+- Table: `project`
+- Public API: `GET /api/projects` → active projects ordered by sort
+- Frontend route: `/projects`
+- Seeded sample projects on first boot
+- Admin CRUD / trash planned for later slices
+
 ## Explicit non-goals (current stage)
 
 Redis, Nginx, Docker orchestration, full RBAC, GraphQL, microservices.

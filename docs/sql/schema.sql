@@ -43,3 +43,16 @@ CREATE TABLE IF NOT EXISTS admin_user (
     created_at TIMESTAMP(6) NOT NULL,
     updated_at TIMESTAMP(6) NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS project (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(128) NOT NULL,
+    summary VARCHAR(1024) NULL,
+    url VARCHAR(512) NULL,
+    repo_url VARCHAR(512) NULL,
+    cover_url VARCHAR(512) NULL,
+    sort_order INT NOT NULL DEFAULT 0,
+    status VARCHAR(32) NOT NULL,
+    created_at TIMESTAMP(6) NOT NULL,
+    updated_at TIMESTAMP(6) NOT NULL
+);

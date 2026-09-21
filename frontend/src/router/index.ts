@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/modules/home/views/HomeView.vue'
 import NavigationView from '@/modules/navigation/views/NavigationView.vue'
 import NavigationAdminView from '@/modules/navigation/views/NavigationAdminView.vue'
+import ProjectsView from '@/modules/projects/views/ProjectsView.vue'
 import LoginView from '@/modules/auth/views/LoginView.vue'
 import { isAuthenticated } from '@/modules/auth/utils/tokenStorage'
 
@@ -23,6 +24,11 @@ const router = createRouter({
       name: 'navigation-admin',
       component: NavigationAdminView,
       meta: { requiresAuth: true },
+    },
+    {
+      path: '/projects',
+      name: 'projects',
+      component: ProjectsView,
     },
     {
       path: '/login',
