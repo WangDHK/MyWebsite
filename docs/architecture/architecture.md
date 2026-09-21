@@ -144,6 +144,14 @@ Home no longer renders demo items.
 - Seeded default profile on first boot
 - Listed in `/admin` hub
 
+## Local Docker stack (O1)
+
+- Compose file: `docker-compose.yml` (repo root)
+- Services: `mysql` → `backend` → `nginx` (static `dist` + reverse proxy `/api` → backend:8080)
+- Secrets via `.env` (see `.env.example`); volume `mysql_data` persists DB
+- Ops notes: `docs/ops/docker.md`
+
 ## Explicit non-goals (current stage)
 
-Redis, Nginx, Docker orchestration, full RBAC, GraphQL, microservices.
+Redis, Kubernetes, full Docker Swarm / multi-host orchestration, full RBAC, GraphQL, microservices.
+Hosted Nginx outside Compose and HTTPS are later ops steps.

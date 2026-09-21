@@ -8,6 +8,18 @@ Long-lived personal web platform (Vue 3 + Spring Boot + MySQL).
 - JDK 17+
 - Maven (or use `mvnw.cmd`)
 - MySQL 8+
+- Docker Desktop (optional, for the Compose stack)
+
+## Docker (local stack)
+
+One-command MySQL + backend + Nginx (built frontend + `/api` proxy):
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+Open `http://localhost` — details in [`docs/ops/docker.md`](docs/ops/docker.md).
 
 ## Database setup
 

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.idea/
+.git/
+.gitignore
+*.md
+.env
+.env.local
+playwright-report/
+test-results/
+e2e/
