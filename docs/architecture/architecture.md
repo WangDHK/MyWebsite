@@ -48,7 +48,7 @@ Browser
 - Auth (JWT):
   - `POST /api/auth/login`
   - `GET /api/auth/me`
-  - Public anonymous: `GET /api/navigation`, `GET /api/projects`, `GET /api/resources`, `GET /api/shares`, `GET /api/health`, `GET /api/demo-items`
+  - Public anonymous: `GET /api/navigation`, `GET /api/projects`, `GET /api/resources`, `GET /api/shares`, `GET /api/notes`, `GET /api/health`, `GET /api/demo-items`
 - Trash / restore (JWT required):
   - `GET /api/navigation/trash`
   - `POST /api/navigation/{id}/restore` (category must be ACTIVE)
@@ -100,6 +100,15 @@ Browser
 - Fields: title, summary, url, source, sort, status
 - Frontend routes: `/share`, `/share/admin` (auth, includes trash)
 - Seeded sample shares on first boot
+
+### Notes (P1 read-only)
+
+- Table: `note`
+- Public API: `GET /api/notes` → active notes ordered by sort
+- Fields: title, summary, slug (unique), sort, status
+- Frontend route: `/notes`
+- Seeded sample notes on first boot
+- Body / detail page / admin CRUD planned for later slices
 
 ## Explicit non-goals (current stage)
 

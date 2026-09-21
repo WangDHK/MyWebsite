@@ -1,0 +1,11 @@
+package com.jasper.platform.repository;
+
+import com.jasper.platform.entity.Note;
+import com.jasper.platform.entity.PublishStatus;
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface NoteRepository extends JpaRepository<Note, Long> {
+
+    List<Note> findByStatusOrderBySortAscIdAsc(PublishStatus status);
+}

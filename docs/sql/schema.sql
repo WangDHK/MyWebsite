@@ -80,3 +80,14 @@ CREATE TABLE IF NOT EXISTS share_item (
     created_at TIMESTAMP(6) NOT NULL,
     updated_at TIMESTAMP(6) NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS note (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(128) NOT NULL,
+    summary VARCHAR(1024) NULL,
+    slug VARCHAR(128) NOT NULL UNIQUE,
+    sort_order INT NOT NULL DEFAULT 0,
+    status VARCHAR(32) NOT NULL,
+    created_at TIMESTAMP(6) NOT NULL,
+    updated_at TIMESTAMP(6) NOT NULL
+);
