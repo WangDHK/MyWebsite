@@ -46,6 +46,13 @@ function logout() {
             Resources
           </RouterLink>
           <RouterLink
+            to="/share"
+            class="text-zinc-400 transition hover:text-zinc-100"
+            exact-active-class="!text-teal-300"
+          >
+            Share
+          </RouterLink>
+          <RouterLink
             to="/navigation/admin"
             class="text-zinc-400 transition hover:text-zinc-100"
             exact-active-class="!text-teal-300"
