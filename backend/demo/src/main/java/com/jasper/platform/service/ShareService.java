@@ -56,6 +56,25 @@ public class ShareService {
         shareItemRepository.save(item);
     }
 
+    @Transactional(readOnly = true)
+    public List<ShareResponse> listInactiveShares() {
+        return shareItemRepository.findByStatusOrderBySortAscIdAsc(PublishStatus.INACTIVE).stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    @Transactional
+    public ShareResponse restoreShare(Long id) {
+        ShareItem item = shareItemRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Share not found"));
+        if (item.getStatus() != PublishStatus.INACTIVE) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Share is not in trash");
+        }
+        item.setStatus(PublishStatus.ACTIVE);
+        ShareItem saved = shareItemRepository.save(item);
+        return toResponse(saved);
+    }
+
     private void applyWriteRequest(ShareItem item, ShareWriteRequest request) {
         item.setTitle(request.title().trim());
         item.setSummary(blankToNull(request.summary()));

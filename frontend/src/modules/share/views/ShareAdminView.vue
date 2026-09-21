@@ -5,12 +5,16 @@ import {
   createShare,
   deleteShare,
   fetchShares,
+  fetchTrashedShares,
+  restoreShare,
   updateShare,
 } from '@/modules/share/services/shareService'
 import type { ShareItem, ShareWritePayload } from '@/modules/share/types/share'
 
 const shares = ref<ShareItem[]>([])
+const trashedShares = ref<ShareItem[]>([])
 const loading = ref(false)
+const trashLoading = ref(false)
 const saving = ref(false)
 const error = ref<string | null>(null)
 const formError = ref<string | null>(null)
@@ -43,6 +47,22 @@ async function loadShares() {
   } finally {
     loading.value = false
   }
+}
+
+async function loadTrash() {
+  trashLoading.value = true
+  try {
+    trashedShares.value = await fetchTrashedShares()
+  } catch (e) {
+    error.value = axiosMessage(e, '加载回收站失败')
+    trashedShares.value = []
+  } finally {
+    trashLoading.value = false
+  }
+}
+
+async function refreshAll() {
+  await Promise.all([loadShares(), loadTrash()])
 }
 
 function resetForm() {
@@ -91,7 +111,7 @@ async function submitForm() {
       await updateShare(editingId.value, payload)
     }
     resetForm()
-    await loadShares()
+    await refreshAll()
   } catch (e) {
     formError.value = axiosMessage(e, '保存失败')
   } finally {
@@ -100,7 +120,7 @@ async function submitForm() {
 }
 
 async function removeShare(item: ShareItem) {
-  const confirmed = window.confirm(`确认软删除「${item.title}」？公开页将不再显示。`)
+  const confirmed = window.confirm(`确认软删除「${item.title}」？可在回收站恢复。`)
   if (!confirmed) {
     return
   }
@@ -109,14 +129,23 @@ async function removeShare(item: ShareItem) {
     if (editingId.value === item.id) {
       resetForm()
     }
-    await loadShares()
+    await refreshAll()
   } catch (e) {
     error.value = axiosMessage(e, '删除失败')
   }
 }
 
+async function restoreShareItem(item: ShareItem) {
+  try {
+    await restoreShare(item.id)
+    await refreshAll()
+  } catch (e) {
+    error.value = axiosMessage(e, '恢复失败')
+  }
+}
+
 onMounted(() => {
-  void loadShares()
+  void refreshAll()
 })
 </script>
 
@@ -127,7 +156,7 @@ onMounted(() => {
         <p class="mb-2 text-sm tracking-wide text-teal-300/80">Share Admin</p>
         <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">分享管理</h1>
         <p class="mt-2 max-w-xl text-sm text-zinc-400">
-          分享 CRUD。写接口需 JWT；删除为软删除（INACTIVE），公开列表只显示 ACTIVE。
+          分享 CRUD。写接口需 JWT；删除进回收站，可恢复。公开列表只显示 ACTIVE。
         </p>
       </div>
       <RouterLink to="/share" class="text-sm text-teal-300 hover:underline">
@@ -270,5 +299,56 @@ onMounted(() => {
         </tbody>
       </table>
     </div>
+
+    <section class="mt-12">
+      <h2 class="mb-4 text-xl font-medium text-zinc-100">回收站</h2>
+      <p class="mb-4 text-sm text-zinc-500">软删除的分享会出现在这里，恢复后重新出现在公开列表。</p>
+
+      <div
+        v-if="trashLoading"
+        class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
+      >
+        回收站加载中…
+      </div>
+
+      <div v-else class="overflow-x-auto rounded-lg border border-white/10">
+        <table class="min-w-full text-left text-sm">
+          <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+            <tr>
+              <th class="px-3 py-3 font-medium">标题</th>
+              <th class="px-3 py-3 font-medium">来源</th>
+              <th class="px-3 py-3 font-medium">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="item in trashedShares"
+              :key="item.id"
+              class="border-b border-white/5 text-zinc-200"
+            >
+              <td class="px-3 py-3">
+                <div class="font-medium text-zinc-100">{{ item.title }}</div>
+                <div class="mt-1 max-w-md truncate text-xs text-zinc-500">
+                  {{ item.url || item.summary || '暂无链接' }}
+                </div>
+              </td>
+              <td class="px-3 py-3 text-zinc-400">{{ item.source || '—' }}</td>
+              <td class="px-3 py-3">
+                <button
+                  class="text-teal-300 hover:underline"
+                  type="button"
+                  @click="restoreShareItem(item)"
+                >
+                  恢复
+                </button>
+              </td>
+            </tr>
+            <tr v-if="trashedShares.length === 0">
+              <td colspan="3" class="px-3 py-6 text-center text-zinc-500">暂无已删除分享</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </section>
 </template>

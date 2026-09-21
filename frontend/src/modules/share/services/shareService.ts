@@ -24,3 +24,13 @@ export async function updateShare(id: number, payload: ShareWritePayload): Promi
 export async function deleteShare(id: number): Promise<void> {
   await http.delete(`/shares/${id}`)
 }
+
+export async function fetchTrashedShares(): Promise<ShareItem[]> {
+  const { data } = await http.get<ShareItem[]>('/shares/trash')
+  return data
+}
+
+export async function restoreShare(id: number): Promise<ShareItem> {
+  const { data } = await http.post<ShareItem>(`/shares/${id}/restore`)
+  return data
+}

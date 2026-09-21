@@ -86,7 +86,7 @@ Browser
 - Frontend routes: `/resources`, `/resources/admin` (auth, includes trash)
 - Seeded sample resources on first boot
 
-### Share (P2 admin CRUD + soft delete)
+### Share (P3 trash / restore)
 
 - Table: `share_item` (entity `ShareItem`)
 - Public API: `GET /api/shares` → active shares ordered by sort
@@ -95,10 +95,11 @@ Browser
   - `POST /api/shares`
   - `PUT /api/shares/{id}`
   - `DELETE /api/shares/{id}` → soft delete (`INACTIVE`)
+  - `GET /api/shares/trash`
+  - `POST /api/shares/{id}/restore`
 - Fields: title, summary, url, source, sort, status
-- Frontend routes: `/share`, `/share/admin` (auth)
+- Frontend routes: `/share`, `/share/admin` (auth, includes trash)
 - Seeded sample shares on first boot
-- Trash / restore planned for a later slice
 
 ## Explicit non-goals (current stage)
 

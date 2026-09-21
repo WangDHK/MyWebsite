@@ -31,6 +31,16 @@ public class ShareController {
         return shareService.listActiveShares();
     }
 
+    @GetMapping("/trash")
+    public List<ShareResponse> listTrashedShares() {
+        return shareService.listInactiveShares();
+    }
+
+    @PostMapping("/{id}/restore")
+    public ShareResponse restoreShare(@PathVariable Long id) {
+        return shareService.restoreShare(id);
+    }
+
     @GetMapping("/{id}")
     public ShareResponse getShare(@PathVariable Long id) {
         return shareService.getActiveShare(id);
