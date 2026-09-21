@@ -2,10 +2,12 @@
 
 Bring up MySQL + Spring Boot + Nginx (Vue `dist` + `/api` reverse proxy) with one command.
 
+For IDE ports, proxy issues, and diagnosis, also read [local-setup.md](./local-setup.md).
+
 ## Prerequisites
 
 - Docker Desktop (or Docker Engine + Compose plugin)
-- Free host port for HTTP (default `80`; override with `HTTP_PORT`)
+- Free host port for HTTP (default **8088**; override with `HTTP_PORT`)
 
 ## Quick start
 
@@ -16,13 +18,15 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Open `http://localhost` (or `http://localhost:$HTTP_PORT`).
+Open **http://127.0.0.1:8088** (recommended) or `http://localhost:8088`.
+
+If the browser refuses `localhost` but `127.0.0.1` works, bypass your system proxy for local addresses — see [local-setup.md](./local-setup.md#proxy--localhost-refused-common-on-windows).
 
 Checks:
 
 ```bash
-curl http://localhost/api/health
-curl http://localhost/api/navigation
+curl http://127.0.0.1:8088/api/health
+curl http://127.0.0.1:8088/api/navigation
 ```
 
 Logs:
@@ -51,7 +55,7 @@ docker compose down -v
 |---------|------|--------|
 | `mysql` | MySQL 8.4 | Internal network only; named volume `mysql_data` |
 | `backend` | Spring Boot jar | Waits until MySQL is healthy |
-| `nginx` | Static UI + `/api` proxy | Published as `${HTTP_PORT}:80` |
+| `nginx` | Static UI + `/api` proxy | Published as `${HTTP_PORT}:80` (host default 8088) |
 
 ## Local IDE vs Docker
 
@@ -65,9 +69,14 @@ Do not point both a local backend and the Compose backend at the same published 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
 | Backend restarts, DB connection errors | MySQL not ready | Compose already waits on healthcheck; check `docker compose logs mysql` |
-| `bind: address already in use` on 80 | Host port taken | Set `HTTP_PORT=8088` in `.env` |
+| `bind: address already in use` | Host port taken | Set another `HTTP_PORT` in `.env` |
 | Site loads, `/api/*` is 502 | Backend still starting | Wait / `docker compose logs backend` |
 | Login fails after recreate | Volume wiped or admin password changed | Use `.env` values; re-seed happens on empty DB |
+| Browser refuses `localhost`, curl to `127.0.0.1` OK | System proxy (Clash etc.) | Bypass localhost / use `127.0.0.1` — [local-setup.md](./local-setup.md) |
+
+## Backup
+
+See [backup.md](./backup.md) and `scripts/backup-mysql.ps1`.
 
 ## Security notes (local)
 

@@ -149,8 +149,9 @@ Home no longer renders demo items.
 - Compose file: `docker-compose.yml` (repo root)
 - Services: `mysql` → `backend` → `nginx` (static `dist` + reverse proxy `/api` → backend:8080)
 - Secrets via `.env` (see `.env.example`); volume `mysql_data` persists DB
-- Ops notes: `docs/ops/docker.md`
-
+- Default published HTTP port: **8088** (`HTTP_PORT`)
+- Ops notes: `docs/ops/` (`local-setup.md`, `docker.md`, `backup.md`)
+- Backup helper: `scripts/backup-mysql.ps1`
 ## Explicit non-goals (current stage)
 
 Redis, Kubernetes, full Docker Swarm / multi-host orchestration, full RBAC, GraphQL, microservices.

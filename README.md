@@ -19,7 +19,13 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Open `http://localhost` — details in [`docs/ops/docker.md`](docs/ops/docker.md).
+Open **http://127.0.0.1:8088** (default `HTTP_PORT`).
+
+Ops docs:
+
+- [`docs/ops/local-setup.md`](docs/ops/local-setup.md) — IDE vs Docker, proxy troubleshooting  
+- [`docs/ops/docker.md`](docs/ops/docker.md) — Compose details  
+- [`docs/ops/backup.md`](docs/ops/backup.md) — MySQL dump / restore  
 
 ## Database setup
 
