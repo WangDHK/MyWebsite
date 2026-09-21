@@ -57,13 +57,18 @@ Browser
 - Frontend routes: `/navigation`, `/navigation/admin` (auth), `/login`
 - Public page: client-side search by link name/description
 
-### Projects (P1 read-only)
+### Projects (P2 admin CRUD + soft delete)
 
 - Table: `project`
 - Public API: `GET /api/projects` → active projects ordered by sort
-- Frontend route: `/projects`
+- Admin APIs (JWT required):
+  - `GET /api/projects/{id}`
+  - `POST /api/projects`
+  - `PUT /api/projects/{id}`
+  - `DELETE /api/projects/{id}` → soft delete (`INACTIVE`)
+- Frontend routes: `/projects`, `/projects/admin` (auth)
 - Seeded sample projects on first boot
-- Admin CRUD / trash planned for later slices
+- Trash / restore planned for a later slice
 
 ## Explicit non-goals (current stage)
 

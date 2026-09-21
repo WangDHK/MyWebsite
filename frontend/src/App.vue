@@ -43,7 +43,14 @@ function logout() {
             class="text-zinc-400 transition hover:text-zinc-100"
             exact-active-class="!text-teal-300"
           >
-            Admin
+            Nav Admin
+          </RouterLink>
+          <RouterLink
+            to="/projects/admin"
+            class="text-zinc-400 transition hover:text-zinc-100"
+            exact-active-class="!text-teal-300"
+          >
+            Proj Admin
           </RouterLink>
           <RouterLink
             v-if="!authStore.isLoggedIn"

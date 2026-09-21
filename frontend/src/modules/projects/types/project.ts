@@ -12,3 +12,12 @@ export interface ProjectItem {
   createdAt: string
   updatedAt: string
 }
+
+export interface ProjectWritePayload {
+  title: string
+  summary: string | null
+  url: string | null
+  repoUrl: string | null
+  coverUrl: string | null
+  sort: number
+}
