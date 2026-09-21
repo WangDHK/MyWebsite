@@ -27,3 +27,13 @@ export async function updateProject(
 export async function deleteProject(id: number): Promise<void> {
   await http.delete(`/projects/${id}`)
 }
+
+export async function fetchTrashedProjects(): Promise<ProjectItem[]> {
+  const { data } = await http.get<ProjectItem[]>('/projects/trash')
+  return data
+}
+
+export async function restoreProject(id: number): Promise<ProjectItem> {
+  const { data } = await http.post<ProjectItem>(`/projects/${id}/restore`)
+  return data
+}

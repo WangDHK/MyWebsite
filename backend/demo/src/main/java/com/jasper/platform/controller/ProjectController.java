@@ -31,6 +31,16 @@ public class ProjectController {
         return projectService.listActiveProjects();
     }
 
+    @GetMapping("/trash")
+    public List<ProjectResponse> listTrashedProjects() {
+        return projectService.listInactiveProjects();
+    }
+
+    @PostMapping("/{id}/restore")
+    public ProjectResponse restoreProject(@PathVariable Long id) {
+        return projectService.restoreProject(id);
+    }
+
     @GetMapping("/{id}")
     public ProjectResponse getProject(@PathVariable Long id) {
         return projectService.getActiveProject(id);

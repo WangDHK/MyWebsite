@@ -5,12 +5,16 @@ import {
   createProject,
   deleteProject,
   fetchProjects,
+  fetchTrashedProjects,
+  restoreProject,
   updateProject,
 } from '@/modules/projects/services/projectService'
 import type { ProjectItem, ProjectWritePayload } from '@/modules/projects/types/project'
 
 const projects = ref<ProjectItem[]>([])
+const trashedProjects = ref<ProjectItem[]>([])
 const loading = ref(false)
+const trashLoading = ref(false)
 const saving = ref(false)
 const error = ref<string | null>(null)
 const formError = ref<string | null>(null)
@@ -44,6 +48,22 @@ async function loadProjects() {
   } finally {
     loading.value = false
   }
+}
+
+async function loadTrash() {
+  trashLoading.value = true
+  try {
+    trashedProjects.value = await fetchTrashedProjects()
+  } catch (e) {
+    error.value = axiosMessage(e, '加载回收站失败')
+    trashedProjects.value = []
+  } finally {
+    trashLoading.value = false
+  }
+}
+
+async function refreshAll() {
+  await Promise.all([loadProjects(), loadTrash()])
 }
 
 function resetForm() {
@@ -95,7 +115,7 @@ async function submitForm() {
       await updateProject(editingId.value, payload)
     }
     resetForm()
-    await loadProjects()
+    await refreshAll()
   } catch (e) {
     formError.value = axiosMessage(e, '保存失败')
   } finally {
@@ -104,7 +124,7 @@ async function submitForm() {
 }
 
 async function removeProject(project: ProjectItem) {
-  const confirmed = window.confirm(`确认软删除「${project.title}」？公开页将不再显示。`)
+  const confirmed = window.confirm(`确认软删除「${project.title}」？可在回收站恢复。`)
   if (!confirmed) {
     return
   }
@@ -113,14 +133,23 @@ async function removeProject(project: ProjectItem) {
     if (editingId.value === project.id) {
       resetForm()
     }
-    await loadProjects()
+    await refreshAll()
   } catch (e) {
     error.value = axiosMessage(e, '删除失败')
   }
 }
 
+async function restoreProjectItem(project: ProjectItem) {
+  try {
+    await restoreProject(project.id)
+    await refreshAll()
+  } catch (e) {
+    error.value = axiosMessage(e, '恢复失败')
+  }
+}
+
 onMounted(() => {
-  void loadProjects()
+  void refreshAll()
 })
 </script>
 
@@ -131,7 +160,7 @@ onMounted(() => {
         <p class="mb-2 text-sm tracking-wide text-teal-300/80">Projects Admin</p>
         <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">项目管理</h1>
         <p class="mt-2 max-w-xl text-sm text-zinc-400">
-          项目 CRUD。写接口需 JWT；删除为软删除（INACTIVE），公开列表只显示 ACTIVE。
+          项目 CRUD。写接口需 JWT；删除进回收站，可恢复。公开列表只显示 ACTIVE。
         </p>
       </div>
       <RouterLink to="/projects" class="text-sm text-teal-300 hover:underline">
@@ -303,5 +332,56 @@ onMounted(() => {
         </tbody>
       </table>
     </div>
+
+    <section class="mt-12">
+      <h2 class="mb-4 text-xl font-medium text-zinc-100">回收站</h2>
+      <p class="mb-4 text-sm text-zinc-500">软删除的项目会出现在这里，恢复后重新出现在公开列表。</p>
+
+      <div
+        v-if="trashLoading"
+        class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
+      >
+        回收站加载中…
+      </div>
+
+      <div v-else class="overflow-x-auto rounded-lg border border-white/10">
+        <table class="min-w-full text-left text-sm">
+          <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+            <tr>
+              <th class="px-3 py-3 font-medium">标题</th>
+              <th class="px-3 py-3 font-medium">排序</th>
+              <th class="px-3 py-3 font-medium">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="project in trashedProjects"
+              :key="project.id"
+              class="border-b border-white/5 text-zinc-200"
+            >
+              <td class="px-3 py-3">
+                <div class="font-medium text-zinc-100">{{ project.title }}</div>
+                <div class="mt-1 max-w-md truncate text-xs text-zinc-500">
+                  {{ project.summary || '暂无简介' }}
+                </div>
+              </td>
+              <td class="px-3 py-3 text-zinc-400">{{ project.sort }}</td>
+              <td class="px-3 py-3">
+                <button
+                  class="text-teal-300 hover:underline"
+                  type="button"
+                  @click="restoreProjectItem(project)"
+                >
+                  恢复
+                </button>
+              </td>
+            </tr>
+            <tr v-if="trashedProjects.length === 0">
+              <td colspan="3" class="px-3 py-6 text-center text-zinc-500">暂无已删除项目</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </section>
 </template>

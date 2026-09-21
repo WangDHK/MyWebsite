@@ -56,6 +56,25 @@ public class ProjectService {
         projectRepository.save(project);
     }
 
+    @Transactional(readOnly = true)
+    public List<ProjectResponse> listInactiveProjects() {
+        return projectRepository.findByStatusOrderBySortAscIdAsc(PublishStatus.INACTIVE).stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    @Transactional
+    public ProjectResponse restoreProject(Long id) {
+        Project project = projectRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Project not found"));
+        if (project.getStatus() != PublishStatus.INACTIVE) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Project is not in trash");
+        }
+        project.setStatus(PublishStatus.ACTIVE);
+        Project saved = projectRepository.save(project);
+        return toResponse(saved);
+    }
+
     private void applyWriteRequest(Project project, ProjectWriteRequest request) {
         project.setTitle(request.title().trim());
         project.setSummary(blankToNull(request.summary()));
