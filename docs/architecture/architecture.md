@@ -34,13 +34,19 @@ Browser
 
 - Tables: `nav_category`, `navigation`
 - Public API: `GET /api/navigation` → category tree with nested active links
-- Write API (no auth yet):
+- Link write API (no auth yet):
   - `GET /api/navigation/{id}`
   - `POST /api/navigation`
   - `PUT /api/navigation/{id}`
   - `DELETE /api/navigation/{id}` (soft delete → `INACTIVE`)
+- Category write API (no auth yet):
+  - `GET /api/nav-categories`
+  - `GET /api/nav-categories/{id}`
+  - `POST /api/nav-categories`
+  - `PUT /api/nav-categories/{id}`
+  - `DELETE /api/nav-categories/{id}` (soft delete; blocked if active links remain)
 - Frontend routes: `/navigation`, `/navigation/admin`
 
 ## Explicit non-goals (current stage)
 
-Redis, Nginx, Docker orchestration, auth/RBAC, GraphQL, microservices, category write APIs.
+Redis, Nginx, Docker orchestration, auth/RBAC, GraphQL, microservices.

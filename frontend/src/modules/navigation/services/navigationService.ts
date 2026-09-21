@@ -1,5 +1,7 @@
 import http from '@/services/http'
 import type {
+  NavCategoryItem,
+  NavCategoryWritePayload,
   NavigationLink,
   NavigationTree,
   NavigationWritePayload,
@@ -32,4 +34,28 @@ export async function updateNavigationLink(
 
 export async function deleteNavigationLink(id: number): Promise<void> {
   await http.delete(`/navigation/${id}`)
+}
+
+export async function fetchNavCategories(): Promise<NavCategoryItem[]> {
+  const { data } = await http.get<NavCategoryItem[]>('/nav-categories')
+  return data
+}
+
+export async function createNavCategory(
+  payload: NavCategoryWritePayload,
+): Promise<NavCategoryItem> {
+  const { data } = await http.post<NavCategoryItem>('/nav-categories', payload)
+  return data
+}
+
+export async function updateNavCategory(
+  id: number,
+  payload: NavCategoryWritePayload,
+): Promise<NavCategoryItem> {
+  const { data } = await http.put<NavCategoryItem>(`/nav-categories/${id}`, payload)
+  return data
+}
+
+export async function deleteNavCategory(id: number): Promise<void> {
+  await http.delete(`/nav-categories/${id}`)
 }

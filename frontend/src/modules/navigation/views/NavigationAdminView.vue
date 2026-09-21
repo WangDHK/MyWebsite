@@ -2,9 +2,12 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import axios from 'axios'
 import {
+  createNavCategory,
   createNavigationLink,
+  deleteNavCategory,
   deleteNavigationLink,
   fetchNavigationTree,
+  updateNavCategory,
   updateNavigationLink,
 } from '@/modules/navigation/services/navigationService'
 import type {
@@ -15,17 +18,25 @@ import type {
 
 const categories = ref<NavigationCategory[]>([])
 const loading = ref(false)
-const saving = ref(false)
+const savingLink = ref(false)
+const savingCategory = ref(false)
 const error = ref<string | null>(null)
-const formError = ref<string | null>(null)
-const editingId = ref<number | null>(null)
+const linkFormError = ref<string | null>(null)
+const categoryFormError = ref<string | null>(null)
+const editingLinkId = ref<number | null>(null)
+const editingCategoryId = ref<number | null>(null)
 
-const form = reactive({
+const linkForm = reactive({
   name: '',
   description: '',
   url: '',
   icon: '',
   categoryId: 0,
+  sort: 1,
+})
+
+const categoryForm = reactive({
+  name: '',
   sort: 1,
 })
 
@@ -39,82 +50,126 @@ const flatLinks = computed(() => {
   return rows.sort((a, b) => a.categoryId - b.categoryId || a.sort - b.sort || a.id - b.id)
 })
 
+function axiosMessage(e: unknown, fallback: string): string {
+  if (axios.isAxiosError(e)) {
+    const message = (e.response?.data as { message?: string } | undefined)?.message
+    return message ?? e.message
+  }
+  return e instanceof Error ? e.message : fallback
+}
+
 async function loadTree() {
   loading.value = true
   error.value = null
   try {
     const tree = await fetchNavigationTree()
     categories.value = tree.categories
-    if (form.categoryId === 0 && tree.categories[0]) {
-      form.categoryId = tree.categories[0].id
+    if (linkForm.categoryId === 0 && tree.categories[0]) {
+      linkForm.categoryId = tree.categories[0].id
     }
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Failed to load navigation'
+    error.value = axiosMessage(e, 'Failed to load navigation')
     categories.value = []
   } finally {
     loading.value = false
   }
 }
 
-function resetForm() {
-  editingId.value = null
-  form.name = ''
-  form.description = ''
-  form.url = ''
-  form.icon = ''
-  form.categoryId = categories.value[0]?.id ?? 0
-  form.sort = 1
-  formError.value = null
+function resetLinkForm() {
+  editingLinkId.value = null
+  linkForm.name = ''
+  linkForm.description = ''
+  linkForm.url = ''
+  linkForm.icon = ''
+  linkForm.categoryId = categories.value[0]?.id ?? 0
+  linkForm.sort = 1
+  linkFormError.value = null
 }
 
-function startEdit(link: NavigationLink) {
-  editingId.value = link.id
-  form.name = link.name
-  form.description = link.description ?? ''
-  form.url = link.url
-  form.icon = link.icon ?? ''
-  form.categoryId = link.categoryId
-  form.sort = link.sort
-  formError.value = null
+function resetCategoryForm() {
+  editingCategoryId.value = null
+  categoryForm.name = ''
+  categoryForm.sort = 1
+  categoryFormError.value = null
 }
 
-function toPayload(): NavigationWritePayload {
+function startEditLink(link: NavigationLink) {
+  editingLinkId.value = link.id
+  linkForm.name = link.name
+  linkForm.description = link.description ?? ''
+  linkForm.url = link.url
+  linkForm.icon = link.icon ?? ''
+  linkForm.categoryId = link.categoryId
+  linkForm.sort = link.sort
+  linkFormError.value = null
+}
+
+function startEditCategory(category: NavigationCategory) {
+  editingCategoryId.value = category.id
+  categoryForm.name = category.name
+  categoryForm.sort = category.sort
+  categoryFormError.value = null
+}
+
+function toLinkPayload(): NavigationWritePayload {
   return {
-    name: form.name.trim(),
-    description: form.description.trim() || null,
-    url: form.url.trim(),
-    icon: form.icon.trim() || null,
-    categoryId: form.categoryId,
-    sort: form.sort,
+    name: linkForm.name.trim(),
+    description: linkForm.description.trim() || null,
+    url: linkForm.url.trim(),
+    icon: linkForm.icon.trim() || null,
+    categoryId: linkForm.categoryId,
+    sort: linkForm.sort,
   }
 }
 
-async function submitForm() {
-  formError.value = null
-  if (!form.name.trim() || !form.url.trim() || !form.categoryId) {
-    formError.value = '名称、URL、分类为必填项'
+async function submitLinkForm() {
+  linkFormError.value = null
+  if (!linkForm.name.trim() || !linkForm.url.trim() || !linkForm.categoryId) {
+    linkFormError.value = '名称、URL、分类为必填项'
     return
   }
 
-  saving.value = true
+  savingLink.value = true
   try {
-    const payload = toPayload()
-    if (editingId.value == null) {
+    const payload = toLinkPayload()
+    if (editingLinkId.value == null) {
       await createNavigationLink(payload)
     } else {
-      await updateNavigationLink(editingId.value, payload)
+      await updateNavigationLink(editingLinkId.value, payload)
     }
-    resetForm()
+    resetLinkForm()
     await loadTree()
   } catch (e) {
-    if (axios.isAxiosError(e)) {
-      const message = (e.response?.data as { message?: string } | undefined)?.message
-      formError.value = message ?? e.message
-    } else {
-      formError.value = e instanceof Error ? e.message : '保存失败'
-    }
+    linkFormError.value = axiosMessage(e, '保存失败')
   } finally {
-    saving.value = false
+    savingLink.value = false
+  }
+}
+
+async function submitCategoryForm() {
+  categoryFormError.value = null
+  if (!categoryForm.name.trim()) {
+    categoryFormError.value = '分类名称为必填项'
+    return
+  }
+
+  savingCategory.value = true
+  try {
+    const payload = {
+      name: categoryForm.name.trim(),
+      sort: categoryForm.sort,
+    }
+    if (editingCategoryId.value == null) {
+      await createNavCategory(payload)
+    } else {
+      await updateNavCategory(editingCategoryId.value, payload)
+    }
+    resetCategoryForm()
+    await loadTree()
+  } catch (e) {
+    categoryFormError.value = axiosMessage(e, '保存分类失败')
+  } finally {
+    savingCategory.value = false
   }
 }
 
@@ -125,12 +180,33 @@ async function removeLink(link: NavigationLink) {
   }
   try {
     await deleteNavigationLink(link.id)
-    if (editingId.value === link.id) {
-      resetForm()
+    if (editingLinkId.value === link.id) {
+      resetLinkForm()
     }
     await loadTree()
   } catch (e) {
-    error.value = e instanceof Error ? e.message : '删除失败'
+    error.value = axiosMessage(e, '删除失败')
+  }
+}
+
+async function removeCategory(category: NavigationCategory) {
+  const confirmed = window.confirm(
+    `确认软删除分类「${category.name}」？若仍有活跃链接将失败。`,
+  )
+  if (!confirmed) {
+    return
+  }
+  try {
+    await deleteNavCategory(category.id)
+    if (editingCategoryId.value === category.id) {
+      resetCategoryForm()
+    }
+    await loadTree()
+    if (linkForm.categoryId === category.id) {
+      linkForm.categoryId = categories.value[0]?.id ?? 0
+    }
+  } catch (e) {
+    error.value = axiosMessage(e, '删除分类失败')
   }
 }
 
@@ -144,9 +220,9 @@ onMounted(() => {
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
         <p class="mb-2 text-sm tracking-wide text-teal-300/80">Navigation Admin</p>
-        <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">链接管理</h1>
+        <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">导航管理</h1>
         <p class="mt-2 max-w-xl text-sm text-zinc-400">
-          对本机开放的 CRUD（暂无登录）。删除为软删除：status 变为 INACTIVE。
+          分类与链接 CRUD（暂无登录）。删除均为软删除；有活跃链接时不能删分类。
         </p>
       </div>
       <RouterLink to="/navigation" class="text-sm text-teal-300 hover:underline">
@@ -161,134 +237,242 @@ onMounted(() => {
       {{ error }}
     </div>
 
-    <form
-      class="mb-10 space-y-4 rounded-lg border border-white/10 bg-zinc-900/50 p-4"
-      @submit.prevent="submitForm"
-    >
-      <h2 class="text-lg font-medium text-zinc-100">
-        {{ editingId == null ? '新增链接' : `编辑链接 #${editingId}` }}
-      </h2>
+    <!-- Categories -->
+    <section class="mb-12">
+      <h2 class="mb-4 text-xl font-medium text-zinc-100">分类</h2>
 
-      <div class="grid gap-4 sm:grid-cols-2">
-        <label class="block text-sm text-zinc-300">
-          名称 *
-          <input
-            v-model="form.name"
-            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
-            required
-          />
-        </label>
-        <label class="block text-sm text-zinc-300">
-          URL *
-          <input
-            v-model="form.url"
-            type="url"
-            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
-            required
-          />
-        </label>
-        <label class="block text-sm text-zinc-300 sm:col-span-2">
-          简介
-          <input
-            v-model="form.description"
-            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
-          />
-        </label>
-        <label class="block text-sm text-zinc-300">
-          分类 *
-          <select
-            v-model.number="form.categoryId"
-            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
-            required
+      <form
+        class="mb-6 space-y-4 rounded-lg border border-white/10 bg-zinc-900/50 p-4"
+        @submit.prevent="submitCategoryForm"
+      >
+        <h3 class="text-sm font-medium text-zinc-300">
+          {{ editingCategoryId == null ? '新增分类' : `编辑分类 #${editingCategoryId}` }}
+        </h3>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm text-zinc-300">
+            名称 *
+            <input
+              v-model="categoryForm.name"
+              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+              required
+            />
+          </label>
+          <label class="block text-sm text-zinc-300">
+            排序
+            <input
+              v-model.number="categoryForm.sort"
+              type="number"
+              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+            />
+          </label>
+        </div>
+        <p v-if="categoryFormError" class="text-sm text-rose-300">{{ categoryFormError }}</p>
+        <div class="flex flex-wrap gap-3">
+          <button
+            type="submit"
+            class="rounded-md bg-teal-400 px-4 py-2 text-sm font-medium text-zinc-950 disabled:opacity-60"
+            :disabled="savingCategory"
           >
-            <option v-for="category in categories" :key="category.id" :value="category.id">
-              {{ category.name }}
-            </option>
-          </select>
-        </label>
-        <label class="block text-sm text-zinc-300">
-          排序
-          <input
-            v-model.number="form.sort"
-            type="number"
-            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
-          />
-        </label>
-        <label class="block text-sm text-zinc-300 sm:col-span-2">
-          图标 URL（可选）
-          <input
-            v-model="form.icon"
-            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
-          />
-        </label>
+            {{ savingCategory ? '保存中…' : editingCategoryId == null ? '创建分类' : '更新分类' }}
+          </button>
+          <button
+            v-if="editingCategoryId != null"
+            type="button"
+            class="rounded-md border border-white/15 px-4 py-2 text-sm text-zinc-300"
+            @click="resetCategoryForm"
+          >
+            取消编辑
+          </button>
+        </div>
+      </form>
+
+      <div class="overflow-x-auto rounded-lg border border-white/10">
+        <table class="min-w-full text-left text-sm">
+          <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+            <tr>
+              <th class="px-3 py-3 font-medium">名称</th>
+              <th class="px-3 py-3 font-medium">排序</th>
+              <th class="px-3 py-3 font-medium">链接数</th>
+              <th class="px-3 py-3 font-medium">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="category in categories"
+              :key="category.id"
+              class="border-b border-white/5 text-zinc-200"
+            >
+              <td class="px-3 py-3 font-medium text-zinc-100">{{ category.name }}</td>
+              <td class="px-3 py-3 text-zinc-400">{{ category.sort }}</td>
+              <td class="px-3 py-3 text-zinc-400">{{ category.links.length }}</td>
+              <td class="px-3 py-3">
+                <div class="flex gap-3">
+                  <button
+                    class="text-teal-300 hover:underline"
+                    type="button"
+                    @click="startEditCategory(category)"
+                  >
+                    编辑
+                  </button>
+                  <button
+                    class="text-rose-300 hover:underline"
+                    type="button"
+                    @click="removeCategory(category)"
+                  >
+                    删除
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr v-if="!loading && categories.length === 0">
+              <td colspan="4" class="px-3 py-8 text-center text-zinc-500">暂无分类</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Links -->
+    <section>
+      <h2 class="mb-4 text-xl font-medium text-zinc-100">链接</h2>
+
+      <form
+        class="mb-6 space-y-4 rounded-lg border border-white/10 bg-zinc-900/50 p-4"
+        @submit.prevent="submitLinkForm"
+      >
+        <h3 class="text-sm font-medium text-zinc-300">
+          {{ editingLinkId == null ? '新增链接' : `编辑链接 #${editingLinkId}` }}
+        </h3>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm text-zinc-300">
+            名称 *
+            <input
+              v-model="linkForm.name"
+              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+              required
+            />
+          </label>
+          <label class="block text-sm text-zinc-300">
+            URL *
+            <input
+              v-model="linkForm.url"
+              type="url"
+              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+              required
+            />
+          </label>
+          <label class="block text-sm text-zinc-300 sm:col-span-2">
+            简介
+            <input
+              v-model="linkForm.description"
+              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+            />
+          </label>
+          <label class="block text-sm text-zinc-300">
+            分类 *
+            <select
+              v-model.number="linkForm.categoryId"
+              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+              required
+            >
+              <option v-for="category in categories" :key="category.id" :value="category.id">
+                {{ category.name }}
+              </option>
+            </select>
+          </label>
+          <label class="block text-sm text-zinc-300">
+            排序
+            <input
+              v-model.number="linkForm.sort"
+              type="number"
+              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+            />
+          </label>
+          <label class="block text-sm text-zinc-300 sm:col-span-2">
+            图标 URL（可选）
+            <input
+              v-model="linkForm.icon"
+              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+            />
+          </label>
+        </div>
+
+        <p v-if="linkFormError" class="text-sm text-rose-300">{{ linkFormError }}</p>
+
+        <div class="flex flex-wrap gap-3">
+          <button
+            type="submit"
+            class="rounded-md bg-teal-400 px-4 py-2 text-sm font-medium text-zinc-950 disabled:opacity-60"
+            :disabled="savingLink || categories.length === 0"
+          >
+            {{ savingLink ? '保存中…' : editingLinkId == null ? '创建链接' : '更新链接' }}
+          </button>
+          <button
+            v-if="editingLinkId != null"
+            type="button"
+            class="rounded-md border border-white/15 px-4 py-2 text-sm text-zinc-300"
+            @click="resetLinkForm"
+          >
+            取消编辑
+          </button>
+        </div>
+      </form>
+
+      <div
+        v-if="loading"
+        class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
+      >
+        加载中…
       </div>
 
-      <p v-if="formError" class="text-sm text-rose-300">{{ formError }}</p>
-
-      <div class="flex flex-wrap gap-3">
-        <button
-          type="submit"
-          class="rounded-md bg-teal-400 px-4 py-2 text-sm font-medium text-zinc-950 disabled:opacity-60"
-          :disabled="saving"
-        >
-          {{ saving ? '保存中…' : editingId == null ? '创建' : '更新' }}
-        </button>
-        <button
-          v-if="editingId != null"
-          type="button"
-          class="rounded-md border border-white/15 px-4 py-2 text-sm text-zinc-300"
-          @click="resetForm"
-        >
-          取消编辑
-        </button>
+      <div v-else class="overflow-x-auto rounded-lg border border-white/10">
+        <table class="min-w-full text-left text-sm">
+          <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+            <tr>
+              <th class="px-3 py-3 font-medium">名称</th>
+              <th class="px-3 py-3 font-medium">分类</th>
+              <th class="px-3 py-3 font-medium">排序</th>
+              <th class="px-3 py-3 font-medium">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="link in flatLinks"
+              :key="link.id"
+              class="border-b border-white/5 text-zinc-200"
+            >
+              <td class="px-3 py-3">
+                <div class="font-medium text-zinc-100">{{ link.name }}</div>
+                <div class="text-xs text-zinc-500">{{ link.url }}</div>
+              </td>
+              <td class="px-3 py-3 text-zinc-400">{{ link.categoryName }}</td>
+              <td class="px-3 py-3 text-zinc-400">{{ link.sort }}</td>
+              <td class="px-3 py-3">
+                <div class="flex gap-3">
+                  <button
+                    class="text-teal-300 hover:underline"
+                    type="button"
+                    @click="startEditLink(link)"
+                  >
+                    编辑
+                  </button>
+                  <button
+                    class="text-rose-300 hover:underline"
+                    type="button"
+                    @click="removeLink(link)"
+                  >
+                    删除
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr v-if="flatLinks.length === 0">
+              <td colspan="4" class="px-3 py-8 text-center text-zinc-500">暂无有效链接</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </form>
-
-    <div
-      v-if="loading"
-      class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
-    >
-      加载中…
-    </div>
-
-    <div v-else class="overflow-x-auto rounded-lg border border-white/10">
-      <table class="min-w-full text-left text-sm">
-        <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
-          <tr>
-            <th class="px-3 py-3 font-medium">名称</th>
-            <th class="px-3 py-3 font-medium">分类</th>
-            <th class="px-3 py-3 font-medium">排序</th>
-            <th class="px-3 py-3 font-medium">操作</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="link in flatLinks"
-            :key="link.id"
-            class="border-b border-white/5 text-zinc-200"
-          >
-            <td class="px-3 py-3">
-              <div class="font-medium text-zinc-100">{{ link.name }}</div>
-              <div class="text-xs text-zinc-500">{{ link.url }}</div>
-            </td>
-            <td class="px-3 py-3 text-zinc-400">{{ link.categoryName }}</td>
-            <td class="px-3 py-3 text-zinc-400">{{ link.sort }}</td>
-            <td class="px-3 py-3">
-              <div class="flex gap-3">
-                <button class="text-teal-300 hover:underline" type="button" @click="startEdit(link)">
-                  编辑
-                </button>
-                <button class="text-rose-300 hover:underline" type="button" @click="removeLink(link)">
-                  删除
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr v-if="flatLinks.length === 0">
-            <td colspan="4" class="px-3 py-8 text-center text-zinc-500">暂无有效链接</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    </section>
   </section>
 </template>

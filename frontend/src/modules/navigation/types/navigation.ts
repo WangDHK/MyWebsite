@@ -31,3 +31,15 @@ export interface NavigationWritePayload {
   categoryId: number
   sort: number
 }
+
+export interface NavCategoryItem {
+  id: number
+  name: string
+  sort: number
+  status: PublishStatus
+}
+
+export interface NavCategoryWritePayload {
+  name: string
+  sort: number
+}

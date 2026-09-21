@@ -8,4 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface NavigationRepository extends JpaRepository<Navigation, Long> {
 
     List<Navigation> findByStatusOrderBySortAscIdAsc(PublishStatus status);
+
+    long countByCategory_IdAndStatus(Long categoryId, PublishStatus status);
 }
