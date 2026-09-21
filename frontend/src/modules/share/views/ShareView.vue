@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useAuthStore } from '@/modules/auth/stores/auth'
 import { fetchShares } from '@/modules/share/services/shareService'
 import type { ShareItem } from '@/modules/share/types/share'
 
+const authStore = useAuthStore()
 const shares = ref<ShareItem[]>([])
 const loading = ref(false)
 const error = ref<string | null>(null)
@@ -31,7 +33,11 @@ onMounted(async () => {
           公开只读列表。对外推荐的链接与短评。
         </p>
       </div>
-      <RouterLink to="/share/admin" class="text-sm text-teal-300 hover:underline">
+      <RouterLink
+        v-if="authStore.isLoggedIn"
+        to="/share/admin"
+        class="text-sm text-teal-300 hover:underline"
+      >
         管理分享
       </RouterLink>
     </div>

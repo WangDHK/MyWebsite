@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useAuthStore } from '@/modules/auth/stores/auth'
 import { fetchNotes } from '@/modules/notes/services/noteService'
 import type { NoteItem } from '@/modules/notes/types/note'
 
+const authStore = useAuthStore()
 const notes = ref<NoteItem[]>([])
 const loading = ref(false)
 const error = ref<string | null>(null)
@@ -31,7 +33,11 @@ onMounted(async () => {
           公开笔记列表。点击标题可查看正文详情。
         </p>
       </div>
-      <RouterLink to="/notes/admin" class="text-sm text-teal-300 hover:underline">
+      <RouterLink
+        v-if="authStore.isLoggedIn"
+        to="/notes/admin"
+        class="text-sm text-teal-300 hover:underline"
+      >
         管理笔记
       </RouterLink>
     </div>

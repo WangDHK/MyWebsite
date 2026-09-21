@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useAuthStore } from '@/modules/auth/stores/auth'
 import { fetchNavigationTree } from '@/modules/navigation/services/navigationService'
 import type { NavigationCategory } from '@/modules/navigation/types/navigation'
 
+const authStore = useAuthStore()
 const categories = ref<NavigationCategory[]>([])
 const keyword = ref('')
 const loading = ref(false)
@@ -51,7 +53,11 @@ onMounted(async () => {
           按分类浏览链接。数据来自 MySQL，经 REST API 返回。
         </p>
       </div>
-      <RouterLink to="/navigation/admin" class="text-sm text-teal-300 hover:underline">
+      <RouterLink
+        v-if="authStore.isLoggedIn"
+        to="/navigation/admin"
+        class="text-sm text-teal-300 hover:underline"
+      >
         管理链接
       </RouterLink>
     </div>

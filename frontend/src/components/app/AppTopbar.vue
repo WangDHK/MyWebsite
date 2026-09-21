@@ -64,6 +64,7 @@ function logout() {
           Desk
         </RouterLink>
         <RouterLink
+          v-if="authStore.isLoggedIn"
           to="/admin"
           class="text-[var(--color-fg-muted)] transition hover:text-[var(--color-fg)]"
           :class="{ '!text-[var(--color-accent)]': adminActive }"

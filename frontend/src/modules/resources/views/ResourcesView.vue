@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useAuthStore } from '@/modules/auth/stores/auth'
 import { fetchResources } from '@/modules/resources/services/resourceService'
 import type { ResourceItem } from '@/modules/resources/types/resource'
 
+const authStore = useAuthStore()
 const resources = ref<ResourceItem[]>([])
 const loading = ref(false)
 const error = ref<string | null>(null)
@@ -42,7 +44,11 @@ onMounted(async () => {
           公开只读列表。数据来自 MySQL，经 REST API 返回。
         </p>
       </div>
-      <RouterLink to="/resources/admin" class="text-sm text-teal-300 hover:underline">
+      <RouterLink
+        v-if="authStore.isLoggedIn"
+        to="/resources/admin"
+        class="text-sm text-teal-300 hover:underline"
+      >
         管理资源
       </RouterLink>
     </div>

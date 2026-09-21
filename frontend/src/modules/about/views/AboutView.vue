@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useAuthStore } from '@/modules/auth/stores/auth'
 import { fetchAbout } from '@/modules/about/services/aboutService'
 import type { AboutProfile } from '@/modules/about/types/about'
 
+const authStore = useAuthStore()
 const profile = ref<AboutProfile | null>(null)
 const loading = ref(false)
 const error = ref<string | null>(null)
@@ -29,7 +31,11 @@ onMounted(async () => {
         <h1 class="mb-3 text-3xl font-semibold tracking-tight text-zinc-50">关于我</h1>
         <p class="max-w-xl text-zinc-400">个人介绍与联系方式，数据来自 MySQL。</p>
       </div>
-      <RouterLink to="/about/admin" class="text-sm text-teal-300 hover:underline">
+      <RouterLink
+        v-if="authStore.isLoggedIn"
+        to="/about/admin"
+        class="text-sm text-teal-300 hover:underline"
+      >
         编辑资料
       </RouterLink>
     </div>

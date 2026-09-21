@@ -134,10 +134,12 @@ Bento 风格网格（示意，实现时可微调 span）：
 
 | 角色 | 可做 | 不可做 |
 |------|------|--------|
-| 未登录访客 | 打开 `/`、`/desk`、Navigation / Projects / Notes / About 等公开页 | 进入 `/admin`、`/*/admin`，调用写 API |
-| 已登录管理员 | 同上 + 管理页增删改 | — |
+| 未登录访客 | 打开 `/`、`/desk`、Navigation / Projects / Notes / About 等公开页 | 看到「管理 / 编辑」按钮；进入 `/admin`、`/*/admin`；调用写 API |
+| 已登录管理员 | 同上 + 顶栏 Admin + 各页管理入口 + 管理页增删改 | — |
 
-**不再提供**「Desk 设为仅自己可见」的产品开关。曾引入的 `desk_visibility` 列保留在库中，服务端写回时固定为 `PUBLIC`，管理 UI 已移除该选项。
+公开页上的「管理链接 / 编辑资料」等入口须用 `authStore.isLoggedIn` 控制显示；顶栏 `Admin` 仅登录后显示，未登录只保留 `Login`。
+
+**不再提供**「Desk 设为仅自己可见」的产品开关。库中 `desk_visibility` 列写回时固定为 `PUBLIC`。
 
 ### 4.2 与鉴权的关系
 
@@ -266,6 +268,7 @@ Bento 风格网格（示意，实现时可微调 span）：
 | 2026-09-22 | **V1 实现**：tokens + AppShell（顶栏/侧栏）+ `/` 落地页 + `/desk` 占位；关闭 Q3 |
 | 2026-09-22 | **V2 实现**：Desk 四块 widget；`deskVisibility` / `workStartDate` 落在 `about_profile`；关闭 Q1/Q2/Q4 |
 | 2026-09-22 | **可见性修订**：取消 Desk 私有模式；全站公开只读、登录可写（与用户反馈一致） |
+| 2026-09-22 | **访客 UI**：公开页隐藏管理/编辑入口与顶栏 Admin；仅登录后显示 |
 
 ---
 
