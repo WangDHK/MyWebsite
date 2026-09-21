@@ -31,6 +31,16 @@ public class NavCategoryController {
         return navCategoryService.listActiveCategories();
     }
 
+    @GetMapping("/trash")
+    public List<NavCategoryItemResponse> listTrashedCategories() {
+        return navCategoryService.listInactiveCategories();
+    }
+
+    @PostMapping("/{id}/restore")
+    public NavCategoryItemResponse restoreCategory(@PathVariable Long id) {
+        return navCategoryService.restoreCategory(id);
+    }
+
     @GetMapping("/{id}")
     public NavCategoryItemResponse getCategory(@PathVariable Long id) {
         return navCategoryService.getActiveCategory(id);

@@ -2,6 +2,7 @@ package com.jasper.platform.service;
 
 import com.jasper.platform.dto.NavigationCategoryResponse;
 import com.jasper.platform.dto.NavigationLinkResponse;
+import com.jasper.platform.dto.NavigationTrashLinkResponse;
 import com.jasper.platform.dto.NavigationTreeResponse;
 import com.jasper.platform.dto.NavigationWriteRequest;
 import com.jasper.platform.entity.NavCategory;
@@ -90,6 +91,46 @@ public class NavigationService {
         Navigation link = findActiveLink(id);
         link.setStatus(PublishStatus.INACTIVE);
         navigationRepository.save(link);
+    }
+
+    @Transactional(readOnly = true)
+    public List<NavigationTrashLinkResponse> listInactiveLinks() {
+        return navigationRepository.findByStatusOrderBySortAscIdAsc(PublishStatus.INACTIVE).stream()
+                .map(link -> {
+                    NavCategory category = link.getCategory();
+                    return new NavigationTrashLinkResponse(
+                            link.getId(),
+                            link.getName(),
+                            link.getDescription(),
+                            link.getUrl(),
+                            link.getIcon(),
+                            category.getId(),
+                            category.getName(),
+                            category.getStatus(),
+                            link.getSort(),
+                            link.getStatus()
+                    );
+                })
+                .toList();
+    }
+
+    @Transactional
+    public NavigationLinkResponse restoreLink(Long id) {
+        Navigation link = navigationRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Navigation link not found"));
+        if (link.getStatus() != PublishStatus.INACTIVE) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Link is not in trash");
+        }
+        NavCategory category = link.getCategory();
+        if (category.getStatus() != PublishStatus.ACTIVE) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Category is inactive; restore the category first"
+            );
+        }
+        link.setStatus(PublishStatus.ACTIVE);
+        Navigation saved = navigationRepository.save(link);
+        return toLinkResponse(saved, category.getId());
     }
 
     private void applyWriteRequest(Navigation link, NavigationWriteRequest request, NavCategory category) {

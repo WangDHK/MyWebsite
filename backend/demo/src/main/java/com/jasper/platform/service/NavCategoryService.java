@@ -69,6 +69,24 @@ public class NavCategoryService {
         navCategoryRepository.save(category);
     }
 
+    @Transactional(readOnly = true)
+    public List<NavCategoryItemResponse> listInactiveCategories() {
+        return navCategoryRepository.findByStatusOrderBySortAscIdAsc(PublishStatus.INACTIVE).stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    @Transactional
+    public NavCategoryItemResponse restoreCategory(Long id) {
+        NavCategory category = navCategoryRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found"));
+        if (category.getStatus() != PublishStatus.INACTIVE) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Category is not in trash");
+        }
+        category.setStatus(PublishStatus.ACTIVE);
+        return toResponse(navCategoryRepository.save(category));
+    }
+
     private NavCategory findActiveCategory(Long id) {
         NavCategory category = navCategoryRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found"));

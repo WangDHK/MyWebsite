@@ -7,17 +7,26 @@ import {
   deleteNavCategory,
   deleteNavigationLink,
   fetchNavigationTree,
+  fetchTrashedNavCategories,
+  fetchTrashedNavigationLinks,
+  restoreNavCategory,
+  restoreNavigationLink,
   updateNavCategory,
   updateNavigationLink,
 } from '@/modules/navigation/services/navigationService'
 import type {
+  NavCategoryItem,
   NavigationCategory,
   NavigationLink,
+  NavigationTrashLink,
   NavigationWritePayload,
 } from '@/modules/navigation/types/navigation'
 
 const categories = ref<NavigationCategory[]>([])
+const trashedLinks = ref<NavigationTrashLink[]>([])
+const trashedCategories = ref<NavCategoryItem[]>([])
 const loading = ref(false)
+const trashLoading = ref(false)
 const savingLink = ref(false)
 const savingCategory = ref(false)
 const error = ref<string | null>(null)
@@ -72,6 +81,46 @@ async function loadTree() {
     categories.value = []
   } finally {
     loading.value = false
+  }
+}
+
+async function loadTrash() {
+  trashLoading.value = true
+  try {
+    const [links, cats] = await Promise.all([
+      fetchTrashedNavigationLinks(),
+      fetchTrashedNavCategories(),
+    ])
+    trashedLinks.value = links
+    trashedCategories.value = cats
+  } catch (e) {
+    error.value = axiosMessage(e, '加载回收站失败')
+    trashedLinks.value = []
+    trashedCategories.value = []
+  } finally {
+    trashLoading.value = false
+  }
+}
+
+async function refreshAll() {
+  await Promise.all([loadTree(), loadTrash()])
+}
+
+async function restoreCategoryItem(category: NavCategoryItem) {
+  try {
+    await restoreNavCategory(category.id)
+    await refreshAll()
+  } catch (e) {
+    error.value = axiosMessage(e, '恢复分类失败')
+  }
+}
+
+async function restoreLinkItem(link: NavigationTrashLink) {
+  try {
+    await restoreNavigationLink(link.id)
+    await refreshAll()
+  } catch (e) {
+    error.value = axiosMessage(e, '恢复链接失败')
   }
 }
 
@@ -138,7 +187,7 @@ async function submitLinkForm() {
       await updateNavigationLink(editingLinkId.value, payload)
     }
     resetLinkForm()
-    await loadTree()
+    await refreshAll()
   } catch (e) {
     linkFormError.value = axiosMessage(e, '保存失败')
   } finally {
@@ -165,7 +214,7 @@ async function submitCategoryForm() {
       await updateNavCategory(editingCategoryId.value, payload)
     }
     resetCategoryForm()
-    await loadTree()
+    await refreshAll()
   } catch (e) {
     categoryFormError.value = axiosMessage(e, '保存分类失败')
   } finally {
@@ -183,7 +232,7 @@ async function removeLink(link: NavigationLink) {
     if (editingLinkId.value === link.id) {
       resetLinkForm()
     }
-    await loadTree()
+    await refreshAll()
   } catch (e) {
     error.value = axiosMessage(e, '删除失败')
   }
@@ -201,7 +250,7 @@ async function removeCategory(category: NavigationCategory) {
     if (editingCategoryId.value === category.id) {
       resetCategoryForm()
     }
-    await loadTree()
+    await refreshAll()
     if (linkForm.categoryId === category.id) {
       linkForm.categoryId = categories.value[0]?.id ?? 0
     }
@@ -211,7 +260,7 @@ async function removeCategory(category: NavigationCategory) {
 }
 
 onMounted(() => {
-  void loadTree()
+  void refreshAll()
 })
 </script>
 
@@ -222,7 +271,7 @@ onMounted(() => {
         <p class="mb-2 text-sm tracking-wide text-teal-300/80">Navigation Admin</p>
         <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">导航管理</h1>
         <p class="mt-2 max-w-xl text-sm text-zinc-400">
-          分类与链接 CRUD。写接口需 JWT；删除均为软删除；有活跃链接时不能删分类。
+          分类与链接 CRUD。写接口需 JWT；删除进回收站，可恢复。有活跃链接时不能删分类。
         </p>
       </div>
       <RouterLink to="/navigation" class="text-sm text-teal-300 hover:underline">
@@ -472,6 +521,109 @@ onMounted(() => {
             </tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- Trash -->
+    <section class="mt-12">
+      <h2 class="mb-4 text-xl font-medium text-zinc-100">回收站</h2>
+      <p class="mb-4 text-sm text-zinc-500">
+        软删除的分类与链接会出现在这里。恢复链接前，其所属分类必须是 ACTIVE。
+      </p>
+
+      <div
+        v-if="trashLoading"
+        class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
+      >
+        回收站加载中…
+      </div>
+
+      <div v-else class="space-y-8">
+        <div>
+          <h3 class="mb-3 text-sm font-medium text-zinc-300">已删除分类</h3>
+          <div class="overflow-x-auto rounded-lg border border-white/10">
+            <table class="min-w-full text-left text-sm">
+              <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+                <tr>
+                  <th class="px-3 py-3 font-medium">名称</th>
+                  <th class="px-3 py-3 font-medium">排序</th>
+                  <th class="px-3 py-3 font-medium">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="category in trashedCategories"
+                  :key="category.id"
+                  class="border-b border-white/5 text-zinc-200"
+                >
+                  <td class="px-3 py-3 font-medium text-zinc-100">{{ category.name }}</td>
+                  <td class="px-3 py-3 text-zinc-400">{{ category.sort }}</td>
+                  <td class="px-3 py-3">
+                    <button
+                      class="text-teal-300 hover:underline"
+                      type="button"
+                      @click="restoreCategoryItem(category)"
+                    >
+                      恢复
+                    </button>
+                  </td>
+                </tr>
+                <tr v-if="trashedCategories.length === 0">
+                  <td colspan="3" class="px-3 py-6 text-center text-zinc-500">暂无已删除分类</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="mb-3 text-sm font-medium text-zinc-300">已删除链接</h3>
+          <div class="overflow-x-auto rounded-lg border border-white/10">
+            <table class="min-w-full text-left text-sm">
+              <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+                <tr>
+                  <th class="px-3 py-3 font-medium">名称</th>
+                  <th class="px-3 py-3 font-medium">分类</th>
+                  <th class="px-3 py-3 font-medium">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="link in trashedLinks"
+                  :key="link.id"
+                  class="border-b border-white/5 text-zinc-200"
+                >
+                  <td class="px-3 py-3">
+                    <div class="font-medium text-zinc-100">{{ link.name }}</div>
+                    <div class="text-xs text-zinc-500">{{ link.url }}</div>
+                  </td>
+                  <td class="px-3 py-3 text-zinc-400">
+                    {{ link.categoryName }}
+                    <span
+                      v-if="link.categoryStatus !== 'ACTIVE'"
+                      class="ml-2 text-xs text-amber-300"
+                    >
+                      (分类未恢复)
+                    </span>
+                  </td>
+                  <td class="px-3 py-3">
+                    <button
+                      class="text-teal-300 hover:underline disabled:cursor-not-allowed disabled:opacity-40"
+                      type="button"
+                      :disabled="link.categoryStatus !== 'ACTIVE'"
+                      @click="restoreLinkItem(link)"
+                    >
+                      恢复
+                    </button>
+                  </td>
+                </tr>
+                <tr v-if="trashedLinks.length === 0">
+                  <td colspan="3" class="px-3 py-6 text-center text-zinc-500">暂无已删除链接</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
   </section>

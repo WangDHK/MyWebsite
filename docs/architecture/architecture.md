@@ -49,7 +49,13 @@ Browser
   - `POST /api/auth/login`
   - `GET /api/auth/me`
   - Public anonymous: `GET /api/navigation`, `GET /api/health`, `GET /api/demo-items`
+- Trash / restore (JWT required):
+  - `GET /api/navigation/trash`
+  - `POST /api/navigation/{id}/restore` (category must be ACTIVE)
+  - `GET /api/nav-categories/trash`
+  - `POST /api/nav-categories/{id}/restore`
 - Frontend routes: `/navigation`, `/navigation/admin` (auth), `/login`
+- Public page: client-side search by link name/description
 
 ## Explicit non-goals (current stage)
 

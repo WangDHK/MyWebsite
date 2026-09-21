@@ -1,10 +1,12 @@
 package com.jasper.platform.controller;
 
 import com.jasper.platform.dto.NavigationLinkResponse;
+import com.jasper.platform.dto.NavigationTrashLinkResponse;
 import com.jasper.platform.dto.NavigationTreeResponse;
 import com.jasper.platform.dto.NavigationWriteRequest;
 import com.jasper.platform.service.NavigationService;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,6 +31,16 @@ public class NavigationController {
     @GetMapping("/navigation")
     public NavigationTreeResponse getNavigation() {
         return navigationService.getNavigationTree();
+    }
+
+    @GetMapping("/navigation/trash")
+    public List<NavigationTrashLinkResponse> listTrashedLinks() {
+        return navigationService.listInactiveLinks();
+    }
+
+    @PostMapping("/navigation/{id}/restore")
+    public NavigationLinkResponse restoreNavigationLink(@PathVariable Long id) {
+        return navigationService.restoreLink(id);
     }
 
     @GetMapping("/navigation/{id}")
