@@ -60,6 +60,13 @@ function logout() {
             Proj Admin
           </RouterLink>
           <RouterLink
+            to="/resources/admin"
+            class="text-zinc-400 transition hover:text-zinc-100"
+            exact-active-class="!text-teal-300"
+          >
+            Res Admin
+          </RouterLink>
+          <RouterLink
             v-if="!authStore.isLoggedIn"
             to="/login"
             class="text-zinc-400 transition hover:text-zinc-100"

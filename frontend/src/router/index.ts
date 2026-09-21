@@ -5,6 +5,7 @@ import NavigationAdminView from '@/modules/navigation/views/NavigationAdminView.
 import ProjectsView from '@/modules/projects/views/ProjectsView.vue'
 import ProjectsAdminView from '@/modules/projects/views/ProjectsAdminView.vue'
 import ResourcesView from '@/modules/resources/views/ResourcesView.vue'
+import ResourcesAdminView from '@/modules/resources/views/ResourcesAdminView.vue'
 import LoginView from '@/modules/auth/views/LoginView.vue'
 import { isAuthenticated } from '@/modules/auth/utils/tokenStorage'
 
@@ -42,6 +43,12 @@ const router = createRouter({
       path: '/resources',
       name: 'resources',
       component: ResourcesView,
+    },
+    {
+      path: '/resources/admin',
+      name: 'resources-admin',
+      component: ResourcesAdminView,
+      meta: { requiresAuth: true },
     },
     {
       path: '/login',

@@ -71,14 +71,19 @@ Browser
 - Frontend routes: `/projects`, `/projects/admin` (auth, includes trash)
 - Seeded sample projects on first boot
 
-### Resources (P1 read-only)
+### Resources (P2 admin CRUD + soft delete)
 
 - Table: `tech_resource` (entity `TechResource` to avoid Spring `Resource` clash)
 - Public API: `GET /api/resources` → active resources ordered by sort
+- Admin APIs (JWT required):
+  - `GET /api/resources/{id}`
+  - `POST /api/resources`
+  - `PUT /api/resources/{id}`
+  - `DELETE /api/resources/{id}` → soft delete (`INACTIVE`)
 - Fields: title, summary, url, category (string), sort, status
-- Frontend route: `/resources` (grouped by category)
+- Frontend routes: `/resources`, `/resources/admin` (auth)
 - Seeded sample resources on first boot
-- Admin CRUD / trash planned for later slices
+- Trash / restore planned for a later slice
 
 ## Explicit non-goals (current stage)
 

@@ -11,3 +11,11 @@ export interface ResourceItem {
   createdAt: string
   updatedAt: string
 }
+
+export interface ResourceWritePayload {
+  title: string
+  summary: string | null
+  url: string | null
+  category: string | null
+  sort: number
+}
