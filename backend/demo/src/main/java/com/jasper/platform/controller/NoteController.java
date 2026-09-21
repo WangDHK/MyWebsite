@@ -31,6 +31,16 @@ public class NoteController {
         return noteService.listActiveNotes();
     }
 
+    @GetMapping("/trash")
+    public List<NoteResponse> listTrashedNotes() {
+        return noteService.listInactiveNotes();
+    }
+
+    @PostMapping("/{id}/restore")
+    public NoteResponse restoreNote(@PathVariable Long id) {
+        return noteService.restoreNote(id);
+    }
+
     @GetMapping("/{id}")
     public NoteResponse getNote(@PathVariable Long id) {
         return noteService.getActiveNote(id);

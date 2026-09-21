@@ -101,7 +101,7 @@ Browser
 - Frontend routes: `/share`, `/share/admin` (auth, includes trash)
 - Seeded sample shares on first boot
 
-### Notes (P2 admin CRUD + soft delete)
+### Notes (P3 trash / restore)
 
 - Table: `note`
 - Public API: `GET /api/notes` → active notes ordered by sort
@@ -110,10 +110,12 @@ Browser
   - `POST /api/notes`
   - `PUT /api/notes/{id}`
   - `DELETE /api/notes/{id}` → soft delete (`INACTIVE`)
+  - `GET /api/notes/trash`
+  - `POST /api/notes/{id}/restore`
 - Fields: title, summary, slug (unique, kebab-case), sort, status
-- Frontend routes: `/notes`, `/notes/admin` (auth)
+- Frontend routes: `/notes`, `/notes/admin` (auth, includes trash)
 - Seeded sample notes on first boot
-- Body / detail page / trash planned for later slices
+- Body / detail page planned for a later slice
 
 ## Explicit non-goals (current stage)
 

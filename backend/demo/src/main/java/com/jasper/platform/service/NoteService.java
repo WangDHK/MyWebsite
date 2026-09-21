@@ -64,6 +64,25 @@ public class NoteService {
         noteRepository.save(note);
     }
 
+    @Transactional(readOnly = true)
+    public List<NoteResponse> listInactiveNotes() {
+        return noteRepository.findByStatusOrderBySortAscIdAsc(PublishStatus.INACTIVE).stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    @Transactional
+    public NoteResponse restoreNote(Long id) {
+        Note note = noteRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Note not found"));
+        if (note.getStatus() != PublishStatus.INACTIVE) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Note is not in trash");
+        }
+        note.setStatus(PublishStatus.ACTIVE);
+        Note saved = noteRepository.save(note);
+        return toResponse(saved);
+    }
+
     private void applyWriteRequest(Note note, NoteWriteRequest request, String slug) {
         note.setTitle(request.title().trim());
         note.setSummary(blankToNull(request.summary()));

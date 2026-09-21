@@ -24,3 +24,13 @@ export async function updateNote(id: number, payload: NoteWritePayload): Promise
 export async function deleteNote(id: number): Promise<void> {
   await http.delete(`/notes/${id}`)
 }
+
+export async function fetchTrashedNotes(): Promise<NoteItem[]> {
+  const { data } = await http.get<NoteItem[]>('/notes/trash')
+  return data
+}
+
+export async function restoreNote(id: number): Promise<NoteItem> {
+  const { data } = await http.post<NoteItem>(`/notes/${id}/restore`)
+  return data
+}

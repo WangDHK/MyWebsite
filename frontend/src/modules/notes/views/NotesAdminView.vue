@@ -5,12 +5,16 @@ import {
   createNote,
   deleteNote,
   fetchNotes,
+  fetchTrashedNotes,
+  restoreNote,
   updateNote,
 } from '@/modules/notes/services/noteService'
 import type { NoteItem, NoteWritePayload } from '@/modules/notes/types/note'
 
 const notes = ref<NoteItem[]>([])
+const trashedNotes = ref<NoteItem[]>([])
 const loading = ref(false)
+const trashLoading = ref(false)
 const saving = ref(false)
 const error = ref<string | null>(null)
 const formError = ref<string | null>(null)
@@ -44,6 +48,22 @@ async function loadNotes() {
   } finally {
     loading.value = false
   }
+}
+
+async function loadTrash() {
+  trashLoading.value = true
+  try {
+    trashedNotes.value = await fetchTrashedNotes()
+  } catch (e) {
+    error.value = axiosMessage(e, '加载回收站失败')
+    trashedNotes.value = []
+  } finally {
+    trashLoading.value = false
+  }
+}
+
+async function refreshAll() {
+  await Promise.all([loadNotes(), loadTrash()])
 }
 
 function resetForm() {
@@ -93,7 +113,7 @@ async function submitForm() {
       await updateNote(editingId.value, payload)
     }
     resetForm()
-    await loadNotes()
+    await refreshAll()
   } catch (e) {
     formError.value = axiosMessage(e, '保存失败')
   } finally {
@@ -102,7 +122,7 @@ async function submitForm() {
 }
 
 async function removeNote(note: NoteItem) {
-  const confirmed = window.confirm(`确认软删除「${note.title}」？公开页将不再显示。`)
+  const confirmed = window.confirm(`确认软删除「${note.title}」？可在回收站恢复。`)
   if (!confirmed) {
     return
   }
@@ -111,14 +131,23 @@ async function removeNote(note: NoteItem) {
     if (editingId.value === note.id) {
       resetForm()
     }
-    await loadNotes()
+    await refreshAll()
   } catch (e) {
     error.value = axiosMessage(e, '删除失败')
   }
 }
 
+async function restoreNoteItem(note: NoteItem) {
+  try {
+    await restoreNote(note.id)
+    await refreshAll()
+  } catch (e) {
+    error.value = axiosMessage(e, '恢复失败')
+  }
+}
+
 onMounted(() => {
-  void loadNotes()
+  void refreshAll()
 })
 </script>
 
@@ -129,7 +158,7 @@ onMounted(() => {
         <p class="mb-2 text-sm tracking-wide text-teal-300/80">Notes Admin</p>
         <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">笔记管理</h1>
         <p class="mt-2 max-w-xl text-sm text-zinc-400">
-          笔记 CRUD。写接口需 JWT；slug 唯一；删除为软删除（INACTIVE）。
+          笔记 CRUD。写接口需 JWT；slug 唯一；删除进回收站，可恢复。
         </p>
       </div>
       <RouterLink to="/notes" class="text-sm text-teal-300 hover:underline">
@@ -265,5 +294,56 @@ onMounted(() => {
         </tbody>
       </table>
     </div>
+
+    <section class="mt-12">
+      <h2 class="mb-4 text-xl font-medium text-zinc-100">回收站</h2>
+      <p class="mb-4 text-sm text-zinc-500">软删除的笔记会出现在这里，恢复后重新出现在公开列表。</p>
+
+      <div
+        v-if="trashLoading"
+        class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
+      >
+        回收站加载中…
+      </div>
+
+      <div v-else class="overflow-x-auto rounded-lg border border-white/10">
+        <table class="min-w-full text-left text-sm">
+          <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+            <tr>
+              <th class="px-3 py-3 font-medium">标题</th>
+              <th class="px-3 py-3 font-medium">slug</th>
+              <th class="px-3 py-3 font-medium">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="note in trashedNotes"
+              :key="note.id"
+              class="border-b border-white/5 text-zinc-200"
+            >
+              <td class="px-3 py-3">
+                <div class="font-medium text-zinc-100">{{ note.title }}</div>
+                <div class="mt-1 max-w-md truncate text-xs text-zinc-500">
+                  {{ note.summary || '暂无摘要' }}
+                </div>
+              </td>
+              <td class="px-3 py-3 text-zinc-400">{{ note.slug }}</td>
+              <td class="px-3 py-3">
+                <button
+                  class="text-teal-300 hover:underline"
+                  type="button"
+                  @click="restoreNoteItem(note)"
+                >
+                  恢复
+                </button>
+              </td>
+            </tr>
+            <tr v-if="trashedNotes.length === 0">
+              <td colspan="3" class="px-3 py-6 text-center text-zinc-500">暂无已删除笔记</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </section>
 </template>
