@@ -1,17 +1,81 @@
 @import 'tailwindcss';
 
+@theme {
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--color-bg-base);
+  --color-panel: var(--color-bg-elevated);
+  --color-panel-muted: var(--color-bg-muted);
+  --color-ink: var(--color-fg);
+  --color-ink-muted: var(--color-fg-muted);
+  --color-signal: var(--color-accent);
+  --color-signal-soft: var(--color-accent-soft);
+  --color-line: var(--color-border);
+}
+
 :root {
   color-scheme: dark;
-  font-family:
-    'DM Sans',
-    system-ui,
-    -apple-system,
-    sans-serif;
+
+  --color-bg-base: #0b0f14;
+  --color-bg-elevated: #121820;
+  --color-bg-muted: #1a222d;
+  --color-fg: #eef2f6;
+  --color-fg-muted: #9aa6b2;
+  --color-accent: #2dd4bf;
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --color-border: color-mix(in srgb, #ffffff 10%, transparent);
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+
+  --shell-topbar-h: 3.5rem;
+  --shell-sidebar-w: 15rem;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #0b0f14;
-  color: #eef2f6;
+  background-color: var(--color-bg-base);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* Soft atmosphere — not flat, not neon */
+.app-atmosphere {
+  background-color: var(--color-bg-base);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 55%),
+    linear-gradient(color-mix(in srgb, #ffffff 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, #ffffff 3%, transparent) 1px, transparent 1px);
+  background-size:
+    auto,
+    48px 48px,
+    48px 48px;
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes shell-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.shell-main-enter {
+  animation: shell-fade-in 0.35s ease-out both;
 }

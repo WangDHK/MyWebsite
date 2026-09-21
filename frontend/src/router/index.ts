@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/modules/home/views/HomeView.vue'
+import DeskView from '@/modules/desk/views/DeskView.vue'
 import NavigationView from '@/modules/navigation/views/NavigationView.vue'
 import NavigationAdminView from '@/modules/navigation/views/NavigationAdminView.vue'
 import ProjectsView from '@/modules/projects/views/ProjectsView.vue'
@@ -24,6 +25,11 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+    },
+    {
+      path: '/desk',
+      name: 'desk',
+      component: DeskView,
     },
     {
       path: '/navigation',
@@ -106,7 +112,7 @@ const router = createRouter({
       path: '/login',
       name: 'login',
       component: LoginView,
-      meta: { guestOnly: true },
+      meta: { guestOnly: true, hideSidebar: true },
     },
   ],
 })
