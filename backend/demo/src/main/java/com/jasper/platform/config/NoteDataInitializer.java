@@ -26,11 +26,22 @@ public class NoteDataInitializer implements ApplicationRunner {
                     "Ship one thin end-to-end feature at a time instead of finishing layers horizontally.",
                     "vertical-slice-development",
                     """
+                    ## Why vertical slices
+
                     A vertical slice delivers one thin path through the full stack:
-                    UI → API → service → database → back to UI.
+
+                    - UI
+                    - API
+                    - service
+                    - database
+                    - back to UI
 
                     Prefer completing a small readable feature over finishing an entire layer.
                     That keeps the platform shippable after every commit.
+
+                    ```text
+                    feature → demo → commit → next feature
+                    ```
                     """,
                     1
             );
@@ -39,10 +50,15 @@ public class NoteDataInitializer implements ApplicationRunner {
                     "Stateless tokens keep the admin API simple when there is only one operator.",
                     "jwt-for-single-admin",
                     """
-                    For a personal platform with one operator, JWT is enough:
-                    login once, send Bearer token on writes, keep public GETs open.
+                    ## Enough auth for one operator
 
-                    Skip full RBAC until there is a real second role to protect.
+                    For a personal platform with one operator, JWT is enough:
+
+                    1. login once
+                    2. send Bearer token on writes
+                    3. keep public GETs open
+
+                    > Skip full RBAC until there is a real second role to protect.
                     """,
                     2
             );
@@ -51,7 +67,10 @@ public class NoteDataInitializer implements ApplicationRunner {
                     "INACTIVE status plus trash restore is safer while the data model is still evolving.",
                     "soft-delete-before-hard-delete",
                     """
+                    ## Soft delete first
+
                     Soft delete keeps recovery cheap while schemas and product rules still change.
+
                     Trash + restore is usually enough for personal content modules.
 
                     Hard delete can wait until retention rules are clear.
@@ -64,26 +83,45 @@ public class NoteDataInitializer implements ApplicationRunner {
         backfillBodyIfMissing(
                 "vertical-slice-development",
                 """
+                ## Why vertical slices
+
                 A vertical slice delivers one thin path through the full stack:
-                UI → API → service → database → back to UI.
+
+                - UI
+                - API
+                - service
+                - database
+                - back to UI
 
                 Prefer completing a small readable feature over finishing an entire layer.
                 That keeps the platform shippable after every commit.
+
+                ```text
+                feature → demo → commit → next feature
+                ```
                 """
         );
         backfillBodyIfMissing(
                 "jwt-for-single-admin",
                 """
-                For a personal platform with one operator, JWT is enough:
-                login once, send Bearer token on writes, keep public GETs open.
+                ## Enough auth for one operator
 
-                Skip full RBAC until there is a real second role to protect.
+                For a personal platform with one operator, JWT is enough:
+
+                1. login once
+                2. send Bearer token on writes
+                3. keep public GETs open
+
+                > Skip full RBAC until there is a real second role to protect.
                 """
         );
         backfillBodyIfMissing(
                 "soft-delete-before-hard-delete",
                 """
+                ## Soft delete first
+
                 Soft delete keeps recovery cheap while schemas and product rules still change.
+
                 Trash + restore is usually enough for personal content modules.
 
                 Hard delete can wait until retention rules are clear.

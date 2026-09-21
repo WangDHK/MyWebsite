@@ -162,7 +162,7 @@ onMounted(() => {
         <p class="mb-2 text-sm tracking-wide text-teal-300/80">Notes Admin</p>
         <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">笔记管理</h1>
         <p class="mt-2 max-w-xl text-sm text-zinc-400">
-          笔记 CRUD。写接口需 JWT；slug 唯一；支持纯文本正文；删除进回收站可恢复。
+          笔记 CRUD。写接口需 JWT；slug 唯一；正文支持 Markdown；删除进回收站可恢复。
         </p>
       </div>
       <RouterLink to="/notes" class="text-sm text-teal-300 hover:underline">
@@ -208,7 +208,7 @@ onMounted(() => {
             v-model="form.body"
             rows="8"
             class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 font-mono text-sm text-zinc-100 outline-none focus:border-teal-400/50"
-            placeholder="纯文本正文（后续可升级 Markdown）"
+            placeholder="支持 Markdown（标题、列表、代码块、链接等）"
           />
         </label>
         <label class="block text-sm text-zinc-300">

@@ -101,9 +101,9 @@ Browser
 - Frontend routes: `/share`, `/share/admin` (auth, includes trash)
 - Seeded sample shares on first boot
 
-### Notes (P4 body + detail)
+### Notes (P5 markdown rendering)
 
-- Table: `note` (includes `body` TEXT)
+- Table: `note` (includes `body` TEXT, stored as Markdown source)
 - Public API:
   - `GET /api/notes` → active notes ordered by sort
   - `GET /api/notes/by-slug/{slug}` → active note detail (anonymous)
@@ -114,10 +114,10 @@ Browser
   - `DELETE /api/notes/{id}` → soft delete (`INACTIVE`)
   - `GET /api/notes/trash`
   - `POST /api/notes/{id}/restore`
-- Fields: title, summary, slug (unique, kebab-case), body (plain text), sort, status
+- Fields: title, summary, slug (unique, kebab-case), body (Markdown), sort, status
 - Frontend routes: `/notes`, `/notes/:slug`, `/notes/admin` (auth, includes trash)
+- Detail page renders Markdown with `marked` + `DOMPurify`
 - Seeded sample notes on first boot; existing seed rows backfill body if empty
-- Markdown rendering planned for a later slice
 
 ## Explicit non-goals (current stage)
 
