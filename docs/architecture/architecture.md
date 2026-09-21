@@ -48,7 +48,7 @@ Browser
 - Auth (JWT):
   - `POST /api/auth/login`
   - `GET /api/auth/me`
-  - Public anonymous: `GET /api/navigation`, `GET /api/health`, `GET /api/demo-items`
+  - Public anonymous: `GET /api/navigation`, `GET /api/projects`, `GET /api/resources`, `GET /api/health`, `GET /api/demo-items`
 - Trash / restore (JWT required):
   - `GET /api/navigation/trash`
   - `POST /api/navigation/{id}/restore` (category must be ACTIVE)
@@ -70,6 +70,15 @@ Browser
   - `POST /api/projects/{id}/restore`
 - Frontend routes: `/projects`, `/projects/admin` (auth, includes trash)
 - Seeded sample projects on first boot
+
+### Resources (P1 read-only)
+
+- Table: `tech_resource` (entity `TechResource` to avoid Spring `Resource` clash)
+- Public API: `GET /api/resources` → active resources ordered by sort
+- Fields: title, summary, url, category (string), sort, status
+- Frontend route: `/resources` (grouped by category)
+- Seeded sample resources on first boot
+- Admin CRUD / trash planned for later slices
 
 ## Explicit non-goals (current stage)
 
