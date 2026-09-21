@@ -9,6 +9,7 @@ import ResourcesAdminView from '@/modules/resources/views/ResourcesAdminView.vue
 import ShareView from '@/modules/share/views/ShareView.vue'
 import ShareAdminView from '@/modules/share/views/ShareAdminView.vue'
 import NotesView from '@/modules/notes/views/NotesView.vue'
+import NotesAdminView from '@/modules/notes/views/NotesAdminView.vue'
 import LoginView from '@/modules/auth/views/LoginView.vue'
 import { isAuthenticated } from '@/modules/auth/utils/tokenStorage'
 
@@ -68,6 +69,12 @@ const router = createRouter({
       path: '/notes',
       name: 'notes',
       component: NotesView,
+    },
+    {
+      path: '/notes/admin',
+      name: 'notes-admin',
+      component: NotesAdminView,
+      meta: { requiresAuth: true },
     },
     {
       path: '/login',

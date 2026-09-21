@@ -10,3 +10,10 @@ export interface NoteItem {
   createdAt: string
   updatedAt: string
 }
+
+export interface NoteWritePayload {
+  title: string
+  summary: string | null
+  slug: string
+  sort: number
+}

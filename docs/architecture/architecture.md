@@ -101,14 +101,19 @@ Browser
 - Frontend routes: `/share`, `/share/admin` (auth, includes trash)
 - Seeded sample shares on first boot
 
-### Notes (P1 read-only)
+### Notes (P2 admin CRUD + soft delete)
 
 - Table: `note`
 - Public API: `GET /api/notes` → active notes ordered by sort
-- Fields: title, summary, slug (unique), sort, status
-- Frontend route: `/notes`
+- Admin APIs (JWT required):
+  - `GET /api/notes/{id}`
+  - `POST /api/notes`
+  - `PUT /api/notes/{id}`
+  - `DELETE /api/notes/{id}` → soft delete (`INACTIVE`)
+- Fields: title, summary, slug (unique, kebab-case), sort, status
+- Frontend routes: `/notes`, `/notes/admin` (auth)
 - Seeded sample notes on first boot
-- Body / detail page / admin CRUD planned for later slices
+- Body / detail page / trash planned for later slices
 
 ## Explicit non-goals (current stage)
 

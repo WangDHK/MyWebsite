@@ -23,11 +23,18 @@ onMounted(async () => {
 
 <template>
   <section class="mx-auto max-w-3xl px-4 py-12">
-    <p class="mb-2 text-sm tracking-wide text-teal-300/80">Notes</p>
-    <h1 class="mb-3 text-3xl font-semibold tracking-tight text-zinc-50">文章 / 笔记</h1>
-    <p class="mb-10 max-w-xl text-zinc-400">
-      公开只读列表。首版含标题、摘要与 slug；正文与管理端将在后续阶段加入。
-    </p>
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm tracking-wide text-teal-300/80">Notes</p>
+        <h1 class="mb-3 text-3xl font-semibold tracking-tight text-zinc-50">文章 / 笔记</h1>
+        <p class="max-w-xl text-zinc-400">
+          公开只读列表。首版含标题、摘要与 slug；正文详情将在后续阶段加入。
+        </p>
+      </div>
+      <RouterLink to="/notes/admin" class="text-sm text-teal-300 hover:underline">
+        管理笔记
+      </RouterLink>
+    </div>
 
     <div
       v-if="loading"

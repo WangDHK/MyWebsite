@@ -88,6 +88,13 @@ function logout() {
             Share Admin
           </RouterLink>
           <RouterLink
+            to="/notes/admin"
+            class="text-zinc-400 transition hover:text-zinc-100"
+            exact-active-class="!text-teal-300"
+          >
+            Notes Admin
+          </RouterLink>
+          <RouterLink
             v-if="!authStore.isLoggedIn"
             to="/login"
             class="text-zinc-400 transition hover:text-zinc-100"

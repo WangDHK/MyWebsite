@@ -1,0 +1,269 @@
+<script setup lang="ts">
+import { onMounted, reactive, ref } from 'vue'
+import axios from 'axios'
+import {
+  createNote,
+  deleteNote,
+  fetchNotes,
+  updateNote,
+} from '@/modules/notes/services/noteService'
+import type { NoteItem, NoteWritePayload } from '@/modules/notes/types/note'
+
+const notes = ref<NoteItem[]>([])
+const loading = ref(false)
+const saving = ref(false)
+const error = ref<string | null>(null)
+const formError = ref<string | null>(null)
+const editingId = ref<number | null>(null)
+
+const form = reactive({
+  title: '',
+  summary: '',
+  slug: '',
+  sort: 1,
+})
+
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+function axiosMessage(e: unknown, fallback: string): string {
+  if (axios.isAxiosError(e)) {
+    const message = (e.response?.data as { message?: string } | undefined)?.message
+    return message ?? e.message
+  }
+  return e instanceof Error ? e.message : fallback
+}
+
+async function loadNotes() {
+  loading.value = true
+  error.value = null
+  try {
+    notes.value = await fetchNotes()
+  } catch (e) {
+    error.value = axiosMessage(e, 'Failed to load notes')
+    notes.value = []
+  } finally {
+    loading.value = false
+  }
+}
+
+function resetForm() {
+  editingId.value = null
+  form.title = ''
+  form.summary = ''
+  form.slug = ''
+  form.sort = 1
+  formError.value = null
+}
+
+function startEdit(note: NoteItem) {
+  editingId.value = note.id
+  form.title = note.title
+  form.summary = note.summary ?? ''
+  form.slug = note.slug
+  form.sort = note.sort
+  formError.value = null
+}
+
+function toPayload(): NoteWritePayload {
+  return {
+    title: form.title.trim(),
+    summary: form.summary.trim() || null,
+    slug: form.slug.trim(),
+    sort: form.sort,
+  }
+}
+
+async function submitForm() {
+  formError.value = null
+  if (!form.title.trim() || !form.slug.trim()) {
+    formError.value = '标题与 slug 为必填项'
+    return
+  }
+  if (!slugPattern.test(form.slug.trim())) {
+    formError.value = 'slug 需为小写 kebab-case，例如 vertical-slice'
+    return
+  }
+
+  saving.value = true
+  try {
+    const payload = toPayload()
+    if (editingId.value == null) {
+      await createNote(payload)
+    } else {
+      await updateNote(editingId.value, payload)
+    }
+    resetForm()
+    await loadNotes()
+  } catch (e) {
+    formError.value = axiosMessage(e, '保存失败')
+  } finally {
+    saving.value = false
+  }
+}
+
+async function removeNote(note: NoteItem) {
+  const confirmed = window.confirm(`确认软删除「${note.title}」？公开页将不再显示。`)
+  if (!confirmed) {
+    return
+  }
+  try {
+    await deleteNote(note.id)
+    if (editingId.value === note.id) {
+      resetForm()
+    }
+    await loadNotes()
+  } catch (e) {
+    error.value = axiosMessage(e, '删除失败')
+  }
+}
+
+onMounted(() => {
+  void loadNotes()
+})
+</script>
+
+<template>
+  <section class="mx-auto max-w-4xl px-4 py-12">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="mb-2 text-sm tracking-wide text-teal-300/80">Notes Admin</p>
+        <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">笔记管理</h1>
+        <p class="mt-2 max-w-xl text-sm text-zinc-400">
+          笔记 CRUD。写接口需 JWT；slug 唯一；删除为软删除（INACTIVE）。
+        </p>
+      </div>
+      <RouterLink to="/notes" class="text-sm text-teal-300 hover:underline">
+        返回公开笔记
+      </RouterLink>
+    </div>
+
+    <div
+      v-if="error"
+      class="mb-6 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-rose-200"
+    >
+      {{ error }}
+    </div>
+
+    <form
+      class="mb-8 space-y-4 rounded-lg border border-white/10 bg-zinc-900/50 p-4"
+      @submit.prevent="submitForm"
+    >
+      <h2 class="text-sm font-medium text-zinc-300">
+        {{ editingId == null ? '新增笔记' : `编辑笔记 #${editingId}` }}
+      </h2>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block text-sm text-zinc-300 sm:col-span-2">
+          标题 *
+          <input
+            v-model="form.title"
+            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+            required
+          />
+        </label>
+        <label class="block text-sm text-zinc-300 sm:col-span-2">
+          摘要
+          <textarea
+            v-model="form.summary"
+            rows="3"
+            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+          />
+        </label>
+        <label class="block text-sm text-zinc-300">
+          slug *
+          <input
+            v-model="form.slug"
+            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+            placeholder="vertical-slice-development"
+            required
+          />
+        </label>
+        <label class="block text-sm text-zinc-300">
+          排序
+          <input
+            v-model.number="form.sort"
+            type="number"
+            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+          />
+        </label>
+      </div>
+
+      <p v-if="formError" class="text-sm text-rose-300">{{ formError }}</p>
+
+      <div class="flex flex-wrap gap-3">
+        <button
+          type="submit"
+          class="rounded-md bg-teal-400 px-4 py-2 text-sm font-medium text-zinc-950 disabled:opacity-60"
+          :disabled="saving"
+        >
+          {{ saving ? '保存中…' : editingId == null ? '创建笔记' : '更新笔记' }}
+        </button>
+        <button
+          v-if="editingId != null"
+          type="button"
+          class="rounded-md border border-white/15 px-4 py-2 text-sm text-zinc-300"
+          @click="resetForm"
+        >
+          取消编辑
+        </button>
+      </div>
+    </form>
+
+    <div
+      v-if="loading"
+      class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
+    >
+      加载中…
+    </div>
+
+    <div v-else class="overflow-x-auto rounded-lg border border-white/10">
+      <table class="min-w-full text-left text-sm">
+        <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+          <tr>
+            <th class="px-3 py-3 font-medium">标题</th>
+            <th class="px-3 py-3 font-medium">slug</th>
+            <th class="px-3 py-3 font-medium">排序</th>
+            <th class="px-3 py-3 font-medium">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="note in notes"
+            :key="note.id"
+            class="border-b border-white/5 text-zinc-200"
+          >
+            <td class="px-3 py-3">
+              <div class="font-medium text-zinc-100">{{ note.title }}</div>
+              <div class="mt-1 max-w-md truncate text-xs text-zinc-500">
+                {{ note.summary || '暂无摘要' }}
+              </div>
+            </td>
+            <td class="px-3 py-3 text-zinc-400">{{ note.slug }}</td>
+            <td class="px-3 py-3 text-zinc-400">{{ note.sort }}</td>
+            <td class="px-3 py-3">
+              <div class="flex gap-3">
+                <button
+                  class="text-teal-300 hover:underline"
+                  type="button"
+                  @click="startEdit(note)"
+                >
+                  编辑
+                </button>
+                <button
+                  class="text-rose-300 hover:underline"
+                  type="button"
+                  @click="removeNote(note)"
+                >
+                  删除
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr v-if="notes.length === 0">
+            <td colspan="4" class="px-3 py-8 text-center text-zinc-500">暂无有效笔记</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</template>
