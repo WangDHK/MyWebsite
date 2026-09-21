@@ -28,7 +28,14 @@ Browser
 
 ### Demo smoke slice
 
-`GET /api/demo-items` returns active rows from `demo_item`.
+`GET /api/demo-items` remains as an early Phase-1 smoke endpoint.
+Home no longer renders demo items.
+
+### Home
+
+- Frontend route: `/`
+- Product entry page: greeting from `GET /api/about` + links into Navigation / Projects / Resources / Share / Notes / About
+- No hardcoded profile content in the view (profile comes from API)
 
 ### Navigation
 
