@@ -2,6 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/modules/home/views/HomeView.vue'
 import NavigationView from '@/modules/navigation/views/NavigationView.vue'
 import NavigationAdminView from '@/modules/navigation/views/NavigationAdminView.vue'
+import LoginView from '@/modules/auth/views/LoginView.vue'
+import { isAuthenticated } from '@/modules/auth/utils/tokenStorage'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -20,8 +22,32 @@ const router = createRouter({
       path: '/navigation/admin',
       name: 'navigation-admin',
       component: NavigationAdminView,
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: LoginView,
+      meta: { guestOnly: true },
     },
   ],
+})
+
+router.beforeEach((to) => {
+  const loggedIn = isAuthenticated()
+
+  if (to.meta.requiresAuth && !loggedIn) {
+    return {
+      name: 'login',
+      query: { redirect: to.fullPath },
+    }
+  }
+
+  if (to.meta.guestOnly && loggedIn && to.name === 'login') {
+    return { name: 'navigation-admin' }
+  }
+
+  return true
 })
 
 export default router

@@ -1,5 +1,12 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
+import { useAuthStore } from '@/modules/auth/stores/auth'
+
+const authStore = useAuthStore()
+
+function logout() {
+  authStore.logout()
+}
 </script>
 
 <template>
@@ -31,6 +38,22 @@ import { RouterLink, RouterView } from 'vue-router'
           >
             Admin
           </RouterLink>
+          <RouterLink
+            v-if="!authStore.isLoggedIn"
+            to="/login"
+            class="text-zinc-400 transition hover:text-zinc-100"
+            exact-active-class="!text-teal-300"
+          >
+            Login
+          </RouterLink>
+          <button
+            v-else
+            type="button"
+            class="text-zinc-400 transition hover:text-zinc-100"
+            @click="logout"
+          >
+            Logout ({{ authStore.username }})
+          </button>
         </nav>
       </div>
     </header>

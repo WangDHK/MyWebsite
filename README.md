@@ -24,7 +24,23 @@ Default connection (override with env vars):
 | `DB_PASSWORD` | `123456` |
 
 Schema reference: `docs/sql/schema.sql`  
-On first boot, JPA `ddl-auto=update` creates tables and seeds two demo rows.
+On first boot, JPA `ddl-auto=update` creates tables and seeds demo/navigation/admin data.
+
+## Auth (JWT)
+
+| Item | Dev default |
+|------|-------------|
+| Username | `admin` |
+| Password | `123456` |
+| JWT secret | `JWT_SECRET` env (see `application.yml`) |
+
+Change password and JWT secret before production.
+
+Login:
+
+```bash
+curl -X POST http://localhost:8080/api/auth/login -H "Content-Type: application/json" -d "{\"username\":\"admin\",\"password\":\"123456\"}"
+```
 
 ## Start backend
 
@@ -37,7 +53,7 @@ Checks:
 
 ```bash
 curl http://localhost:8080/api/health
-curl http://localhost:8080/api/demo-items
+curl http://localhost:8080/api/navigation
 ```
 
 ## Start frontend
@@ -50,9 +66,4 @@ npm run dev
 
 Open `http://localhost:5173`. API calls use `/api` and are proxied to `8080`.
 
-## Phase 1 verification path
-
-```
-Browser → Vue (TS) → Axios → /api/demo-items
-  → Controller → Service → Repository → MySQL → JSON → UI
-```
+Admin: `/login` → `/navigation/admin`

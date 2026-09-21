@@ -222,7 +222,7 @@ onMounted(() => {
         <p class="mb-2 text-sm tracking-wide text-teal-300/80">Navigation Admin</p>
         <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">导航管理</h1>
         <p class="mt-2 max-w-xl text-sm text-zinc-400">
-          分类与链接 CRUD（暂无登录）。删除均为软删除；有活跃链接时不能删分类。
+          分类与链接 CRUD。写接口需 JWT；删除均为软删除；有活跃链接时不能删分类。
         </p>
       </div>
       <RouterLink to="/navigation" class="text-sm text-teal-300 hover:underline">

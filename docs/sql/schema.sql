@@ -35,3 +35,11 @@ CREATE TABLE IF NOT EXISTS navigation (
     CONSTRAINT fk_navigation_category
         FOREIGN KEY (category_id) REFERENCES nav_category (id)
 );
+
+CREATE TABLE IF NOT EXISTS admin_user (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(64) NOT NULL UNIQUE,
+    password_hash VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP(6) NOT NULL,
+    updated_at TIMESTAMP(6) NOT NULL
+);

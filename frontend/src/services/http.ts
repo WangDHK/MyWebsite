@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { getToken, clearAuthSession } from '@/modules/auth/utils/tokenStorage'
 
 const http = axios.create({
   baseURL: import.meta.env.VITE_API_BASE,
@@ -8,9 +9,23 @@ const http = axios.create({
   },
 })
 
+http.interceptors.request.use((config) => {
+  const token = getToken()
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
+})
+
 http.interceptors.response.use(
   (response) => response,
   (error: unknown) => {
+    if (axios.isAxiosError(error) && error.response?.status === 401) {
+      const url = error.config?.url ?? ''
+      if (!url.includes('/auth/login')) {
+        clearAuthSession()
+      }
+    }
     return Promise.reject(error)
   },
 )

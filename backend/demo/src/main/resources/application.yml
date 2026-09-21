@@ -17,3 +17,12 @@ spring:
 
 server:
   port: 8080
+
+app:
+  jwt:
+    # Override in production via JWT_SECRET (must be >= 32 chars for HS256)
+    secret: ${JWT_SECRET:jasper-platform-dev-secret-change-me-32b}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:86400}
+  admin:
+    bootstrap-username: ${ADMIN_USERNAME:admin}
+    bootstrap-password: ${ADMIN_PASSWORD:123456}
