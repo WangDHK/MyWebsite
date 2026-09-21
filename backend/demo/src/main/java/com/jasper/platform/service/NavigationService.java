@@ -3,6 +3,7 @@ package com.jasper.platform.service;
 import com.jasper.platform.dto.NavigationCategoryResponse;
 import com.jasper.platform.dto.NavigationLinkResponse;
 import com.jasper.platform.dto.NavigationTreeResponse;
+import com.jasper.platform.dto.NavigationWriteRequest;
 import com.jasper.platform.entity.NavCategory;
 import com.jasper.platform.entity.Navigation;
 import com.jasper.platform.entity.PublishStatus;
@@ -12,8 +13,10 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class NavigationService {
@@ -57,6 +60,65 @@ public class NavigationService {
         return new NavigationTreeResponse(categoryResponses);
     }
 
+    @Transactional(readOnly = true)
+    public NavigationLinkResponse getActiveLink(Long id) {
+        Navigation link = findActiveLink(id);
+        return toLinkResponse(link, link.getCategory().getId());
+    }
+
+    @Transactional
+    public NavigationLinkResponse createLink(NavigationWriteRequest request) {
+        NavCategory category = findActiveCategory(request.categoryId());
+        Navigation link = new Navigation();
+        applyWriteRequest(link, request, category);
+        link.setStatus(PublishStatus.ACTIVE);
+        Navigation saved = navigationRepository.save(link);
+        return toLinkResponse(saved, category.getId());
+    }
+
+    @Transactional
+    public NavigationLinkResponse updateLink(Long id, NavigationWriteRequest request) {
+        Navigation link = findActiveLink(id);
+        NavCategory category = findActiveCategory(request.categoryId());
+        applyWriteRequest(link, request, category);
+        Navigation saved = navigationRepository.save(link);
+        return toLinkResponse(saved, category.getId());
+    }
+
+    @Transactional
+    public void softDeleteLink(Long id) {
+        Navigation link = findActiveLink(id);
+        link.setStatus(PublishStatus.INACTIVE);
+        navigationRepository.save(link);
+    }
+
+    private void applyWriteRequest(Navigation link, NavigationWriteRequest request, NavCategory category) {
+        link.setName(request.name().trim());
+        link.setDescription(blankToNull(request.description()));
+        link.setUrl(request.url().trim());
+        link.setIcon(blankToNull(request.icon()));
+        link.setCategory(category);
+        link.setSort(request.sort());
+    }
+
+    private Navigation findActiveLink(Long id) {
+        Navigation link = navigationRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Navigation link not found"));
+        if (link.getStatus() != PublishStatus.ACTIVE) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Navigation link not found");
+        }
+        return link;
+    }
+
+    private NavCategory findActiveCategory(Long categoryId) {
+        NavCategory category = navCategoryRepository.findById(categoryId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Category not found"));
+        if (category.getStatus() != PublishStatus.ACTIVE) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Category is not active");
+        }
+        return category;
+    }
+
     private NavigationLinkResponse toLinkResponse(Navigation link, Long categoryId) {
         return new NavigationLinkResponse(
                 link.getId(),
@@ -68,5 +130,12 @@ public class NavigationService {
                 link.getSort(),
                 link.getStatus()
         );
+    }
+
+    private String blankToNull(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        return value.trim();
     }
 }

@@ -24,6 +24,13 @@ import { RouterLink, RouterView } from 'vue-router'
           >
             Navigation
           </RouterLink>
+          <RouterLink
+            to="/navigation/admin"
+            class="text-zinc-400 transition hover:text-zinc-100"
+            exact-active-class="!text-teal-300"
+          >
+            Admin
+          </RouterLink>
         </nav>
       </div>
     </header>

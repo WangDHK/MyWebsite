@@ -30,12 +30,17 @@ Browser
 
 `GET /api/demo-items` returns active rows from `demo_item`.
 
-### Navigation (read-only)
+### Navigation
 
 - Tables: `nav_category`, `navigation`
-- API: `GET /api/navigation` → category tree with nested links
-- Frontend route: `/navigation`
+- Public API: `GET /api/navigation` → category tree with nested active links
+- Write API (no auth yet):
+  - `GET /api/navigation/{id}`
+  - `POST /api/navigation`
+  - `PUT /api/navigation/{id}`
+  - `DELETE /api/navigation/{id}` (soft delete → `INACTIVE`)
+- Frontend routes: `/navigation`, `/navigation/admin`
 
 ## Explicit non-goals (current stage)
 
-Redis, Nginx, Docker orchestration, auth/RBAC, GraphQL, microservices, navigation write APIs.
+Redis, Nginx, Docker orchestration, auth/RBAC, GraphQL, microservices, category write APIs.
