@@ -1,11 +1,30 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { fetchNavigationTree } from '@/modules/navigation/services/navigationService'
 import type { NavigationCategory } from '@/modules/navigation/types/navigation'
 
 const categories = ref<NavigationCategory[]>([])
+const keyword = ref('')
 const loading = ref(false)
 const error = ref<string | null>(null)
+
+const filteredCategories = computed(() => {
+  const query = keyword.value.trim().toLowerCase()
+  if (!query) {
+    return categories.value
+  }
+
+  return categories.value
+    .map((category) => ({
+      ...category,
+      links: category.links.filter((link) => {
+        const name = link.name.toLowerCase()
+        const description = (link.description ?? '').toLowerCase()
+        return name.includes(query) || description.includes(query)
+      }),
+    }))
+    .filter((category) => category.links.length > 0)
+})
 
 onMounted(async () => {
   loading.value = true
@@ -37,6 +56,16 @@ onMounted(async () => {
       </RouterLink>
     </div>
 
+    <label class="mb-8 block text-sm text-zinc-300">
+      搜索
+      <input
+        v-model="keyword"
+        type="search"
+        placeholder="按名称或简介过滤"
+        class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-teal-400/50"
+      />
+    </label>
+
     <div
       v-if="loading"
       class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
@@ -52,7 +81,7 @@ onMounted(async () => {
     </div>
 
     <div v-else class="space-y-10">
-      <section v-for="category in categories" :key="category.id">
+      <section v-for="category in filteredCategories" :key="category.id">
         <h2 class="mb-4 text-lg font-medium text-zinc-100">{{ category.name }}</h2>
         <ul class="grid gap-3 sm:grid-cols-2">
           <li v-for="link in category.links" :key="link.id">
@@ -87,6 +116,12 @@ onMounted(async () => {
         class="rounded-lg border border-dashed border-white/15 px-4 py-8 text-center text-zinc-500"
       >
         暂无导航分类
+      </p>
+      <p
+        v-else-if="filteredCategories.length === 0"
+        class="rounded-lg border border-dashed border-white/15 px-4 py-8 text-center text-zinc-500"
+      >
+        没有匹配「{{ keyword.trim() }}」的链接
       </p>
     </div>
   </section>
