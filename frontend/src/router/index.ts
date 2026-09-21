@@ -17,7 +17,6 @@ import AboutView from '@/modules/about/views/AboutView.vue'
 import AboutAdminView from '@/modules/about/views/AboutAdminView.vue'
 import LoginView from '@/modules/auth/views/LoginView.vue'
 import { isAuthenticated } from '@/modules/auth/utils/tokenStorage'
-import { fetchAbout } from '@/modules/about/services/aboutService'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -118,7 +117,7 @@ const router = createRouter({
   ],
 })
 
-router.beforeEach(async (to) => {
+router.beforeEach((to) => {
   const loggedIn = isAuthenticated()
 
   if (to.meta.requiresAuth && !loggedIn) {
@@ -130,21 +129,6 @@ router.beforeEach(async (to) => {
 
   if (to.meta.guestOnly && loggedIn && to.name === 'login') {
     return { name: 'admin' }
-  }
-
-  // Desk visibility: PUBLIC | PRIVATE (doc 11 §4). Entry always shown (Q4).
-  if (to.name === 'desk' && !loggedIn) {
-    try {
-      const about = await fetchAbout()
-      if (about.deskVisibility === 'PRIVATE') {
-        return {
-          name: 'login',
-          query: { redirect: to.fullPath },
-        }
-      }
-    } catch {
-      // If about cannot be loaded, allow route; DeskView shows its own error.
-    }
   }
 
   return true

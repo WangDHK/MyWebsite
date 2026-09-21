@@ -32,7 +32,8 @@ public class AboutService {
         profile.setBio(blankToNull(request.bio()));
         profile.setGithubUrl(blankToNull(request.githubUrl()));
         profile.setEmail(blankToNull(request.email()));
-        profile.setDeskVisibility(request.deskVisibility());
+        // Desk and all public pages stay viewable anonymously; edits require JWT admin.
+        profile.setDeskVisibility(DeskVisibility.PUBLIC);
         profile.setWorkStartDate(request.workStartDate());
         return toResponse(aboutProfileRepository.save(profile));
     }
@@ -44,9 +45,6 @@ public class AboutService {
     }
 
     private AboutResponse toResponse(AboutProfile profile) {
-        DeskVisibility visibility = profile.getDeskVisibility() != null
-                ? profile.getDeskVisibility()
-                : DeskVisibility.PUBLIC;
         return new AboutResponse(
                 profile.getId(),
                 profile.getDisplayName(),
@@ -54,7 +52,6 @@ public class AboutService {
                 profile.getBio(),
                 profile.getGithubUrl(),
                 profile.getEmail(),
-                visibility,
                 profile.getWorkStartDate(),
                 profile.getCreatedAt(),
                 profile.getUpdatedAt()

@@ -141,18 +141,18 @@ Home no longer renders demo items.
 - Table: `about_profile` (single-row profile)
 - Public API: `GET /api/about`
 - Admin API (JWT): `PUT /api/about`
-- Fields: displayName, headline, bio, githubUrl, email, deskVisibility (`PUBLIC`|`PRIVATE`), workStartDate
+- Fields: displayName, headline, bio, githubUrl, email, workStartDate
 - Frontend routes: `/about`, `/about/admin` (auth)
-- Seeded default profile on first boot; existing rows backfill desk fields if null
+- Seeded default profile on first boot; existing rows backfill workStartDate if null
 - Listed in `/admin` hub
-- Desk visibility + work-day start are edited on `/about/admin`
+- Work-day start is edited on `/about/admin`
+- Visibility model: public read for all content pages including Desk; JWT required only for writes/admin
 
 ### Desk
 
-- Frontend route: `/desk`
+- Frontend route: `/desk` (anonymous OK)
 - Widgets: Identity, Work days, Calendar UI (no events), Module shortcuts
-- Visibility follows `about.deskVisibility`; `PRIVATE` redirects anonymous users to login (Desk link still shown)
-- Requirements: `docs/plan/11-界面与Desk要求.md` (V2)
+- Requirements: `docs/plan/11-界面与Desk要求.md` (V2; desk-private mode removed)
 
 ## Local Docker stack (O1)
 

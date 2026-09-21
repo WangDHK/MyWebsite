@@ -44,7 +44,8 @@ public class AboutDataInitializer implements ApplicationRunner {
 
         for (AboutProfile profile : aboutProfileRepository.findAll()) {
             boolean dirty = false;
-            if (profile.getDeskVisibility() == null) {
+            if (profile.getDeskVisibility() == null
+                    || profile.getDeskVisibility() != DeskVisibility.PUBLIC) {
                 profile.setDeskVisibility(DeskVisibility.PUBLIC);
                 dirty = true;
             }
