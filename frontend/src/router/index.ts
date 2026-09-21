@@ -7,6 +7,7 @@ import ProjectsAdminView from '@/modules/projects/views/ProjectsAdminView.vue'
 import ResourcesView from '@/modules/resources/views/ResourcesView.vue'
 import ResourcesAdminView from '@/modules/resources/views/ResourcesAdminView.vue'
 import ShareView from '@/modules/share/views/ShareView.vue'
+import ShareAdminView from '@/modules/share/views/ShareAdminView.vue'
 import LoginView from '@/modules/auth/views/LoginView.vue'
 import { isAuthenticated } from '@/modules/auth/utils/tokenStorage'
 
@@ -55,6 +56,12 @@ const router = createRouter({
       path: '/share',
       name: 'share',
       component: ShareView,
+    },
+    {
+      path: '/share/admin',
+      name: 'share-admin',
+      component: ShareAdminView,
+      meta: { requiresAuth: true },
     },
     {
       path: '/login',

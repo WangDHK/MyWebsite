@@ -11,3 +11,11 @@ export interface ShareItem {
   createdAt: string
   updatedAt: string
 }
+
+export interface ShareWritePayload {
+  title: string
+  summary: string | null
+  url: string | null
+  source: string | null
+  sort: number
+}
