@@ -30,6 +30,12 @@ const modules = [
     to: '/notes/admin',
     publicTo: '/notes',
   },
+  {
+    title: 'About',
+    description: '关于我资料：显示名、简介、社交链接。',
+    to: '/about/admin',
+    publicTo: '/about',
+  },
 ] as const
 </script>
 

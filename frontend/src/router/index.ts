@@ -12,6 +12,8 @@ import NotesView from '@/modules/notes/views/NotesView.vue'
 import NotesAdminView from '@/modules/notes/views/NotesAdminView.vue'
 import NoteDetailView from '@/modules/notes/views/NoteDetailView.vue'
 import AdminHubView from '@/modules/admin/views/AdminHubView.vue'
+import AboutView from '@/modules/about/views/AboutView.vue'
+import AboutAdminView from '@/modules/about/views/AboutAdminView.vue'
 import LoginView from '@/modules/auth/views/LoginView.vue'
 import { isAuthenticated } from '@/modules/auth/utils/tokenStorage'
 
@@ -87,6 +89,17 @@ const router = createRouter({
       path: '/admin',
       name: 'admin',
       component: AdminHubView,
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/about',
+      name: 'about',
+      component: AboutView,
+    },
+    {
+      path: '/about/admin',
+      name: 'about-admin',
+      component: AboutAdminView,
       meta: { requiresAuth: true },
     },
     {

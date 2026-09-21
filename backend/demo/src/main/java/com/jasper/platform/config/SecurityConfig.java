@@ -41,6 +41,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/shares").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/notes").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/notes/by-slug/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/about").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, authException) -> {

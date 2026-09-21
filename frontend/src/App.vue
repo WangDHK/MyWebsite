@@ -66,6 +66,13 @@ function logout() {
             Notes
           </RouterLink>
           <RouterLink
+            to="/about"
+            class="text-zinc-400 transition hover:text-zinc-100"
+            exact-active-class="!text-teal-300"
+          >
+            About
+          </RouterLink>
+          <RouterLink
             to="/admin"
             class="text-zinc-400 transition hover:text-zinc-100"
             :class="{ '!text-teal-300': adminActive }"

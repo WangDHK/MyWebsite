@@ -92,3 +92,14 @@ CREATE TABLE IF NOT EXISTS note (
     created_at TIMESTAMP(6) NOT NULL,
     updated_at TIMESTAMP(6) NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS about_profile (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    display_name VARCHAR(128) NOT NULL,
+    headline VARCHAR(256) NULL,
+    bio TEXT NULL,
+    github_url VARCHAR(512) NULL,
+    email VARCHAR(256) NULL,
+    created_at TIMESTAMP(6) NOT NULL,
+    updated_at TIMESTAMP(6) NOT NULL
+);

@@ -48,7 +48,7 @@ Browser
 - Auth (JWT):
   - `POST /api/auth/login`
   - `GET /api/auth/me`
-  - Public anonymous: `GET /api/navigation`, `GET /api/projects`, `GET /api/resources`, `GET /api/shares`, `GET /api/notes`, `GET /api/notes/by-slug/**`, `GET /api/health`, `GET /api/demo-items`
+  - Public anonymous: `GET /api/navigation`, `GET /api/projects`, `GET /api/resources`, `GET /api/shares`, `GET /api/notes`, `GET /api/notes/by-slug/**`, `GET /api/about`, `GET /api/health`, `GET /api/demo-items`
 - Trash / restore (JWT required):
   - `GET /api/navigation/trash`
   - `POST /api/navigation/{id}/restore` (category must be ACTIVE)
@@ -126,6 +126,16 @@ Browser
 - Hub lists Navigation / Projects / Resources / Share / Notes management pages
 - Module admin URLs (`/*/admin`) remain valid deep links
 - Login default redirect: `/admin`
+
+### About
+
+- Table: `about_profile` (single-row profile)
+- Public API: `GET /api/about`
+- Admin API (JWT): `PUT /api/about`
+- Fields: displayName, headline, bio, githubUrl, email
+- Frontend routes: `/about`, `/about/admin` (auth)
+- Seeded default profile on first boot
+- Listed in `/admin` hub
 
 ## Explicit non-goals (current stage)
 
