@@ -159,9 +159,10 @@ onMounted(() => {
           分享 CRUD。写接口需 JWT；删除进回收站，可恢复。公开列表只显示 ACTIVE。
         </p>
       </div>
-      <RouterLink to="/share" class="text-sm text-teal-300 hover:underline">
-        返回公开分享
-      </RouterLink>
+      <div class="flex flex-wrap gap-4 text-sm">
+        <RouterLink to="/admin" class="text-teal-300 hover:underline">管理中心</RouterLink>
+        <RouterLink to="/share" class="text-zinc-400 hover:underline">返回公开分享</RouterLink>
+      </div>
     </div>
 
     <div

@@ -119,6 +119,14 @@ Browser
 - Detail page renders Markdown with `marked` + `DOMPurify`
 - Seeded sample notes on first boot; existing seed rows backfill body if empty
 
+### Admin hub
+
+- Frontend route: `/admin` (JWT / route guard)
+- Single top-nav **Admin** entry replaces per-module admin links
+- Hub lists Navigation / Projects / Resources / Share / Notes management pages
+- Module admin URLs (`/*/admin`) remain valid deep links
+- Login default redirect: `/admin`
+
 ## Explicit non-goals (current stage)
 
 Redis, Nginx, Docker orchestration, full RBAC, GraphQL, microservices.

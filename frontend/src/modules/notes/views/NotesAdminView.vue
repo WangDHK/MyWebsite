@@ -165,9 +165,10 @@ onMounted(() => {
           笔记 CRUD。写接口需 JWT；slug 唯一；正文支持 Markdown；删除进回收站可恢复。
         </p>
       </div>
-      <RouterLink to="/notes" class="text-sm text-teal-300 hover:underline">
-        返回公开笔记
-      </RouterLink>
+      <div class="flex flex-wrap gap-4 text-sm">
+        <RouterLink to="/admin" class="text-teal-300 hover:underline">管理中心</RouterLink>
+        <RouterLink to="/notes" class="text-zinc-400 hover:underline">返回公开笔记</RouterLink>
+      </div>
     </div>
 
     <div

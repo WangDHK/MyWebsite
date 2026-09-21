@@ -1,8 +1,14 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
+import { computed } from 'vue'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { useAuthStore } from '@/modules/auth/stores/auth'
 
 const authStore = useAuthStore()
+const route = useRoute()
+
+const adminActive = computed(
+  () => route.path === '/admin' || route.path.endsWith('/admin'),
+)
 
 function logout() {
   authStore.logout()
@@ -16,7 +22,7 @@ function logout() {
         <RouterLink to="/" class="text-sm font-semibold tracking-wide text-zinc-100">
           Jasper Platform
         </RouterLink>
-        <nav class="flex items-center gap-4 text-sm">
+        <nav class="flex flex-wrap items-center gap-4 text-sm">
           <RouterLink
             to="/"
             class="text-zinc-400 transition hover:text-zinc-100"
@@ -60,39 +66,11 @@ function logout() {
             Notes
           </RouterLink>
           <RouterLink
-            to="/navigation/admin"
+            to="/admin"
             class="text-zinc-400 transition hover:text-zinc-100"
-            exact-active-class="!text-teal-300"
+            :class="{ '!text-teal-300': adminActive }"
           >
-            Nav Admin
-          </RouterLink>
-          <RouterLink
-            to="/projects/admin"
-            class="text-zinc-400 transition hover:text-zinc-100"
-            exact-active-class="!text-teal-300"
-          >
-            Proj Admin
-          </RouterLink>
-          <RouterLink
-            to="/resources/admin"
-            class="text-zinc-400 transition hover:text-zinc-100"
-            exact-active-class="!text-teal-300"
-          >
-            Res Admin
-          </RouterLink>
-          <RouterLink
-            to="/share/admin"
-            class="text-zinc-400 transition hover:text-zinc-100"
-            exact-active-class="!text-teal-300"
-          >
-            Share Admin
-          </RouterLink>
-          <RouterLink
-            to="/notes/admin"
-            class="text-zinc-400 transition hover:text-zinc-100"
-            exact-active-class="!text-teal-300"
-          >
-            Notes Admin
+            Admin
           </RouterLink>
           <RouterLink
             v-if="!authStore.isLoggedIn"

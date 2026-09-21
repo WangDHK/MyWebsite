@@ -274,9 +274,10 @@ onMounted(() => {
           分类与链接 CRUD。写接口需 JWT；删除进回收站，可恢复。有活跃链接时不能删分类。
         </p>
       </div>
-      <RouterLink to="/navigation" class="text-sm text-teal-300 hover:underline">
-        返回公开导航
-      </RouterLink>
+      <div class="flex flex-wrap gap-4 text-sm">
+        <RouterLink to="/admin" class="text-teal-300 hover:underline">管理中心</RouterLink>
+        <RouterLink to="/navigation" class="text-zinc-400 hover:underline">返回公开导航</RouterLink>
+      </div>
     </div>
 
     <div

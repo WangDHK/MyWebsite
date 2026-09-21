@@ -11,6 +11,7 @@ import ShareAdminView from '@/modules/share/views/ShareAdminView.vue'
 import NotesView from '@/modules/notes/views/NotesView.vue'
 import NotesAdminView from '@/modules/notes/views/NotesAdminView.vue'
 import NoteDetailView from '@/modules/notes/views/NoteDetailView.vue'
+import AdminHubView from '@/modules/admin/views/AdminHubView.vue'
 import LoginView from '@/modules/auth/views/LoginView.vue'
 import { isAuthenticated } from '@/modules/auth/utils/tokenStorage'
 
@@ -83,6 +84,12 @@ const router = createRouter({
       component: NoteDetailView,
     },
     {
+      path: '/admin',
+      name: 'admin',
+      component: AdminHubView,
+      meta: { requiresAuth: true },
+    },
+    {
       path: '/login',
       name: 'login',
       component: LoginView,
@@ -102,7 +109,7 @@ router.beforeEach((to) => {
   }
 
   if (to.meta.guestOnly && loggedIn && to.name === 'login') {
-    return { name: 'navigation-admin' }
+    return { name: 'admin' }
   }
 
   return true
