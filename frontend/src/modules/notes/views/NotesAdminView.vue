@@ -24,6 +24,7 @@ const form = reactive({
   title: '',
   summary: '',
   slug: '',
+  body: '',
   sort: 1,
 })
 
@@ -71,6 +72,7 @@ function resetForm() {
   form.title = ''
   form.summary = ''
   form.slug = ''
+  form.body = ''
   form.sort = 1
   formError.value = null
 }
@@ -80,6 +82,7 @@ function startEdit(note: NoteItem) {
   form.title = note.title
   form.summary = note.summary ?? ''
   form.slug = note.slug
+  form.body = note.body ?? ''
   form.sort = note.sort
   formError.value = null
 }
@@ -89,6 +92,7 @@ function toPayload(): NoteWritePayload {
     title: form.title.trim(),
     summary: form.summary.trim() || null,
     slug: form.slug.trim(),
+    body: form.body.trim() || null,
     sort: form.sort,
   }
 }
@@ -158,7 +162,7 @@ onMounted(() => {
         <p class="mb-2 text-sm tracking-wide text-teal-300/80">Notes Admin</p>
         <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">笔记管理</h1>
         <p class="mt-2 max-w-xl text-sm text-zinc-400">
-          笔记 CRUD。写接口需 JWT；slug 唯一；删除进回收站，可恢复。
+          笔记 CRUD。写接口需 JWT；slug 唯一；支持纯文本正文；删除进回收站可恢复。
         </p>
       </div>
       <RouterLink to="/notes" class="text-sm text-teal-300 hover:underline">
@@ -196,6 +200,15 @@ onMounted(() => {
             v-model="form.summary"
             rows="3"
             class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+          />
+        </label>
+        <label class="block text-sm text-zinc-300 sm:col-span-2">
+          正文
+          <textarea
+            v-model="form.body"
+            rows="8"
+            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 font-mono text-sm text-zinc-100 outline-none focus:border-teal-400/50"
+            placeholder="纯文本正文（后续可升级 Markdown）"
           />
         </label>
         <label class="block text-sm text-zinc-300">

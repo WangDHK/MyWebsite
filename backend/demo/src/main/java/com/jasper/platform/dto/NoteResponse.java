@@ -8,6 +8,7 @@ public record NoteResponse(
         String title,
         String summary,
         String slug,
+        String body,
         Integer sort,
         PublishStatus status,
         Instant createdAt,

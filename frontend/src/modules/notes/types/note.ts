@@ -5,6 +5,7 @@ export interface NoteItem {
   title: string
   summary: string | null
   slug: string
+  body: string | null
   sort: number
   status: PublishStatus
   createdAt: string
@@ -15,5 +16,6 @@ export interface NoteWritePayload {
   title: string
   summary: string | null
   slug: string
+  body: string | null
   sort: number
 }

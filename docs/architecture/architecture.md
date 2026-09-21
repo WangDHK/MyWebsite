@@ -48,7 +48,7 @@ Browser
 - Auth (JWT):
   - `POST /api/auth/login`
   - `GET /api/auth/me`
-  - Public anonymous: `GET /api/navigation`, `GET /api/projects`, `GET /api/resources`, `GET /api/shares`, `GET /api/notes`, `GET /api/health`, `GET /api/demo-items`
+  - Public anonymous: `GET /api/navigation`, `GET /api/projects`, `GET /api/resources`, `GET /api/shares`, `GET /api/notes`, `GET /api/notes/by-slug/**`, `GET /api/health`, `GET /api/demo-items`
 - Trash / restore (JWT required):
   - `GET /api/navigation/trash`
   - `POST /api/navigation/{id}/restore` (category must be ACTIVE)
@@ -101,10 +101,12 @@ Browser
 - Frontend routes: `/share`, `/share/admin` (auth, includes trash)
 - Seeded sample shares on first boot
 
-### Notes (P3 trash / restore)
+### Notes (P4 body + detail)
 
-- Table: `note`
-- Public API: `GET /api/notes` → active notes ordered by sort
+- Table: `note` (includes `body` TEXT)
+- Public API:
+  - `GET /api/notes` → active notes ordered by sort
+  - `GET /api/notes/by-slug/{slug}` → active note detail (anonymous)
 - Admin APIs (JWT required):
   - `GET /api/notes/{id}`
   - `POST /api/notes`
@@ -112,10 +114,10 @@ Browser
   - `DELETE /api/notes/{id}` → soft delete (`INACTIVE`)
   - `GET /api/notes/trash`
   - `POST /api/notes/{id}/restore`
-- Fields: title, summary, slug (unique, kebab-case), sort, status
-- Frontend routes: `/notes`, `/notes/admin` (auth, includes trash)
-- Seeded sample notes on first boot
-- Body / detail page planned for a later slice
+- Fields: title, summary, slug (unique, kebab-case), body (plain text), sort, status
+- Frontend routes: `/notes`, `/notes/:slug`, `/notes/admin` (auth, includes trash)
+- Seeded sample notes on first boot; existing seed rows backfill body if empty
+- Markdown rendering planned for a later slice
 
 ## Explicit non-goals (current stage)
 

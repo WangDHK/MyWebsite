@@ -29,6 +29,9 @@ public class Note {
     @Column(nullable = false, unique = true, length = 128)
     private String slug;
 
+    @Column(columnDefinition = "TEXT")
+    private String body;
+
     @Column(name = "sort_order", nullable = false)
     private Integer sort = 0;
 
@@ -84,6 +87,14 @@ public class Note {
 
     public void setSlug(String slug) {
         this.slug = slug;
+    }
+
+    public String getBody() {
+        return body;
+    }
+
+    public void setBody(String body) {
+        this.body = body;
     }
 
     public Integer getSort() {

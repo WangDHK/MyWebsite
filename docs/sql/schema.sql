@@ -86,6 +86,7 @@ CREATE TABLE IF NOT EXISTS note (
     title VARCHAR(128) NOT NULL,
     summary VARCHAR(1024) NULL,
     slug VARCHAR(128) NOT NULL UNIQUE,
+    body TEXT NULL,
     sort_order INT NOT NULL DEFAULT 0,
     status VARCHAR(32) NOT NULL,
     created_at TIMESTAMP(6) NOT NULL,

@@ -12,6 +12,7 @@ public record NoteWriteRequest(
         @Size(max = 128)
         @Pattern(regexp = "^[a-z0-9]+(?:-[a-z0-9]+)*$", message = "slug must be lowercase kebab-case")
         String slug,
+        @Size(max = 50000) String body,
         @NotNull Integer sort
 ) {
 }

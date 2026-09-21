@@ -20,37 +20,94 @@ public class NoteDataInitializer implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
-        if (noteRepository.count() > 0) {
+        if (noteRepository.count() == 0) {
+            save(
+                    "Vertical slice development",
+                    "Ship one thin end-to-end feature at a time instead of finishing layers horizontally.",
+                    "vertical-slice-development",
+                    """
+                    A vertical slice delivers one thin path through the full stack:
+                    UI → API → service → database → back to UI.
+
+                    Prefer completing a small readable feature over finishing an entire layer.
+                    That keeps the platform shippable after every commit.
+                    """,
+                    1
+            );
+            save(
+                    "JWT for a single-admin site",
+                    "Stateless tokens keep the admin API simple when there is only one operator.",
+                    "jwt-for-single-admin",
+                    """
+                    For a personal platform with one operator, JWT is enough:
+                    login once, send Bearer token on writes, keep public GETs open.
+
+                    Skip full RBAC until there is a real second role to protect.
+                    """,
+                    2
+            );
+            save(
+                    "Soft delete before hard delete",
+                    "INACTIVE status plus trash restore is safer while the data model is still evolving.",
+                    "soft-delete-before-hard-delete",
+                    """
+                    Soft delete keeps recovery cheap while schemas and product rules still change.
+                    Trash + restore is usually enough for personal content modules.
+
+                    Hard delete can wait until retention rules are clear.
+                    """,
+                    3
+            );
             return;
         }
 
-        save(
-                "Vertical slice development",
-                "Ship one thin end-to-end feature at a time instead of finishing layers horizontally.",
+        backfillBodyIfMissing(
                 "vertical-slice-development",
-                1
+                """
+                A vertical slice delivers one thin path through the full stack:
+                UI → API → service → database → back to UI.
+
+                Prefer completing a small readable feature over finishing an entire layer.
+                That keeps the platform shippable after every commit.
+                """
         );
-        save(
-                "JWT for a single-admin site",
-                "Stateless tokens keep the admin API simple when there is only one operator.",
+        backfillBodyIfMissing(
                 "jwt-for-single-admin",
-                2
+                """
+                For a personal platform with one operator, JWT is enough:
+                login once, send Bearer token on writes, keep public GETs open.
+
+                Skip full RBAC until there is a real second role to protect.
+                """
         );
-        save(
-                "Soft delete before hard delete",
-                "INACTIVE status plus trash restore is safer while the data model is still evolving.",
+        backfillBodyIfMissing(
                 "soft-delete-before-hard-delete",
-                3
+                """
+                Soft delete keeps recovery cheap while schemas and product rules still change.
+                Trash + restore is usually enough for personal content modules.
+
+                Hard delete can wait until retention rules are clear.
+                """
         );
     }
 
-    private void save(String title, String summary, String slug, int sort) {
+    private void save(String title, String summary, String slug, String body, int sort) {
         Note note = new Note();
         note.setTitle(title);
         note.setSummary(summary);
         note.setSlug(slug);
+        note.setBody(body.strip());
         note.setSort(sort);
         note.setStatus(PublishStatus.ACTIVE);
         noteRepository.save(note);
+    }
+
+    private void backfillBodyIfMissing(String slug, String body) {
+        noteRepository.findBySlugAndStatus(slug, PublishStatus.ACTIVE).ifPresent(note -> {
+            if (note.getBody() == null || note.getBody().isBlank()) {
+                note.setBody(body.strip());
+                noteRepository.save(note);
+            }
+        });
     }
 }

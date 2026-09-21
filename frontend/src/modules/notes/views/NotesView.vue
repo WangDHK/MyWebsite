@@ -28,7 +28,7 @@ onMounted(async () => {
         <p class="mb-2 text-sm tracking-wide text-teal-300/80">Notes</p>
         <h1 class="mb-3 text-3xl font-semibold tracking-tight text-zinc-50">文章 / 笔记</h1>
         <p class="max-w-xl text-zinc-400">
-          公开只读列表。首版含标题、摘要与 slug；正文详情将在后续阶段加入。
+          公开笔记列表。点击标题可查看正文详情。
         </p>
       </div>
       <RouterLink to="/notes/admin" class="text-sm text-teal-300 hover:underline">
@@ -58,7 +58,12 @@ onMounted(async () => {
       >
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="min-w-0 flex-1">
-            <h2 class="text-lg font-medium text-zinc-100">{{ note.title }}</h2>
+            <RouterLink
+              :to="`/notes/${note.slug}`"
+              class="text-lg font-medium text-zinc-100 hover:text-teal-300"
+            >
+              {{ note.title }}
+            </RouterLink>
             <p class="mt-2 text-sm text-zinc-400">
               {{ note.summary || '暂无摘要' }}
             </p>

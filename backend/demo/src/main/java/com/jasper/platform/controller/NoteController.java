@@ -36,6 +36,11 @@ public class NoteController {
         return noteService.listInactiveNotes();
     }
 
+    @GetMapping("/by-slug/{slug}")
+    public NoteResponse getNoteBySlug(@PathVariable String slug) {
+        return noteService.getActiveNoteBySlug(slug);
+    }
+
     @PostMapping("/{id}/restore")
     public NoteResponse restoreNote(@PathVariable Long id) {
         return noteService.restoreNote(id);

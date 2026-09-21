@@ -11,6 +11,11 @@ export async function fetchNote(id: number): Promise<NoteItem> {
   return data
 }
 
+export async function fetchNoteBySlug(slug: string): Promise<NoteItem> {
+  const { data } = await http.get<NoteItem>(`/notes/by-slug/${encodeURIComponent(slug)}`)
+  return data
+}
+
 export async function createNote(payload: NoteWritePayload): Promise<NoteItem> {
   const { data } = await http.post<NoteItem>('/notes', payload)
   return data

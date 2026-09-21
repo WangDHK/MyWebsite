@@ -6,6 +6,7 @@ import com.jasper.platform.entity.Note;
 import com.jasper.platform.entity.PublishStatus;
 import com.jasper.platform.repository.NoteRepository;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,6 +31,13 @@ public class NoteService {
     @Transactional(readOnly = true)
     public NoteResponse getActiveNote(Long id) {
         return toResponse(findActiveNote(id));
+    }
+
+    @Transactional(readOnly = true)
+    public NoteResponse getActiveNoteBySlug(String slug) {
+        Note note = noteRepository.findBySlugAndStatus(slug, PublishStatus.ACTIVE)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Note not found"));
+        return toResponse(note);
     }
 
     @Transactional
@@ -87,6 +95,7 @@ public class NoteService {
         note.setTitle(request.title().trim());
         note.setSummary(blankToNull(request.summary()));
         note.setSlug(slug);
+        note.setBody(blankToNull(request.body()));
         note.setSort(request.sort());
     }
 
@@ -105,6 +114,7 @@ public class NoteService {
                 note.getTitle(),
                 note.getSummary(),
                 note.getSlug(),
+                note.getBody(),
                 note.getSort(),
                 note.getStatus(),
                 note.getCreatedAt(),
