@@ -27,3 +27,13 @@ export async function updateResource(
 export async function deleteResource(id: number): Promise<void> {
   await http.delete(`/resources/${id}`)
 }
+
+export async function fetchTrashedResources(): Promise<ResourceItem[]> {
+  const { data } = await http.get<ResourceItem[]>('/resources/trash')
+  return data
+}
+
+export async function restoreResource(id: number): Promise<ResourceItem> {
+  const { data } = await http.post<ResourceItem>(`/resources/${id}/restore`)
+  return data
+}

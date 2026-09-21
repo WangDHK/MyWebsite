@@ -56,6 +56,25 @@ public class ResourceService {
         techResourceRepository.save(resource);
     }
 
+    @Transactional(readOnly = true)
+    public List<ResourceResponse> listInactiveResources() {
+        return techResourceRepository.findByStatusOrderBySortAscIdAsc(PublishStatus.INACTIVE).stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    @Transactional
+    public ResourceResponse restoreResource(Long id) {
+        TechResource resource = techResourceRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Resource not found"));
+        if (resource.getStatus() != PublishStatus.INACTIVE) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Resource is not in trash");
+        }
+        resource.setStatus(PublishStatus.ACTIVE);
+        TechResource saved = techResourceRepository.save(resource);
+        return toResponse(saved);
+    }
+
     private void applyWriteRequest(TechResource resource, ResourceWriteRequest request) {
         resource.setTitle(request.title().trim());
         resource.setSummary(blankToNull(request.summary()));

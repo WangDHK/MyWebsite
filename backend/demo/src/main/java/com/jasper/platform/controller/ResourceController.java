@@ -31,6 +31,16 @@ public class ResourceController {
         return resourceService.listActiveResources();
     }
 
+    @GetMapping("/trash")
+    public List<ResourceResponse> listTrashedResources() {
+        return resourceService.listInactiveResources();
+    }
+
+    @PostMapping("/{id}/restore")
+    public ResourceResponse restoreResource(@PathVariable Long id) {
+        return resourceService.restoreResource(id);
+    }
+
     @GetMapping("/{id}")
     public ResourceResponse getResource(@PathVariable Long id) {
         return resourceService.getActiveResource(id);

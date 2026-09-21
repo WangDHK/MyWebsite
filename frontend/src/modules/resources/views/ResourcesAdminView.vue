@@ -5,12 +5,16 @@ import {
   createResource,
   deleteResource,
   fetchResources,
+  fetchTrashedResources,
+  restoreResource,
   updateResource,
 } from '@/modules/resources/services/resourceService'
 import type { ResourceItem, ResourceWritePayload } from '@/modules/resources/types/resource'
 
 const resources = ref<ResourceItem[]>([])
+const trashedResources = ref<ResourceItem[]>([])
 const loading = ref(false)
+const trashLoading = ref(false)
 const saving = ref(false)
 const error = ref<string | null>(null)
 const formError = ref<string | null>(null)
@@ -43,6 +47,22 @@ async function loadResources() {
   } finally {
     loading.value = false
   }
+}
+
+async function loadTrash() {
+  trashLoading.value = true
+  try {
+    trashedResources.value = await fetchTrashedResources()
+  } catch (e) {
+    error.value = axiosMessage(e, '加载回收站失败')
+    trashedResources.value = []
+  } finally {
+    trashLoading.value = false
+  }
+}
+
+async function refreshAll() {
+  await Promise.all([loadResources(), loadTrash()])
 }
 
 function resetForm() {
@@ -91,7 +111,7 @@ async function submitForm() {
       await updateResource(editingId.value, payload)
     }
     resetForm()
-    await loadResources()
+    await refreshAll()
   } catch (e) {
     formError.value = axiosMessage(e, '保存失败')
   } finally {
@@ -100,7 +120,7 @@ async function submitForm() {
 }
 
 async function removeResource(item: ResourceItem) {
-  const confirmed = window.confirm(`确认软删除「${item.title}」？公开页将不再显示。`)
+  const confirmed = window.confirm(`确认软删除「${item.title}」？可在回收站恢复。`)
   if (!confirmed) {
     return
   }
@@ -109,14 +129,23 @@ async function removeResource(item: ResourceItem) {
     if (editingId.value === item.id) {
       resetForm()
     }
-    await loadResources()
+    await refreshAll()
   } catch (e) {
     error.value = axiosMessage(e, '删除失败')
   }
 }
 
+async function restoreResourceItem(item: ResourceItem) {
+  try {
+    await restoreResource(item.id)
+    await refreshAll()
+  } catch (e) {
+    error.value = axiosMessage(e, '恢复失败')
+  }
+}
+
 onMounted(() => {
-  void loadResources()
+  void refreshAll()
 })
 </script>
 
@@ -127,7 +156,7 @@ onMounted(() => {
         <p class="mb-2 text-sm tracking-wide text-teal-300/80">Resources Admin</p>
         <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">资源管理</h1>
         <p class="mt-2 max-w-xl text-sm text-zinc-400">
-          资源 CRUD。写接口需 JWT；删除为软删除（INACTIVE），公开列表只显示 ACTIVE。
+          资源 CRUD。写接口需 JWT；删除进回收站，可恢复。公开列表只显示 ACTIVE。
         </p>
       </div>
       <RouterLink to="/resources" class="text-sm text-teal-300 hover:underline">
@@ -270,5 +299,56 @@ onMounted(() => {
         </tbody>
       </table>
     </div>
+
+    <section class="mt-12">
+      <h2 class="mb-4 text-xl font-medium text-zinc-100">回收站</h2>
+      <p class="mb-4 text-sm text-zinc-500">软删除的资源会出现在这里，恢复后重新出现在公开列表。</p>
+
+      <div
+        v-if="trashLoading"
+        class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
+      >
+        回收站加载中…
+      </div>
+
+      <div v-else class="overflow-x-auto rounded-lg border border-white/10">
+        <table class="min-w-full text-left text-sm">
+          <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+            <tr>
+              <th class="px-3 py-3 font-medium">标题</th>
+              <th class="px-3 py-3 font-medium">分类</th>
+              <th class="px-3 py-3 font-medium">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="item in trashedResources"
+              :key="item.id"
+              class="border-b border-white/5 text-zinc-200"
+            >
+              <td class="px-3 py-3">
+                <div class="font-medium text-zinc-100">{{ item.title }}</div>
+                <div class="mt-1 max-w-md truncate text-xs text-zinc-500">
+                  {{ item.url || item.summary || '暂无链接' }}
+                </div>
+              </td>
+              <td class="px-3 py-3 text-zinc-400">{{ item.category || '未分类' }}</td>
+              <td class="px-3 py-3">
+                <button
+                  class="text-teal-300 hover:underline"
+                  type="button"
+                  @click="restoreResourceItem(item)"
+                >
+                  恢复
+                </button>
+              </td>
+            </tr>
+            <tr v-if="trashedResources.length === 0">
+              <td colspan="3" class="px-3 py-6 text-center text-zinc-500">暂无已删除资源</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </section>
 </template>

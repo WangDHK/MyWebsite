@@ -71,7 +71,7 @@ Browser
 - Frontend routes: `/projects`, `/projects/admin` (auth, includes trash)
 - Seeded sample projects on first boot
 
-### Resources (P2 admin CRUD + soft delete)
+### Resources (P3 trash / restore)
 
 - Table: `tech_resource` (entity `TechResource` to avoid Spring `Resource` clash)
 - Public API: `GET /api/resources` → active resources ordered by sort
@@ -80,10 +80,11 @@ Browser
   - `POST /api/resources`
   - `PUT /api/resources/{id}`
   - `DELETE /api/resources/{id}` → soft delete (`INACTIVE`)
+  - `GET /api/resources/trash`
+  - `POST /api/resources/{id}/restore`
 - Fields: title, summary, url, category (string), sort, status
-- Frontend routes: `/resources`, `/resources/admin` (auth)
+- Frontend routes: `/resources`, `/resources/admin` (auth, includes trash)
 - Seeded sample resources on first boot
-- Trash / restore planned for a later slice
 
 ## Explicit non-goals (current stage)
 
