@@ -1,3 +1,5 @@
+export type DeskVisibility = 'PUBLIC' | 'PRIVATE'
+
 export interface AboutProfile {
   id: number
   displayName: string
@@ -5,6 +7,8 @@ export interface AboutProfile {
   bio: string | null
   githubUrl: string | null
   email: string | null
+  deskVisibility: DeskVisibility
+  workStartDate: string | null
   createdAt: string
   updatedAt: string
 }
@@ -15,4 +19,6 @@ export interface AboutWritePayload {
   bio: string | null
   githubUrl: string | null
   email: string | null
+  deskVisibility: DeskVisibility
+  workStartDate: string | null
 }

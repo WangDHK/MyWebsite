@@ -141,10 +141,18 @@ Home no longer renders demo items.
 - Table: `about_profile` (single-row profile)
 - Public API: `GET /api/about`
 - Admin API (JWT): `PUT /api/about`
-- Fields: displayName, headline, bio, githubUrl, email
+- Fields: displayName, headline, bio, githubUrl, email, deskVisibility (`PUBLIC`|`PRIVATE`), workStartDate
 - Frontend routes: `/about`, `/about/admin` (auth)
-- Seeded default profile on first boot
+- Seeded default profile on first boot; existing rows backfill desk fields if null
 - Listed in `/admin` hub
+- Desk visibility + work-day start are edited on `/about/admin`
+
+### Desk
+
+- Frontend route: `/desk`
+- Widgets: Identity, Work days, Calendar UI (no events), Module shortcuts
+- Visibility follows `about.deskVisibility`; `PRIVATE` redirects anonymous users to login (Desk link still shown)
+- Requirements: `docs/plan/11-界面与Desk要求.md` (V2)
 
 ## Local Docker stack (O1)
 
@@ -154,6 +162,7 @@ Home no longer renders demo items.
 - Default published HTTP port: **8088** (`HTTP_PORT`)
 - Ops notes: `docs/ops/` (`local-setup.md`, `docker.md`, `backup.md`)
 - Backup helper: `scripts/backup-mysql.ps1`
+
 ## Explicit non-goals (current stage)
 
 Redis, Kubernetes, full Docker Swarm / multi-host orchestration, full RBAC, GraphQL, microservices.

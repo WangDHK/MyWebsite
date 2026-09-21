@@ -16,6 +16,8 @@ const form = reactive({
   bio: '',
   githubUrl: '',
   email: '',
+  deskVisibility: 'PUBLIC' as 'PUBLIC' | 'PRIVATE',
+  workStartDate: '',
 })
 
 function axiosMessage(e: unknown, fallback: string): string {
@@ -36,6 +38,8 @@ async function loadAbout() {
     form.bio = profile.bio ?? ''
     form.githubUrl = profile.githubUrl ?? ''
     form.email = profile.email ?? ''
+    form.deskVisibility = profile.deskVisibility ?? 'PUBLIC'
+    form.workStartDate = profile.workStartDate ?? ''
   } catch (e) {
     error.value = axiosMessage(e, 'Failed to load about')
   } finally {
@@ -50,6 +54,8 @@ function toPayload(): AboutWritePayload {
     bio: form.bio.trim() || null,
     githubUrl: form.githubUrl.trim() || null,
     email: form.email.trim() || null,
+    deskVisibility: form.deskVisibility,
+    workStartDate: form.workStartDate.trim() || null,
   }
 }
 
@@ -148,6 +154,24 @@ onMounted(() => {
         <input
           v-model="form.email"
           type="email"
+          class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+        />
+      </label>
+      <label class="block text-sm text-zinc-300">
+        Desk 可见性
+        <select
+          v-model="form.deskVisibility"
+          class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+        >
+          <option value="PUBLIC">公开（任何人可访问 /desk）</option>
+          <option value="PRIVATE">仅自己（需登录）</option>
+        </select>
+      </label>
+      <label class="block text-sm text-zinc-300">
+        工作起始日（Work days）
+        <input
+          v-model="form.workStartDate"
+          type="date"
           class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
         />
       </label>

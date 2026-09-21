@@ -249,10 +249,10 @@ Bento 风格网格（示意，实现时可微调 span）：
 
 | ID | 问题 | 默认倾向 | 状态 |
 |----|------|----------|------|
-| Q1 | `deskVisibility` 放 `about_profile` 还是独立表？ | `about_profile` | 开放 |
-| Q2 | Work days 起始日：API 字段 vs 临时前端配置？ | 优先 API 字段 `workStartDate` | 开放 |
+| Q1 | `deskVisibility` 放 `about_profile` 还是独立表？ | `about_profile` | **已关闭：about_profile** |
+| Q2 | Work days 起始日：API 字段 vs 临时前端配置？ | 优先 API 字段 `workStartDate` | **已关闭：API 字段** |
 | Q3 | `/` 是否保留极简「精选入口」文字链？ | 保留 2～4 个 | **已关闭：保留**（`landingFeaturedLinks`） |
-| Q4 | 私有 Desk 时，顶栏「Desk」对访客显示锁图标还是隐藏？ | 显示入口，点击走登录 | 开放 |
+| Q4 | 私有 Desk 时，顶栏「Desk」对访客显示锁图标还是隐藏？ | 显示入口，点击走登录 | **已关闭：显示入口 → 登录** |
 
 关闭方式：在实现 PR / 提交前把决定写入上表「状态」列，并改正文对应章节。
 
@@ -264,6 +264,7 @@ Bento 风格网格（示意，实现时可微调 span）：
 |------|------|
 | 2026-09-22 | 初版：确认方案 γ、可配置可见性、顶栏+侧栏、第一期 V1+V2；先文档后编码 |
 | 2026-09-22 | **V1 实现**：tokens + AppShell（顶栏/侧栏）+ `/` 落地页 + `/desk` 占位；关闭 Q3 |
+| 2026-09-22 | **V2 实现**：Desk 四块 widget；`deskVisibility` / `workStartDate` 落在 `about_profile`；关闭 Q1/Q2/Q4 |
 
 ---
 

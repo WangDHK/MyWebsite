@@ -3,6 +3,7 @@ package com.jasper.platform.service;
 import com.jasper.platform.dto.AboutResponse;
 import com.jasper.platform.dto.AboutWriteRequest;
 import com.jasper.platform.entity.AboutProfile;
+import com.jasper.platform.entity.DeskVisibility;
 import com.jasper.platform.repository.AboutProfileRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -31,6 +32,8 @@ public class AboutService {
         profile.setBio(blankToNull(request.bio()));
         profile.setGithubUrl(blankToNull(request.githubUrl()));
         profile.setEmail(blankToNull(request.email()));
+        profile.setDeskVisibility(request.deskVisibility());
+        profile.setWorkStartDate(request.workStartDate());
         return toResponse(aboutProfileRepository.save(profile));
     }
 
@@ -41,6 +44,9 @@ public class AboutService {
     }
 
     private AboutResponse toResponse(AboutProfile profile) {
+        DeskVisibility visibility = profile.getDeskVisibility() != null
+                ? profile.getDeskVisibility()
+                : DeskVisibility.PUBLIC;
         return new AboutResponse(
                 profile.getId(),
                 profile.getDisplayName(),
@@ -48,6 +54,8 @@ public class AboutService {
                 profile.getBio(),
                 profile.getGithubUrl(),
                 profile.getEmail(),
+                visibility,
+                profile.getWorkStartDate(),
                 profile.getCreatedAt(),
                 profile.getUpdatedAt()
         );

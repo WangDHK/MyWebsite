@@ -2,6 +2,8 @@ package com.jasper.platform.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -9,6 +11,7 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "about_profile")
@@ -32,6 +35,13 @@ public class AboutProfile {
 
     @Column(length = 256)
     private String email;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "desk_visibility", nullable = false, length = 16)
+    private DeskVisibility deskVisibility = DeskVisibility.PUBLIC;
+
+    @Column(name = "work_start_date")
+    private LocalDate workStartDate;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
@@ -97,6 +107,22 @@ public class AboutProfile {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public DeskVisibility getDeskVisibility() {
+        return deskVisibility;
+    }
+
+    public void setDeskVisibility(DeskVisibility deskVisibility) {
+        this.deskVisibility = deskVisibility;
+    }
+
+    public LocalDate getWorkStartDate() {
+        return workStartDate;
+    }
+
+    public void setWorkStartDate(LocalDate workStartDate) {
+        this.workStartDate = workStartDate;
     }
 
     public Instant getCreatedAt() {

@@ -100,6 +100,8 @@ CREATE TABLE IF NOT EXISTS about_profile (
     bio TEXT NULL,
     github_url VARCHAR(512) NULL,
     email VARCHAR(256) NULL,
+    desk_visibility VARCHAR(16) NOT NULL,
+    work_start_date DATE NULL,
     created_at TIMESTAMP(6) NOT NULL,
     updated_at TIMESTAMP(6) NOT NULL
 );
