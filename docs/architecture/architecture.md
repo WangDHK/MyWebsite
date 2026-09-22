@@ -22,14 +22,15 @@ Browser
 - Shared API clients live in `frontend/src/services/`
 - Shared types live in `frontend/src/types/`
 - Backend follows Controller → Service → Repository → Entity
-- API boundary uses DTO records (e.g. `DemoItemResponse`)
+- API boundary uses DTO records
 
 ## Current modules
 
-### Demo smoke slice
+### Health
 
-`GET /api/demo-items` remains as an early Phase-1 smoke endpoint.
-Home no longer renders demo items.
+`GET /api/health` → `{ "status": "ok" }` (anonymous)
+
+> Early Phase-1 `demo_item` / `GET /api/demo-items` was removed. Existing databases may still have an unused `demo_item` table; drop it manually if desired (`DROP TABLE demo_item;`).
 
 ### Home
 
@@ -58,7 +59,7 @@ Home no longer renders demo items.
 - Auth (JWT):
   - `POST /api/auth/login`
   - `GET /api/auth/me`
-  - Public anonymous: `GET /api/navigation`, `GET /api/projects`, `GET /api/resources`, `GET /api/shares`, `GET /api/bookmarks`, `GET /api/notes`, `GET /api/notes/by-slug/**`, `GET /api/about`, `GET /api/health`, `GET /api/demo-items`
+  - Public anonymous: `GET /api/navigation`, `GET /api/projects`, `GET /api/resources`, `GET /api/shares`, `GET /api/bookmarks`, `GET /api/notes`, `GET /api/notes/by-slug/**`, `GET /api/about`, `GET /api/health`
 - Trash / restore (JWT required):
   - `GET /api/navigation/trash`
   - `POST /api/navigation/{id}/restore` (category must be ACTIVE)

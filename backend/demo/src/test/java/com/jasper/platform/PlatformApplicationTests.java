@@ -7,6 +7,6 @@ class PlatformApplicationTests {
     @Test
     void placeholder() {
         // Full Spring context smoke test requires a running MySQL instance.
-        // Covered manually in Phase 1 via /api/health and /api/demo-items.
+        // Covered manually via /api/health and public module list endpoints.
     }
 }

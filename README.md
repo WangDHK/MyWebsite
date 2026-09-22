@@ -42,7 +42,7 @@ Default connection (override with env vars):
 | `DB_PASSWORD` | `123456` |
 
 Schema reference: `docs/sql/schema.sql`  
-On first boot, JPA `ddl-auto=update` creates tables and seeds demo/navigation/admin data.
+On first boot, JPA `ddl-auto=update` creates tables and seeds navigation/admin/module sample data.
 
 ## Auth (JWT)
 
