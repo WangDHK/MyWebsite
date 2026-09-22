@@ -17,6 +17,9 @@ import NoteDetailView from '@/modules/notes/views/NoteDetailView.vue'
 import AdminHubView from '@/modules/admin/views/AdminHubView.vue'
 import AboutView from '@/modules/about/views/AboutView.vue'
 import AboutAdminView from '@/modules/about/views/AboutAdminView.vue'
+import ToolsView from '@/modules/tools/views/ToolsView.vue'
+import TimestampToolView from '@/modules/tools/views/TimestampToolView.vue'
+import JsonToolView from '@/modules/tools/views/JsonToolView.vue'
 import LoginView from '@/modules/auth/views/LoginView.vue'
 import { isAuthenticated } from '@/modules/auth/utils/tokenStorage'
 
@@ -120,6 +123,21 @@ const router = createRouter({
       name: 'about-admin',
       component: AboutAdminView,
       meta: { requiresAuth: true },
+    },
+    {
+      path: '/tools',
+      name: 'tools',
+      component: ToolsView,
+    },
+    {
+      path: '/tools/timestamp',
+      name: 'tools-timestamp',
+      component: TimestampToolView,
+    },
+    {
+      path: '/tools/json',
+      name: 'tools-json',
+      component: JsonToolView,
     },
     {
       path: '/login',

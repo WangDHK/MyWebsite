@@ -166,6 +166,13 @@ Home no longer renders demo items.
 - Work-day start is edited on `/about/admin`
 - Visibility model: public read for all content pages including Desk; JWT required only for writes/admin
 
+### Tools
+
+- Frontend routes: `/tools`, `/tools/timestamp`, `/tools/json`
+- Pure client-side utilities (no backend / no persistence)
+- Catalog: `frontend/src/modules/tools/config/toolsCatalog.ts`
+- Listed in sidebar and Desk module shortcuts; removed from Coming soon
+
 ### Desk
 
 - Frontend route: `/desk` (anonymous OK)

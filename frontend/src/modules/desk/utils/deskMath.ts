@@ -5,15 +5,12 @@ export const deskModuleShortcuts = [
   { title: 'Share', description: '分享推荐', to: '/share' },
   { title: 'Bookmarks', description: '个人书签', to: '/bookmarks' },
   { title: 'Notes', description: '文章与笔记', to: '/notes' },
+  { title: 'Tools', description: '时间戳与 JSON 等小工具', to: '/tools' },
   { title: 'About', description: '关于我', to: '/about' },
 ] as const
 
-/** Desk V3 placeholders — same card size language as live widgets (doc 11). */
+/** Desk placeholders for not-yet-shipped capabilities. */
 export const deskComingSoon = [
-  {
-    title: 'Tools',
-    description: '时间戳、JSON 格式化等小工具入口。',
-  },
   {
     title: 'Calendar events',
     description: '月历将可挂真实日程（当前仅 UI）。',

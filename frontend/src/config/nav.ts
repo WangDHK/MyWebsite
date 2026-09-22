@@ -15,6 +15,7 @@ export const sidebarNav: AppNavItem[] = [
   { label: 'Share', to: '/share', match: 'prefix' },
   { label: 'Bookmarks', to: '/bookmarks', match: 'prefix' },
   { label: 'Notes', to: '/notes', match: 'prefix' },
+  { label: 'Tools', to: '/tools', match: 'prefix' },
   { label: 'About', to: '/about', match: 'prefix' },
 ]
 
