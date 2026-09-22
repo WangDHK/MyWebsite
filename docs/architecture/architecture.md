@@ -57,7 +57,7 @@ Home no longer renders demo items.
 - Auth (JWT):
   - `POST /api/auth/login`
   - `GET /api/auth/me`
-  - Public anonymous: `GET /api/navigation`, `GET /api/projects`, `GET /api/resources`, `GET /api/shares`, `GET /api/notes`, `GET /api/notes/by-slug/**`, `GET /api/about`, `GET /api/health`, `GET /api/demo-items`
+  - Public anonymous: `GET /api/navigation`, `GET /api/projects`, `GET /api/resources`, `GET /api/shares`, `GET /api/bookmarks`, `GET /api/notes`, `GET /api/notes/by-slug/**`, `GET /api/about`, `GET /api/health`, `GET /api/demo-items`
 - Trash / restore (JWT required):
   - `GET /api/navigation/trash`
   - `POST /api/navigation/{id}/restore` (category must be ACTIVE)
@@ -110,6 +110,23 @@ Home no longer renders demo items.
 - Frontend routes: `/share`, `/share/admin` (auth, includes trash)
 - Seeded sample shares on first boot
 
+### Bookmarks (trash / restore)
+
+- Table: `bookmark` (entity `Bookmark`)
+- Public API: `GET /api/bookmarks` → active bookmarks ordered by sort
+- Admin APIs (JWT required):
+  - `GET /api/bookmarks/{id}`
+  - `POST /api/bookmarks`
+  - `PUT /api/bookmarks/{id}`
+  - `DELETE /api/bookmarks/{id}` → soft delete (`INACTIVE`)
+  - `GET /api/bookmarks/trash`
+  - `POST /api/bookmarks/{id}/restore`
+- Fields: title, summary, url (required), category (string), sort, status
+- Frontend routes: `/bookmarks`, `/bookmarks/admin` (auth, includes trash)
+- Public page: client-side search by title/summary/category/url
+- Seeded sample bookmarks on first boot
+- Listed in sidebar, Desk shortcuts, and `/admin` hub
+
 ### Notes (P5 markdown rendering)
 
 - Table: `note` (includes `body` TEXT, stored as Markdown source)
@@ -132,7 +149,7 @@ Home no longer renders demo items.
 
 - Frontend route: `/admin` (JWT / route guard)
 - Single top-nav **Admin** entry replaces per-module admin links
-- Hub lists Navigation / Projects / Resources / Share / Notes management pages
+- Hub lists Navigation / Projects / Resources / Share / Bookmarks / Notes / About management pages
 - Module admin URLs (`/*/admin`) remain valid deep links
 - Login default redirect: `/admin`
 

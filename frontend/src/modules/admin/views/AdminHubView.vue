@@ -25,6 +25,12 @@ const modules = [
     publicTo: '/share',
   },
   {
+    title: 'Bookmarks',
+    description: '个人书签增删改、软删除与恢复。',
+    to: '/bookmarks/admin',
+    publicTo: '/bookmarks',
+  },
+  {
     title: 'Notes',
     description: '文章/笔记 CRUD、Markdown 正文与回收站。',
     to: '/notes/admin',

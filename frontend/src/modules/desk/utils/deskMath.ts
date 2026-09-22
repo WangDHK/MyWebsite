@@ -3,6 +3,7 @@ export const deskModuleShortcuts = [
   { title: 'Projects', description: '个人项目与作品', to: '/projects' },
   { title: 'Resources', description: '技术资源', to: '/resources' },
   { title: 'Share', description: '分享推荐', to: '/share' },
+  { title: 'Bookmarks', description: '个人书签', to: '/bookmarks' },
   { title: 'Notes', description: '文章与笔记', to: '/notes' },
   { title: 'About', description: '关于我', to: '/about' },
 ] as const

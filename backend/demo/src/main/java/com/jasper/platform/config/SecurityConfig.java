@@ -39,6 +39,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/projects").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/resources").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/shares").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/bookmarks").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/notes").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/notes/by-slug/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/about").permitAll()

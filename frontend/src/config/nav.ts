@@ -13,6 +13,7 @@ export const sidebarNav: AppNavItem[] = [
   { label: 'Projects', to: '/projects', match: 'prefix' },
   { label: 'Resources', to: '/resources', match: 'prefix' },
   { label: 'Share', to: '/share', match: 'prefix' },
+  { label: 'Bookmarks', to: '/bookmarks', match: 'prefix' },
   { label: 'Notes', to: '/notes', match: 'prefix' },
   { label: 'About', to: '/about', match: 'prefix' },
 ]
@@ -21,6 +22,7 @@ export const sidebarNav: AppNavItem[] = [
 export const landingFeaturedLinks: AppNavItem[] = [
   { label: 'Navigation', to: '/navigation' },
   { label: 'Projects', to: '/projects' },
+  { label: 'Bookmarks', to: '/bookmarks' },
   { label: 'Notes', to: '/notes' },
   { label: 'About', to: '/about' },
 ]

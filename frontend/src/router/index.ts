@@ -9,6 +9,8 @@ import ResourcesView from '@/modules/resources/views/ResourcesView.vue'
 import ResourcesAdminView from '@/modules/resources/views/ResourcesAdminView.vue'
 import ShareView from '@/modules/share/views/ShareView.vue'
 import ShareAdminView from '@/modules/share/views/ShareAdminView.vue'
+import BookmarksView from '@/modules/bookmarks/views/BookmarksView.vue'
+import BookmarksAdminView from '@/modules/bookmarks/views/BookmarksAdminView.vue'
 import NotesView from '@/modules/notes/views/NotesView.vue'
 import NotesAdminView from '@/modules/notes/views/NotesAdminView.vue'
 import NoteDetailView from '@/modules/notes/views/NoteDetailView.vue'
@@ -73,6 +75,17 @@ const router = createRouter({
       path: '/share/admin',
       name: 'share-admin',
       component: ShareAdminView,
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/bookmarks',
+      name: 'bookmarks',
+      component: BookmarksView,
+    },
+    {
+      path: '/bookmarks/admin',
+      name: 'bookmarks-admin',
+      component: BookmarksAdminView,
       meta: { requiresAuth: true },
     },
     {
