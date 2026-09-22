@@ -6,18 +6,18 @@
 
 ## 你现在在哪
 
-项目刚完成最简初始化：
+产品主路径与本地 Docker 栈已经可用（对照根目录 [README.md](../../README.md) 与 [../ops/delivery-checklist.md](../ops/delivery-checklist.md)）：
 
 | 部分 | 现状 |
 |------|------|
-| 前端 | Vue 3 + Vite + Vue Router，首页可请求后端 |
-| 后端 | Spring Boot 4 + 一个 `/api/hello` 接口 |
-| 数据库 | 无 |
-| 登录 / 后台 | 无 |
-| 部署 | 仅本机跑通 |
-| 运维 | 无 Docker、无 Nginx、无 CI/CD、无监控 |
+| 前端 | Vue 3 + TS + Pinia + Tailwind；AppShell（顶栏+侧栏）；Home / Desk / 内容模块 / Tools |
+| 后端 | Spring Boot 4 `com.jasper.platform`；JWT 管理；公开读 / 登录写 |
+| 数据库 | MySQL；JPA + 种子数据；`docs/sql/schema.sql` |
+| 登录 / 后台 | `/login` + `/admin` hub + 各模块 admin（含 trash） |
+| 部署 | 本机 IDE；可选 `docker compose`（MySQL + jar + Nginx :8088） |
+| 运维文档 | `docs/ops/`（local / docker / backup / delivery checklist） |
 
-前端已经能调用 `http://localhost:8080/api/hello`，说明**前后端分离的第一根线已经接上**。接下来要做的，是把「能通信」变成「能用、能部署、能维护」。
+规划文档里较早章节仍描述「从零初始化」过程，**以仓库现状与交付清单为准**。
 
 ## 文档怎么读
 
@@ -36,6 +36,7 @@
 | 9 | [09-现代个人站教案.md](./09-现代个人站教案.md) | **推荐入门** 现代个人站：设计方向 + 师生课程表 |
 | 10 | [10-现代高级感视觉指南.md](./10-现代高级感视觉指南.md) | 样式库、主题、质感、动效：怎么做出高级视觉 |
 | 11 | [11-界面与Desk要求.md](./11-界面与Desk要求.md) | **当前界面改造依据**：方案 γ、壳布局、Desk、V1+V2 |
+| — | [../ops/delivery-checklist.md](../ops/delivery-checklist.md) | **当前里程碑验收清单** |
 
 ## 两条线同时推进
 

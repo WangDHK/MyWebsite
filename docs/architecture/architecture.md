@@ -187,8 +187,9 @@ Browser
 - Services: `mysql` → `backend` → `nginx` (static `dist` + reverse proxy `/api` → backend:8080)
 - Secrets via `.env` (see `.env.example`); volume `mysql_data` persists DB
 - Default published HTTP port: **8088** (`HTTP_PORT`)
-- Ops notes: `docs/ops/` (`local-setup.md`, `docker.md`, `backup.md`)
+- Ops notes: `docs/ops/` (`local-setup.md`, `docker.md`, `backup.md`, `delivery-checklist.md`)
 - Backup helper: `scripts/backup-mysql.ps1`
+- Root README + delivery checklist describe the current shippable milestone
 
 ## Explicit non-goals (current stage)
 
