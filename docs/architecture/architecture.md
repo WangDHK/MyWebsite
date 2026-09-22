@@ -169,8 +169,9 @@ Home no longer renders demo items.
 ### Desk
 
 - Frontend route: `/desk` (anonymous OK)
-- Widgets: Identity, Work days, Calendar UI (no events), Module shortcuts
-- Requirements: `docs/plan/11-界面与Desk要求.md` (V2; desk-private mode removed)
+- Widgets: Identity, Work days, Calendar UI (no events), Recent notes (top N from `GET /api/notes`), Module shortcuts
+- Coming soon placeholders: Tools / Calendar events / Quick capture (dashed cards; no routes yet)
+- Requirements: `docs/plan/11-界面与Desk要求.md` (V2 + V3 desk slice)
 
 ## Local Docker stack (O1)
 

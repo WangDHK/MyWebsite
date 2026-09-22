@@ -8,6 +8,24 @@ export const deskModuleShortcuts = [
   { title: 'About', description: '关于我', to: '/about' },
 ] as const
 
+/** Desk V3 placeholders — same card size language as live widgets (doc 11). */
+export const deskComingSoon = [
+  {
+    title: 'Tools',
+    description: '时间戳、JSON 格式化等小工具入口。',
+  },
+  {
+    title: 'Calendar events',
+    description: '月历将可挂真实日程（当前仅 UI）。',
+  },
+  {
+    title: 'Quick capture',
+    description: '快速记一条备忘（登录后写入）。',
+  },
+] as const
+
+export const DESK_RECENT_NOTES_LIMIT = 5
+
 /** Inclusive day count from workStartDate (yyyy-MM-dd) to today (local). */
 export function calcWorkDays(workStartDate: string | null | undefined): number | null {
   if (!workStartDate) return null
