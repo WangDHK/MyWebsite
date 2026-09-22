@@ -36,6 +36,7 @@ Home no longer renders demo items.
 - Frontend route: `/`
 - Public landing (scheme γ): brand hero from `GET /api/about` + CTAs to `/desk` and `/about`
 - Shell: slim topbar + left sidebar (`layouts/AppShell.vue`); nav config in `frontend/src/config/nav.ts`
+- Content pages share chrome classes in `frontend/src/assets/main.css` (`page-shell`, `page-kicker`, `surface-card`, …)
 - Personal dashboard route: `/desk` (V1 placeholder; V2 widgets per `docs/plan/11-界面与Desk要求.md`)
 - No hardcoded profile content in the view (profile comes from API)
 

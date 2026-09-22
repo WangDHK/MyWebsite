@@ -46,29 +46,23 @@ const modules = [
 </script>
 
 <template>
-  <section class="mx-auto max-w-3xl px-4 py-12">
-    <p class="mb-2 text-sm tracking-wide text-teal-300/80">Admin</p>
-    <h1 class="mb-3 text-3xl font-semibold tracking-tight text-zinc-50">管理中心</h1>
-    <p class="mb-10 max-w-xl text-zinc-400">
+  <section class="page-shell">
+    <p class="page-kicker">Admin</p>
+    <h1 class="page-title">管理中心</h1>
+    <p class="page-lead mb-10">
       统一入口进入各业务模块管理页。顶栏只保留一个 Admin，模块写接口仍由 JWT 保护。
     </p>
 
     <ul class="space-y-3">
-      <li
-        v-for="item in modules"
-        :key="item.to"
-        class="rounded-lg border border-white/10 bg-zinc-900/60 px-4 py-4"
-      >
+      <li v-for="item in modules" :key="item.to" class="surface-card">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="min-w-0 flex-1">
-            <h2 class="text-lg font-medium text-zinc-100">{{ item.title }}</h2>
-            <p class="mt-1 text-sm text-zinc-400">{{ item.description }}</p>
+            <h2 class="item-title">{{ item.title }}</h2>
+            <p class="item-summary">{{ item.description }}</p>
           </div>
           <div class="flex shrink-0 flex-wrap gap-3 text-sm">
-            <RouterLink :to="item.to" class="text-teal-300 hover:underline">
-              进入管理
-            </RouterLink>
-            <RouterLink :to="item.publicTo" class="text-zinc-400 hover:text-zinc-200 hover:underline">
+            <RouterLink :to="item.to" class="page-admin-link">进入管理</RouterLink>
+            <RouterLink :to="item.publicTo" class="item-action item-action-muted !mt-0">
               公开页
             </RouterLink>
           </div>

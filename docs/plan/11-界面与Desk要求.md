@@ -226,12 +226,12 @@ Bento 风格网格（示意，实现时可微调 span）：
 - [ ] shortcuts 点击进入正确路由  
 - [ ] type-check / build 通过  
 
-### 6.3 V3+（本文只登记，不实施）
+### 6.3 V3+（登记项）
 
-- Coming soon 占位：Bookmarks、Tools 等  
+- Coming soon 占位：Tools 等  
 - 最近笔记 widget  
 - `/desk` 布局可配置  
-- 内容列表页视觉精修  
+- ~~内容列表页视觉精修~~ → **已做（方案 E，2026-09-22）**  
 - 真实日历事件 API  
 
 ---
@@ -268,6 +268,7 @@ Bento 风格网格（示意，实现时可微调 span）：
 | 2026-09-22 | **V1 实现**：tokens + AppShell（顶栏/侧栏）+ `/` 落地页 + `/desk` 占位；关闭 Q3 |
 | 2026-09-22 | **V2 实现**：Desk 四块 widget；`deskVisibility` / `workStartDate` 落在 `about_profile`；关闭 Q1/Q2/Q4 |
 | 2026-09-22 | **可见性修订**：取消 Desk 私有模式；全站公开只读、登录可写（与用户反馈一致） |
+| 2026-09-22 | **方案 E**：公开内容页统一 `page-*` / `surface-*` token 样式；去掉公开列表 ACTIVE 徽章 |
 | 2026-09-22 | **访客 UI**：公开页隐藏管理/编辑入口与顶栏 Admin；仅登录后显示 |
 
 ---

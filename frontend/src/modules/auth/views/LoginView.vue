@@ -35,34 +35,31 @@ async function submit() {
 
 <template>
   <section class="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4 py-12">
-    <p class="mb-2 text-sm tracking-wide text-teal-300/80">Auth</p>
-    <h1 class="mb-2 text-3xl font-semibold tracking-tight text-zinc-50">管理员登录</h1>
-    <p class="mb-8 text-sm text-zinc-400">JWT 保护写接口与管理页。开发默认账号见 README。</p>
+    <p class="page-kicker">Auth</p>
+    <h1 class="page-title">管理员登录</h1>
+    <p class="page-lead mb-8">JWT 保护写接口与管理页。开发默认账号见 README。</p>
 
-    <form class="space-y-4 rounded-lg border border-white/10 bg-zinc-900/50 p-5" @submit.prevent="submit">
-      <label class="block text-sm text-zinc-300">
+    <form class="space-y-4" @submit.prevent="submit">
+      <label class="field-label !mb-0">
         用户名
-        <input
-          v-model="username"
-          class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
-          autocomplete="username"
-          required
-        />
+        <input v-model="username" class="field-input" autocomplete="username" required />
       </label>
-      <label class="block text-sm text-zinc-300">
+      <label class="field-label !mb-0">
         密码
         <input
           v-model="password"
           type="password"
-          class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+          class="field-input"
           autocomplete="current-password"
           required
         />
       </label>
+
       <p v-if="error" class="text-sm text-rose-300">{{ error }}</p>
+
       <button
         type="submit"
-        class="w-full rounded-md bg-teal-400 px-4 py-2 text-sm font-medium text-zinc-950 disabled:opacity-60"
+        class="rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--color-bg-base)] disabled:opacity-60"
         :disabled="loading"
       >
         {{ loading ? '登录中…' : '登录' }}

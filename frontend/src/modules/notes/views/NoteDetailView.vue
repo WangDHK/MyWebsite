@@ -45,56 +45,43 @@ watch(
 </script>
 
 <template>
-  <section class="mx-auto max-w-3xl px-4 py-12">
-    <div class="mb-8">
-      <RouterLink to="/notes" class="text-sm text-teal-300 hover:underline">
-        ← 返回笔记列表
-      </RouterLink>
-    </div>
+  <section class="page-shell">
+    <RouterLink to="/notes" class="page-back-link">← 返回笔记列表</RouterLink>
 
-    <div
-      v-if="loading"
-      class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
-    >
-      加载中…
-    </div>
-
-    <div
-      v-else-if="error"
-      class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-6 text-rose-200"
-    >
-      {{ error }}
-    </div>
+    <div v-if="loading" class="state-box">加载中…</div>
+    <div v-else-if="error" class="state-box state-box-error">{{ error }}</div>
 
     <article v-else-if="note">
-      <p class="mb-2 text-sm tracking-wide text-teal-300/80">Notes</p>
-      <h1 class="mb-3 text-3xl font-semibold tracking-tight text-zinc-50">{{ note.title }}</h1>
-      <p v-if="note.summary" class="mb-8 text-zinc-400">{{ note.summary }}</p>
+      <p class="page-kicker">Notes</p>
+      <h1 class="page-title">{{ note.title }}</h1>
+      <p v-if="note.summary" class="page-lead mb-8">{{ note.summary }}</p>
       <div class="note-md" v-html="renderedBody" />
-      <p class="mt-10 text-xs text-zinc-500">slug: {{ note.slug }}</p>
+      <p class="mt-10 text-xs text-[var(--color-fg-muted)]">slug: {{ note.slug }}</p>
     </article>
   </section>
 </template>
 
 <style scoped>
 .note-md {
-  color: rgb(228 228 231);
+  color: var(--color-fg);
   font-size: 1rem;
   line-height: 1.75;
 }
 
 .note-md :deep(h2) {
   margin: 1.75rem 0 0.75rem;
+  font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 600;
-  color: rgb(250 250 250);
+  color: var(--color-fg);
 }
 
 .note-md :deep(h3) {
   margin: 1.5rem 0 0.5rem;
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
-  color: rgb(244 244 245);
+  color: var(--color-fg);
 }
 
 .note-md :deep(p) {
@@ -120,41 +107,42 @@ watch(
 }
 
 .note-md :deep(a) {
-  color: rgb(94 234 212);
+  color: var(--color-accent);
   text-decoration: underline;
 }
 
 .note-md :deep(code) {
-  border-radius: 0.25rem;
-  background: rgb(24 24 27);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-muted);
   padding: 0.125rem 0.35rem;
   font-size: 0.875rem;
-  color: rgb(204 251 241);
+  color: var(--color-accent);
 }
 
 .note-md :deep(pre) {
   margin: 1rem 0;
   overflow-x: auto;
-  border-radius: 0.5rem;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background: rgb(9 9 11);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-base);
   padding: 0.875rem 1rem;
 }
 
 .note-md :deep(pre code) {
   background: transparent;
   padding: 0;
+  color: var(--color-fg);
 }
 
 .note-md :deep(blockquote) {
   margin: 1rem 0;
-  border-left: 3px solid rgb(45 212 191 / 0.5);
+  border-left: 3px solid color-mix(in srgb, var(--color-accent) 50%, transparent);
   padding-left: 0.875rem;
-  color: rgb(161 161 170);
+  color: var(--color-fg-muted);
 }
 
 .note-md :deep(hr) {
   margin: 1.5rem 0;
-  border-color: rgb(255 255 255 / 0.1);
+  border-color: var(--color-border);
 }
 </style>

@@ -36,84 +36,44 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section class="mx-auto max-w-3xl px-4 py-12">
-    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+  <section class="page-shell">
+    <div class="page-header">
       <div>
-        <p class="mb-2 text-sm tracking-wide text-teal-300/80">Bookmarks</p>
-        <h1 class="mb-3 text-3xl font-semibold tracking-tight text-zinc-50">书签</h1>
-        <p class="max-w-xl text-zinc-400">
-          个人常用链接。公开只读；登录后可在管理页维护。
-        </p>
+        <p class="page-kicker">Bookmarks</p>
+        <h1 class="page-title">书签</h1>
+        <p class="page-lead">个人常用链接。公开只读；登录后可在管理页维护。</p>
       </div>
-      <RouterLink
-        v-if="authStore.isLoggedIn"
-        to="/bookmarks/admin"
-        class="text-sm text-teal-300 hover:underline"
-      >
+      <RouterLink v-if="authStore.isLoggedIn" to="/bookmarks/admin" class="page-admin-link">
         管理书签
       </RouterLink>
     </div>
 
-    <label class="mb-6 block text-sm text-zinc-400">
+    <label class="field-label">
       搜索
       <input
         v-model="filter"
         type="search"
         placeholder="按标题、分类、简介过滤"
-        class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-teal-400/50"
+        class="field-input"
       />
     </label>
 
-    <div
-      v-if="loading"
-      class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
-    >
-      加载中…
-    </div>
-
-    <div
-      v-else-if="error"
-      class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-6 text-rose-200"
-    >
-      {{ error }}
-    </div>
+    <div v-if="loading" class="state-box">加载中…</div>
+    <div v-else-if="error" class="state-box state-box-error">{{ error }}</div>
 
     <ul v-else class="space-y-4">
-      <li
-        v-for="item in filtered"
-        :key="item.id"
-        class="rounded-lg border border-white/10 bg-zinc-900/60 px-4 py-5"
-      >
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-lg font-medium text-zinc-100">{{ item.title }}</h2>
-              <span
-                v-if="item.category"
-                class="rounded-md border border-white/10 px-2 py-0.5 text-xs text-zinc-400"
-              >
-                {{ item.category }}
-              </span>
-            </div>
-            <p class="mt-2 text-sm text-zinc-400">
-              {{ item.summary || '暂无简介' }}
-            </p>
-            <a
-              :href="item.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-3 inline-block text-sm text-teal-300 hover:underline"
-            >
-              打开链接 ↗
-            </a>
-          </div>
+      <li v-for="item in filtered" :key="item.id" class="surface-card">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="item-title">{{ item.title }}</h2>
+          <span v-if="item.category" class="item-meta">{{ item.category }}</span>
         </div>
+        <p class="item-summary">{{ item.summary || '暂无简介' }}</p>
+        <a :href="item.url" target="_blank" rel="noopener noreferrer" class="item-action">
+          打开链接 ↗
+        </a>
       </li>
 
-      <li
-        v-if="filtered.length === 0"
-        class="rounded-lg border border-dashed border-white/15 px-4 py-8 text-center text-zinc-500"
-      >
+      <li v-if="filtered.length === 0" class="state-box state-box-empty">
         {{ bookmarks.length === 0 ? '暂无书签' : '没有匹配的书签' }}
       </li>
     </ul>
