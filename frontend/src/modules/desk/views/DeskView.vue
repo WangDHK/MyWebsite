@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { fetchAbout } from '@/modules/about/services/aboutService'
 import type { AboutProfile } from '@/modules/about/types/about'
 import { fetchNotes } from '@/modules/notes/services/noteService'
@@ -12,6 +13,8 @@ import {
   deskModuleShortcuts,
   formatMonthTitle,
 } from '@/modules/desk/utils/deskMath'
+
+const { t } = useI18n()
 
 const profile = ref<AboutProfile | null>(null)
 const recentNotes = ref<NoteItem[]>([])
@@ -46,14 +49,14 @@ onMounted(async () => {
   if (aboutResult.status === 'fulfilled') {
     profile.value = aboutResult.value
   } else {
-    error.value = '无法加载 Desk 资料'
+    error.value = t('desk.loadError')
     profile.value = null
   }
 
   if (notesResult.status === 'fulfilled') {
     recentNotes.value = notesResult.value.slice(0, DESK_RECENT_NOTES_LIMIT)
   } else {
-    notesError.value = '最近笔记暂时不可用'
+    notesError.value = t('desk.notesUnavailable')
     recentNotes.value = []
   }
 
@@ -65,20 +68,20 @@ onMounted(async () => {
   <section class="px-4 py-10 sm:px-8 lg:px-12">
     <div class="mx-auto max-w-6xl">
       <p class="mb-2 text-xs font-medium tracking-[0.18em] text-[var(--color-accent)] uppercase">
-        Desk
+        {{ t('desk.kicker') }}
       </p>
       <h1 class="font-display text-3xl font-semibold tracking-tight text-[var(--color-fg)]">
-        Personal desk
+        {{ t('desk.title') }}
       </h1>
       <p class="mt-2 max-w-xl text-sm text-[var(--color-fg-muted)]">
-        身份、工作天数、月历、最近笔记与模块捷径。未上线能力以占位保留栅格。
+        {{ t('desk.lead') }}
       </p>
 
       <div
         v-if="loading"
-        class="mt-8 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-4 py-8 text-[var(--color-fg-muted)]"
+        class="glass-surface mt-8 px-4 py-8 text-[var(--color-fg-muted)]"
       >
-        加载中…
+        {{ t('desk.loading') }}
       </div>
       <div
         v-else-if="error"
@@ -90,7 +93,7 @@ onMounted(async () => {
       <div v-else class="desk-grid mt-8 grid gap-4 lg:grid-cols-12">
         <!-- Identity -->
         <article
-          class="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5 lg:col-span-6"
+          class="glass-surface p-5 lg:col-span-6"
         >
           <p class="text-xs tracking-[0.14em] text-[var(--color-fg-muted)] uppercase">Identity</p>
           <h2 class="font-display mt-3 text-2xl font-semibold text-[var(--color-fg)]">
@@ -109,7 +112,7 @@ onMounted(async () => {
 
         <!-- Work days -->
         <article
-          class="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5 lg:col-span-3"
+          class="glass-surface p-5 lg:col-span-3"
         >
           <p class="text-xs tracking-[0.14em] text-[var(--color-fg-muted)] uppercase">Work days</p>
           <p class="font-display mt-3 text-4xl font-semibold text-[var(--color-accent)]">
@@ -125,7 +128,7 @@ onMounted(async () => {
 
         <!-- Calendar -->
         <article
-          class="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5 lg:col-span-3"
+          class="glass-surface p-5 lg:col-span-3"
         >
           <div class="mb-3 flex items-center justify-between gap-2">
             <p class="text-xs tracking-[0.14em] text-[var(--color-fg-muted)] uppercase">Calendar</p>
@@ -169,7 +172,7 @@ onMounted(async () => {
 
         <!-- Recent notes -->
         <article
-          class="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5 lg:col-span-7"
+          class="glass-surface p-5 lg:col-span-7"
         >
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
             <p class="text-xs tracking-[0.14em] text-[var(--color-fg-muted)] uppercase">
@@ -202,31 +205,31 @@ onMounted(async () => {
 
         <!-- Coming soon -->
         <article
-          class="rounded-[var(--radius-md)] border border-dashed border-[var(--color-border)] bg-[var(--color-bg-elevated)]/50 p-5 lg:col-span-5"
+          class="glass-surface glass-surface-dashed p-5 lg:col-span-5"
         >
           <p class="mb-4 text-xs tracking-[0.14em] text-[var(--color-fg-muted)] uppercase">
-            Coming soon
+            {{ t('home.comingSoon') }}
           </p>
           <ul class="space-y-3">
             <li
               v-for="item in deskComingSoon"
-              :key="item.title"
+              :key="item.titleKey"
               class="rounded-[var(--radius-sm)] border border-dashed border-[var(--color-border)] px-3 py-3"
             >
               <div class="flex items-center justify-between gap-2">
-                <div class="text-sm font-medium text-[var(--color-fg)]">{{ item.title }}</div>
+                <div class="text-sm font-medium text-[var(--color-fg)]">{{ t(item.titleKey) }}</div>
                 <span class="text-[0.65rem] tracking-wide text-[var(--color-fg-muted)] uppercase">
-                  Soon
+                  {{ t('home.comingSoon') }}
                 </span>
               </div>
-              <p class="mt-1 text-xs text-[var(--color-fg-muted)]">{{ item.description }}</p>
+              <p class="mt-1 text-xs text-[var(--color-fg-muted)]">{{ t(item.descriptionKey) }}</p>
             </li>
           </ul>
         </article>
 
         <!-- Shortcuts -->
         <article
-          class="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5 lg:col-span-12"
+          class="glass-surface p-5 lg:col-span-12"
         >
           <p class="mb-4 text-xs tracking-[0.14em] text-[var(--color-fg-muted)] uppercase">
             Module shortcuts

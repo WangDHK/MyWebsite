@@ -1,22 +1,34 @@
 export type ToolEntry = {
   id: string
-  title: string
-  description: string
+  titleKey: string
+  descriptionKey: string
   to: string
 }
 
-/** Frontend-only utility catalog (no backend). */
+/** Tools catalog — all tools are public (no login). Copy via vue-i18n. */
 export const toolsCatalog: ToolEntry[] = [
   {
     id: 'timestamp',
-    title: 'Timestamp',
-    description: 'Unix 秒 / 毫秒与本地时间互转。',
+    titleKey: 'toolsCatalog.timestampTitle',
+    descriptionKey: 'toolsCatalog.timestampDesc',
     to: '/tools/timestamp',
   },
   {
     id: 'json',
-    title: 'JSON formatter',
-    description: '格式化、压缩并校验 JSON。',
+    titleKey: 'toolsCatalog.jsonTitle',
+    descriptionKey: 'toolsCatalog.jsonDesc',
     to: '/tools/json',
+  },
+  {
+    id: 'position-sizing',
+    titleKey: 'toolsCatalog.positionTitle',
+    descriptionKey: 'toolsCatalog.positionDesc',
+    to: '/tools/position-sizing',
+  },
+  {
+    id: 'purchase-order-ocr',
+    titleKey: 'toolsCatalog.ocrTitle',
+    descriptionKey: 'toolsCatalog.ocrDesc',
+    to: '/tools/purchase-order-ocr',
   },
 ]

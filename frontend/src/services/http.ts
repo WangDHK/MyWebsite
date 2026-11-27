@@ -24,6 +24,11 @@ http.interceptors.response.use(
       const url = error.config?.url ?? ''
       if (!url.includes('/auth/login')) {
         clearAuthSession()
+        const path = `${window.location.pathname}${window.location.search}`
+        if (!path.startsWith('/login')) {
+          const redirect = encodeURIComponent(path || '/')
+          window.location.assign(`/login?redirect=${redirect}`)
+        }
       }
     }
     return Promise.reject(error)

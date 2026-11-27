@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import {
   dateToTimestamp,
   formatLocale,
@@ -11,6 +12,7 @@ import {
   type TimestampUnit,
 } from '@/modules/tools/utils/timestamp'
 
+const { t } = useI18n()
 const unit = ref<TimestampUnit>('seconds')
 const stampInput = ref(String(nowAs('seconds')))
 const dateInput = ref(toDatetimeLocalValue(new Date()))
@@ -71,11 +73,11 @@ async function copyStamp() {
 
 <template>
   <section class="page-shell">
-    <RouterLink to="/tools" class="page-back-link">← 返回工具列表</RouterLink>
+    <RouterLink to="/tools" class="page-back-link">{{ t('common.backToTools') }}</RouterLink>
 
-    <p class="page-kicker">Tools</p>
-    <h1 class="page-title">Timestamp</h1>
-    <p class="page-lead mb-8">在 Unix 时间戳与本地时间之间转换。默认按秒；可切换毫秒。</p>
+    <p class="page-kicker">{{ t('pages.timestamp.kicker') }}</p>
+    <h1 class="page-title">{{ t('pages.timestamp.title') }}</h1>
+    <p class="page-lead mb-8">{{ t('pages.timestamp.lead') }}</p>
 
     <div class="space-y-6">
       <div class="surface-card space-y-4">

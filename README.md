@@ -89,7 +89,8 @@ Ops details:
 
 - [`docs/ops/local-setup.md`](docs/ops/local-setup.md) — ports, proxy troubleshooting  
 - [`docs/ops/docker.md`](docs/ops/docker.md) — Compose services  
-- [`docs/ops/backup.md`](docs/ops/backup.md) — MySQL dump / restore  
+- [`docs/ops/server-deploy.md`](docs/ops/server-deploy.md) — Ubuntu VPS, HTTPS, `deploy.sh` release habit  
+- [`docs/ops/backup.md`](docs/ops/backup.md) — MySQL dump / restore (Windows + Linux)  
 
 ## Auth (JWT)
 
@@ -116,5 +117,6 @@ Then open `/admin` or any `/*/admin` page.
 | [`docs/plan/项目要求.md`](docs/plan/项目要求.md) | Engineering rules |
 | [`docs/plan/11-界面与Desk要求.md`](docs/plan/11-界面与Desk要求.md) | UI / Desk decisions |
 | [`docs/architecture/architecture.md`](docs/architecture/architecture.md) | Modules & APIs |
+| [`docs/architecture/directory-structure.md`](docs/architecture/directory-structure.md) | Directory map — what lives where & why |
 | [`docs/ops/delivery-checklist.md`](docs/ops/delivery-checklist.md) | What “done” means right now |
 | [`docs/ops/`](docs/ops/) | Local / Docker / backup |

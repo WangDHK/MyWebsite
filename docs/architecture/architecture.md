@@ -1,5 +1,7 @@
 # Architecture (Phase 1)
 
+> **Directory map (where files live & why):** [directory-structure.md](./directory-structure.md)
+
 ## Tech stack
 
 - Frontend: Vue 3, TypeScript (strict), Vite, Vue Router, Pinia, Axios, Tailwind CSS
@@ -34,12 +36,14 @@ Browser
 
 ### Home
 
-- Frontend route: `/`
-- Public landing (scheme γ): brand hero from `GET /api/about` + CTAs to `/desk` and `/about`
-- Shell: slim topbar + left sidebar (`layouts/AppShell.vue`); nav config in `frontend/src/config/nav.ts`
-- Content pages share chrome classes in `frontend/src/assets/main.css` (`page-shell`, `page-kicker`, `surface-card`, …)
-- Personal dashboard route: `/desk` (V1 placeholder; V2 widgets per `docs/plan/11-界面与Desk要求.md`)
-- No hardcoded profile content in the view (profile comes from API)
+- Frontend route: `/` with `meta.bare: true` — **no AppShell**; full-viewport glassmorphism landing
+- Own top nav (curated: Home / Desk / Navigation / Projects / Notes / Tools / About) + hero + glass side panel + bottom cards (Desk / Projects / Navigation / Notes / Tools)
+- Wired APIs: `GET /api/about` (brand / headline), `GET /api/projects` (side panel list + optional Projects card cover); failures fall back to local defaults
+- Still placeholder (no backend): quote, search, theme toggle, background CMS, landing menu CMS, project sub-status
+- Content pages: slim topbar + sidebar (`AppShell`) with shared glass tokens (`main.css` `--glass-*`, `glass-surface`, glass `surface-card`); same dark-violet atmosphere as landing
+- Theme: `dark` / `light` via `document.documentElement.dataset.theme` + CSS variables; `composables/useTheme.ts` + `ThemeToggle`; persists in `localStorage` (`jasper-theme`); defaults to system preference
+- Nav config: `frontend/src/config/nav.ts`
+- Personal dashboard route: `/desk` (widgets per `docs/plan/11-界面与Desk要求.md`)
 
 ### Navigation
 
@@ -67,6 +71,9 @@ Browser
   - `POST /api/nav-categories/{id}/restore`
 - Frontend routes: `/navigation`, `/navigation/admin` (auth), `/login`
 - Public page: client-side search by link name/description
+- Seeds:
+  - `NavigationDataInitializer` — empty-DB demo categories（常用 / 开发 / 学习）
+  - `MediaNavigationDataInitializer` — idempotent by category name；来自 `docs/新闻媒体.md` 的细分分类（新闻、财经、科技、社区、AI、文档、学术、安全、Crypto、设计灵感、图片、图标、插画、字体、UI、动画、3D、背景、Mockup）；不覆盖已有分类；同分类同 URL 不重复插入
 
 ### Projects (P3 trash / restore)
 
@@ -169,10 +176,12 @@ Browser
 
 ### Tools
 
-- Frontend routes: `/tools`, `/tools/timestamp`, `/tools/json`
-- Pure client-side utilities (no backend / no persistence)
+- Frontend routes: `/tools`, `/tools/timestamp`, `/tools/json`, `/tools/position-sizing`, `/tools/purchase-order-ocr`
+- Most utilities are pure client-side; purchase-order OCR calls authenticated backend
+- Position Sizing Lab: calc in `modules/tools/utils/positionSizing.ts`; UI state persisted in `localStorage`
+- Purchase order OCR: upload/edit/WeChat text on frontend; `POST /api/tools/purchase-orders/ocr` (JWT) proxies DashScope multimodal (`qwen3.8-flash` via `PURCHASE_OCR_*` / `DASHSCOPE_API_KEY`; default Beijing base URL)
 - Catalog: `frontend/src/modules/tools/config/toolsCatalog.ts`
-- Listed in sidebar and Desk module shortcuts; removed from Coming soon
+- Listed in sidebar and Desk module shortcuts
 
 ### Desk
 
@@ -187,7 +196,7 @@ Browser
 - Services: `mysql` → `backend` → `nginx` (static `dist` + reverse proxy `/api` → backend:8080)
 - Secrets via `.env` (see `.env.example`); volume `mysql_data` persists DB
 - Default published HTTP port: **8088** (`HTTP_PORT`)
-- Ops notes: `docs/ops/` (`local-setup.md`, `docker.md`, `backup.md`, `delivery-checklist.md`)
+- Ops notes: `docs/ops/` (`local-setup.md`, `docker.md`, `server-deploy.md`, `backup.md`, `delivery-checklist.md`)
 - Backup helper: `scripts/backup-mysql.ps1`
 - Root README + delivery checklist describe the current shippable milestone
 

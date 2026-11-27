@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/modules/auth/stores/auth'
 import { fetchBookmarks } from '@/modules/bookmarks/services/bookmarkService'
 import type { BookmarkItem } from '@/modules/bookmarks/types/bookmark'
 
+const { t } = useI18n()
 const authStore = useAuthStore()
 const bookmarks = ref<BookmarkItem[]>([])
 const loading = ref(false)
@@ -39,12 +41,12 @@ onMounted(async () => {
   <section class="page-shell">
     <div class="page-header">
       <div>
-        <p class="page-kicker">Bookmarks</p>
-        <h1 class="page-title">书签</h1>
-        <p class="page-lead">个人常用链接。公开只读；登录后可在管理页维护。</p>
+        <p class="page-kicker">{{ t('pages.bookmarks.kicker') }}</p>
+        <h1 class="page-title">{{ t('pages.bookmarks.title') }}</h1>
+        <p class="page-lead">{{ t('pages.bookmarks.lead') }}</p>
       </div>
       <RouterLink v-if="authStore.isLoggedIn" to="/bookmarks/admin" class="page-admin-link">
-        管理书签
+        {{ t('common.manageLink') }}
       </RouterLink>
     </div>
 

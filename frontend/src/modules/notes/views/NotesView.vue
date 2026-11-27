@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/modules/auth/stores/auth'
 import { fetchNotes } from '@/modules/notes/services/noteService'
 import type { NoteItem } from '@/modules/notes/types/note'
 
+const { t } = useI18n()
 const authStore = useAuthStore()
 const notes = ref<NoteItem[]>([])
 const loading = ref(false)
@@ -27,16 +29,16 @@ onMounted(async () => {
   <section class="page-shell">
     <div class="page-header">
       <div>
-        <p class="page-kicker">Notes</p>
-        <h1 class="page-title">文章 / 笔记</h1>
-        <p class="page-lead">公开笔记列表。点击标题可查看正文详情。</p>
+        <p class="page-kicker">{{ t('pages.notes.kicker') }}</p>
+        <h1 class="page-title">{{ t('pages.notes.title') }}</h1>
+        <p class="page-lead">{{ t('pages.notes.lead') }}</p>
       </div>
       <RouterLink v-if="authStore.isLoggedIn" to="/notes/admin" class="page-admin-link">
-        管理笔记
+        {{ t('common.manageLink') }}
       </RouterLink>
     </div>
 
-    <div v-if="loading" class="state-box">加载中…</div>
+    <div v-if="loading" class="state-box">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="state-box state-box-error">{{ error }}</div>
 
     <ul v-else class="space-y-4">

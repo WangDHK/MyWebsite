@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/modules/auth/stores/auth'
 import { fetchNavigationTree } from '@/modules/navigation/services/navigationService'
 import type { NavigationCategory } from '@/modules/navigation/types/navigation'
 
+const { t } = useI18n()
 const authStore = useAuthStore()
 const categories = ref<NavigationCategory[]>([])
 const keyword = ref('')
@@ -47,12 +49,12 @@ onMounted(async () => {
   <section class="page-shell">
     <div class="page-header">
       <div>
-        <p class="page-kicker">Navigation</p>
-        <h1 class="page-title">常用导航</h1>
-        <p class="page-lead">按分类浏览链接。数据来自 MySQL，经 REST API 返回。</p>
+        <p class="page-kicker">{{ t('pages.navigation.kicker') }}</p>
+        <h1 class="page-title">{{ t('pages.navigation.title') }}</h1>
+        <p class="page-lead">{{ t('pages.navigation.lead') }}</p>
       </div>
       <RouterLink v-if="authStore.isLoggedIn" to="/navigation/admin" class="page-admin-link">
-        管理链接
+        {{ t('common.manageLinks') }}
       </RouterLink>
     </div>
 

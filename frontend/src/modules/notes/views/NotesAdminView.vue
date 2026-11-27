@@ -159,15 +159,15 @@ onMounted(() => {
   <section class="mx-auto max-w-4xl px-4 py-12">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="mb-2 text-sm tracking-wide text-teal-300/80">Notes Admin</p>
-        <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">笔记管理</h1>
-        <p class="mt-2 max-w-xl text-sm text-zinc-400">
+        <p class="mb-2 text-sm tracking-wide text-[var(--color-accent)]">Notes Admin</p>
+        <h1 class="text-3xl font-semibold tracking-tight text-[var(--color-fg)]">笔记管理</h1>
+        <p class="mt-2 max-w-xl text-sm text-[var(--color-fg-muted)]">
           笔记 CRUD。写接口需 JWT；slug 唯一；正文支持 Markdown；删除进回收站可恢复。
         </p>
       </div>
       <div class="flex flex-wrap gap-4 text-sm">
-        <RouterLink to="/admin" class="text-teal-300 hover:underline">管理中心</RouterLink>
-        <RouterLink to="/notes" class="text-zinc-400 hover:underline">返回公开笔记</RouterLink>
+        <RouterLink to="/admin" class="text-[var(--color-accent)] hover:underline">管理中心</RouterLink>
+        <RouterLink to="/notes" class="text-[var(--color-fg-muted)] hover:underline">返回公开笔记</RouterLink>
       </div>
     </div>
 
@@ -179,54 +179,54 @@ onMounted(() => {
     </div>
 
     <form
-      class="mb-8 space-y-4 rounded-lg border border-white/10 bg-zinc-900/50 p-4"
+      class="mb-8 glass-surface space-y-4 p-4"
       @submit.prevent="submitForm"
     >
-      <h2 class="text-sm font-medium text-zinc-300">
+      <h2 class="text-sm font-medium text-[var(--color-fg-muted)]">
         {{ editingId == null ? '新增笔记' : `编辑笔记 #${editingId}` }}
       </h2>
 
       <div class="grid gap-4 sm:grid-cols-2">
-        <label class="block text-sm text-zinc-300 sm:col-span-2">
+        <label class="block text-sm text-[var(--color-fg-muted)] sm:col-span-2">
           标题 *
           <input
             v-model="form.title"
-            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+            class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
             required
           />
         </label>
-        <label class="block text-sm text-zinc-300 sm:col-span-2">
+        <label class="block text-sm text-[var(--color-fg-muted)] sm:col-span-2">
           摘要
           <textarea
             v-model="form.summary"
             rows="3"
-            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+            class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
           />
         </label>
-        <label class="block text-sm text-zinc-300 sm:col-span-2">
+        <label class="block text-sm text-[var(--color-fg-muted)] sm:col-span-2">
           正文
           <textarea
             v-model="form.body"
             rows="8"
-            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 font-mono text-sm text-zinc-100 outline-none focus:border-teal-400/50"
+            class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 font-mono text-sm text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
             placeholder="支持 Markdown（标题、列表、代码块、链接等）"
           />
         </label>
-        <label class="block text-sm text-zinc-300">
+        <label class="block text-sm text-[var(--color-fg-muted)]">
           slug *
           <input
             v-model="form.slug"
-            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+            class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
             placeholder="vertical-slice-development"
             required
           />
         </label>
-        <label class="block text-sm text-zinc-300">
+        <label class="block text-sm text-[var(--color-fg-muted)]">
           排序
           <input
             v-model.number="form.sort"
             type="number"
-            class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+            class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
           />
         </label>
       </div>
@@ -236,7 +236,7 @@ onMounted(() => {
       <div class="flex flex-wrap gap-3">
         <button
           type="submit"
-          class="rounded-md bg-teal-400 px-4 py-2 text-sm font-medium text-zinc-950 disabled:opacity-60"
+          class="rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[#120c22] disabled:opacity-60"
           :disabled="saving"
         >
           {{ saving ? '保存中…' : editingId == null ? '创建笔记' : '更新笔记' }}
@@ -244,7 +244,7 @@ onMounted(() => {
         <button
           v-if="editingId != null"
           type="button"
-          class="rounded-md border border-white/15 px-4 py-2 text-sm text-zinc-300"
+          class="rounded-md border border-white/15 px-4 py-2 text-sm text-[var(--color-fg-muted)]"
           @click="resetForm"
         >
           取消编辑
@@ -254,14 +254,14 @@ onMounted(() => {
 
     <div
       v-if="loading"
-      class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
+      class="glass-surface px-4 py-6 text-[var(--color-fg-muted)]"
     >
       加载中…
     </div>
 
-    <div v-else class="overflow-x-auto rounded-lg border border-white/10">
+    <div v-else class="glass-surface overflow-x-auto">
       <table class="min-w-full text-left text-sm">
-        <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+        <thead class="border-b border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] text-[var(--color-fg-muted)]">
           <tr>
             <th class="px-3 py-3 font-medium">标题</th>
             <th class="px-3 py-3 font-medium">slug</th>
@@ -273,20 +273,20 @@ onMounted(() => {
           <tr
             v-for="note in notes"
             :key="note.id"
-            class="border-b border-white/5 text-zinc-200"
+            class="border-b border-[var(--color-border)] text-[var(--color-fg)]"
           >
             <td class="px-3 py-3">
-              <div class="font-medium text-zinc-100">{{ note.title }}</div>
-              <div class="mt-1 max-w-md truncate text-xs text-zinc-500">
+              <div class="font-medium text-[var(--color-fg)]">{{ note.title }}</div>
+              <div class="mt-1 max-w-md truncate text-xs text-[var(--color-fg)]0">
                 {{ note.summary || '暂无摘要' }}
               </div>
             </td>
-            <td class="px-3 py-3 text-zinc-400">{{ note.slug }}</td>
-            <td class="px-3 py-3 text-zinc-400">{{ note.sort }}</td>
+            <td class="px-3 py-3 text-[var(--color-fg-muted)]">{{ note.slug }}</td>
+            <td class="px-3 py-3 text-[var(--color-fg-muted)]">{{ note.sort }}</td>
             <td class="px-3 py-3">
               <div class="flex gap-3">
                 <button
-                  class="text-teal-300 hover:underline"
+                  class="text-[var(--color-accent)] hover:underline"
                   type="button"
                   @click="startEdit(note)"
                 >
@@ -303,26 +303,26 @@ onMounted(() => {
             </td>
           </tr>
           <tr v-if="notes.length === 0">
-            <td colspan="4" class="px-3 py-8 text-center text-zinc-500">暂无有效笔记</td>
+            <td colspan="4" class="px-3 py-8 text-center text-[var(--color-fg)]0">暂无有效笔记</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-xl font-medium text-zinc-100">回收站</h2>
-      <p class="mb-4 text-sm text-zinc-500">软删除的笔记会出现在这里，恢复后重新出现在公开列表。</p>
+      <h2 class="mb-4 text-xl font-medium text-[var(--color-fg)]">回收站</h2>
+      <p class="mb-4 text-sm text-[var(--color-fg)]0">软删除的笔记会出现在这里，恢复后重新出现在公开列表。</p>
 
       <div
         v-if="trashLoading"
-        class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
+        class="glass-surface px-4 py-6 text-[var(--color-fg-muted)]"
       >
         回收站加载中…
       </div>
 
-      <div v-else class="overflow-x-auto rounded-lg border border-white/10">
+      <div v-else class="glass-surface overflow-x-auto">
         <table class="min-w-full text-left text-sm">
-          <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+          <thead class="border-b border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] text-[var(--color-fg-muted)]">
             <tr>
               <th class="px-3 py-3 font-medium">标题</th>
               <th class="px-3 py-3 font-medium">slug</th>
@@ -333,18 +333,18 @@ onMounted(() => {
             <tr
               v-for="note in trashedNotes"
               :key="note.id"
-              class="border-b border-white/5 text-zinc-200"
+              class="border-b border-[var(--color-border)] text-[var(--color-fg)]"
             >
               <td class="px-3 py-3">
-                <div class="font-medium text-zinc-100">{{ note.title }}</div>
-                <div class="mt-1 max-w-md truncate text-xs text-zinc-500">
+                <div class="font-medium text-[var(--color-fg)]">{{ note.title }}</div>
+                <div class="mt-1 max-w-md truncate text-xs text-[var(--color-fg)]0">
                   {{ note.summary || '暂无摘要' }}
                 </div>
               </td>
-              <td class="px-3 py-3 text-zinc-400">{{ note.slug }}</td>
+              <td class="px-3 py-3 text-[var(--color-fg-muted)]">{{ note.slug }}</td>
               <td class="px-3 py-3">
                 <button
-                  class="text-teal-300 hover:underline"
+                  class="text-[var(--color-accent)] hover:underline"
                   type="button"
                   @click="restoreNoteItem(note)"
                 >
@@ -353,7 +353,7 @@ onMounted(() => {
               </td>
             </tr>
             <tr v-if="trashedNotes.length === 0">
-              <td colspan="3" class="px-3 py-6 text-center text-zinc-500">暂无已删除笔记</td>
+              <td colspan="3" class="px-3 py-6 text-center text-[var(--color-fg)]0">暂无已删除笔记</td>
             </tr>
           </tbody>
         </table>

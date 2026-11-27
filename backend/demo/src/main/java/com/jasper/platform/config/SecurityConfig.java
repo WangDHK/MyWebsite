@@ -42,6 +42,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/notes").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/notes/by-slug/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/about").permitAll()
+                        // Public tools (OCR etc.): no login; uploads are ephemeral (see EphemeralUploadStore).
+                        .requestMatchers("/api/tools/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, authException) -> {

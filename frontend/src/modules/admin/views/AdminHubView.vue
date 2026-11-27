@@ -1,44 +1,48 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 const modules = [
   {
-    title: 'Navigation',
-    description: '分类与链接 CRUD、回收站恢复。',
+    titleKey: 'nav.navigation',
+    descriptionKey: 'admin.modules.navigation',
     to: '/navigation/admin',
     publicTo: '/navigation',
   },
   {
-    title: 'Projects',
-    description: '个人项目增删改、软删除与恢复。',
+    titleKey: 'nav.projects',
+    descriptionKey: 'admin.modules.projects',
     to: '/projects/admin',
     publicTo: '/projects',
   },
   {
-    title: 'Resources',
-    description: '技术资源管理与回收站。',
+    titleKey: 'nav.resources',
+    descriptionKey: 'admin.modules.resources',
     to: '/resources/admin',
     publicTo: '/resources',
   },
   {
-    title: 'Share',
-    description: '对外分享链接管理与回收站。',
+    titleKey: 'nav.share',
+    descriptionKey: 'admin.modules.share',
     to: '/share/admin',
     publicTo: '/share',
   },
   {
-    title: 'Bookmarks',
-    description: '个人书签增删改、软删除与恢复。',
+    titleKey: 'nav.bookmarks',
+    descriptionKey: 'admin.modules.bookmarks',
     to: '/bookmarks/admin',
     publicTo: '/bookmarks',
   },
   {
-    title: 'Notes',
-    description: '文章/笔记 CRUD、Markdown 正文与回收站。',
+    titleKey: 'nav.notes',
+    descriptionKey: 'admin.modules.notes',
     to: '/notes/admin',
     publicTo: '/notes',
   },
   {
-    title: 'About',
-    description: '关于我资料：显示名、简介、社交链接。',
+    titleKey: 'nav.about',
+    descriptionKey: 'admin.modules.about',
     to: '/about/admin',
     publicTo: '/about',
   },
@@ -47,23 +51,31 @@ const modules = [
 
 <template>
   <section class="page-shell">
-    <p class="page-kicker">Admin</p>
-    <h1 class="page-title">管理中心</h1>
+    <p class="page-kicker">{{ t('admin.kicker') }}</p>
+    <h1 class="page-title">{{ t('admin.title') }}</h1>
     <p class="page-lead mb-10">
-      统一入口进入各业务模块管理页。顶栏只保留一个 Admin，模块写接口仍由 JWT 保护。
+      {{ t('admin.lead') }}
     </p>
 
     <ul class="space-y-3">
       <li v-for="item in modules" :key="item.to" class="surface-card">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="min-w-0 flex-1">
-            <h2 class="item-title">{{ item.title }}</h2>
-            <p class="item-summary">{{ item.description }}</p>
+            <h2 class="item-title">{{ t(item.titleKey) }}</h2>
+            <p class="item-summary">{{ t(item.descriptionKey) }}</p>
           </div>
-          <div class="flex shrink-0 flex-wrap gap-3 text-sm">
-            <RouterLink :to="item.to" class="page-admin-link">进入管理</RouterLink>
-            <RouterLink :to="item.publicTo" class="item-action item-action-muted !mt-0">
-              公开页
+          <div class="flex flex-wrap gap-2">
+            <RouterLink
+              :to="item.publicTo"
+              class="rounded-[var(--radius-sm)] border border-[var(--color-border)] px-3 py-1.5 text-sm text-[var(--color-fg-muted)] transition hover:text-[var(--color-fg)]"
+            >
+              {{ t('admin.openPublic') }}
+            </RouterLink>
+            <RouterLink
+              :to="item.to"
+              class="rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-3 py-1.5 text-sm font-medium text-[#120c22] transition hover:brightness-110"
+            >
+              {{ t('admin.manage') }}
             </RouterLink>
           </div>
         </div>

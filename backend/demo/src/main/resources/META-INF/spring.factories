@@ -1,0 +1,2 @@
+org.springframework.boot.env.EnvironmentPostProcessor=\
+com.jasper.platform.config.DotEnvEnvironmentPostProcessor

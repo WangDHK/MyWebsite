@@ -20,6 +20,8 @@ import AboutAdminView from '@/modules/about/views/AboutAdminView.vue'
 import ToolsView from '@/modules/tools/views/ToolsView.vue'
 import TimestampToolView from '@/modules/tools/views/TimestampToolView.vue'
 import JsonToolView from '@/modules/tools/views/JsonToolView.vue'
+import PositionSizingLabView from '@/modules/tools/views/PositionSizingLabView.vue'
+import PurchaseOrderOcrView from '@/modules/tools/views/PurchaseOrderOcrView.vue'
 import LoginView from '@/modules/auth/views/LoginView.vue'
 import { isAuthenticated } from '@/modules/auth/utils/tokenStorage'
 
@@ -30,6 +32,7 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+      meta: { bare: true },
     },
     {
       path: '/desk',
@@ -140,6 +143,16 @@ const router = createRouter({
       component: JsonToolView,
     },
     {
+      path: '/tools/position-sizing',
+      name: 'tools-position-sizing',
+      component: PositionSizingLabView,
+    },
+    {
+      path: '/tools/purchase-order-ocr',
+      name: 'tools-purchase-order-ocr',
+      component: PurchaseOrderOcrView,
+    },
+    {
       path: '/login',
       name: 'login',
       component: LoginView,
@@ -159,7 +172,7 @@ router.beforeEach((to) => {
   }
 
   if (to.meta.guestOnly && loggedIn && to.name === 'login') {
-    return { name: 'admin' }
+    return { name: 'home' }
   }
 
   return true

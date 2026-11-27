@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { formatJson } from '@/modules/tools/utils/jsonFormat'
+
+const { t } = useI18n()
 
 const input = ref('{\n  "hello": "jasper"\n}')
 const output = ref('')
@@ -35,11 +38,11 @@ async function copyOutput() {
 
 <template>
   <section class="page-shell page-shell-wide">
-    <RouterLink to="/tools" class="page-back-link">← 返回工具列表</RouterLink>
+    <RouterLink to="/tools" class="page-back-link">{{ t('common.backToTools') }}</RouterLink>
 
-    <p class="page-kicker">Tools</p>
-    <h1 class="page-title">JSON formatter</h1>
-    <p class="page-lead mb-8">在本地格式化或压缩 JSON，并校验是否合法。不会发往后端。</p>
+    <p class="page-kicker">{{ t('pages.json.kicker') }}</p>
+    <h1 class="page-title">{{ t('pages.json.title') }}</h1>
+    <p class="page-lead mb-8">{{ t('pages.json.lead') }}</p>
 
     <div class="space-y-4">
       <label class="field-label !mb-0">

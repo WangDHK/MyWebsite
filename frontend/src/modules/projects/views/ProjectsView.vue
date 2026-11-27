@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/modules/auth/stores/auth'
 import { fetchProjects } from '@/modules/projects/services/projectService'
 import type { ProjectItem } from '@/modules/projects/types/project'
 
+const { t } = useI18n()
 const authStore = useAuthStore()
 const projects = ref<ProjectItem[]>([])
 const loading = ref(false)
@@ -27,16 +29,16 @@ onMounted(async () => {
   <section class="page-shell">
     <div class="page-header">
       <div>
-        <p class="page-kicker">Projects</p>
-        <h1 class="page-title">个人项目</h1>
-        <p class="page-lead">公开只读列表。数据来自 MySQL，经 REST API 返回。</p>
+        <p class="page-kicker">{{ t('pages.projects.kicker') }}</p>
+        <h1 class="page-title">{{ t('pages.projects.title') }}</h1>
+        <p class="page-lead">{{ t('pages.projects.lead') }}</p>
       </div>
       <RouterLink v-if="authStore.isLoggedIn" to="/projects/admin" class="page-admin-link">
-        管理项目
+        {{ t('common.manageLink') }}
       </RouterLink>
     </div>
 
-    <div v-if="loading" class="state-box">加载中…</div>
+    <div v-if="loading" class="state-box">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="state-box state-box-error">{{ error }}</div>
 
     <ul v-else class="space-y-4">

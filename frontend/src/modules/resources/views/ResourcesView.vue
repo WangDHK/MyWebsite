@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/modules/auth/stores/auth'
 import { fetchResources } from '@/modules/resources/services/resourceService'
 import type { ResourceItem } from '@/modules/resources/types/resource'
 
+const { t } = useI18n()
 const authStore = useAuthStore()
 const resources = ref<ResourceItem[]>([])
 const loading = ref(false)
@@ -38,16 +40,16 @@ onMounted(async () => {
   <section class="page-shell">
     <div class="page-header">
       <div>
-        <p class="page-kicker">Resources</p>
-        <h1 class="page-title">技术资源</h1>
-        <p class="page-lead">公开只读列表。数据来自 MySQL，经 REST API 返回。</p>
+        <p class="page-kicker">{{ t('pages.resources.kicker') }}</p>
+        <h1 class="page-title">{{ t('pages.resources.title') }}</h1>
+        <p class="page-lead">{{ t('pages.resources.lead') }}</p>
       </div>
       <RouterLink v-if="authStore.isLoggedIn" to="/resources/admin" class="page-admin-link">
-        管理资源
+        {{ t('common.manageLink') }}
       </RouterLink>
     </div>
 
-    <div v-if="loading" class="state-box">加载中…</div>
+    <div v-if="loading" class="state-box">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="state-box state-box-error">{{ error }}</div>
 
     <div v-else class="space-y-10">

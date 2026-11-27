@@ -8,3 +8,6 @@ target/
 .env.local
 backups/
 *.sql.gz
+# Ephemeral public-tool uploads (OCR etc.); never commit
+data/tools-uploads/
+backend/demo/data/

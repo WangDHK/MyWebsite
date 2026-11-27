@@ -1,31 +1,33 @@
 export type AppNavItem = {
-  label: string
+  /** i18n key under `nav.*` */
+  labelKey: string
   to: string
   /** Match strategy for sidebar active state */
   match?: 'exact' | 'prefix'
 }
 
-/** Sidebar: shipped modules only (doc 11 §2.2). */
+/** Sidebar: shipped modules only (doc 11 §2.2). Labels via vue-i18n. */
 export const sidebarNav: AppNavItem[] = [
-  { label: 'Home', to: '/', match: 'exact' },
-  { label: 'Desk', to: '/desk', match: 'exact' },
-  { label: 'Navigation', to: '/navigation', match: 'prefix' },
-  { label: 'Projects', to: '/projects', match: 'prefix' },
-  { label: 'Resources', to: '/resources', match: 'prefix' },
-  { label: 'Share', to: '/share', match: 'prefix' },
-  { label: 'Bookmarks', to: '/bookmarks', match: 'prefix' },
-  { label: 'Notes', to: '/notes', match: 'prefix' },
-  { label: 'Tools', to: '/tools', match: 'prefix' },
-  { label: 'About', to: '/about', match: 'prefix' },
+  { labelKey: 'nav.home', to: '/', match: 'exact' },
+  { labelKey: 'nav.desk', to: '/desk', match: 'exact' },
+  { labelKey: 'nav.navigation', to: '/navigation', match: 'prefix' },
+  { labelKey: 'nav.projects', to: '/projects', match: 'prefix' },
+  { labelKey: 'nav.resources', to: '/resources', match: 'prefix' },
+  { labelKey: 'nav.share', to: '/share', match: 'prefix' },
+  { labelKey: 'nav.bookmarks', to: '/bookmarks', match: 'prefix' },
+  { labelKey: 'nav.notes', to: '/notes', match: 'prefix' },
+  { labelKey: 'nav.tools', to: '/tools', match: 'prefix' },
+  { labelKey: 'nav.about', to: '/about', match: 'prefix' },
 ]
 
-/** Compact “featured” text links on the public landing page (doc 11 Q3). */
+/** Featured routes for the glass landing top nav / chips. */
 export const landingFeaturedLinks: AppNavItem[] = [
-  { label: 'Navigation', to: '/navigation' },
-  { label: 'Projects', to: '/projects' },
-  { label: 'Bookmarks', to: '/bookmarks' },
-  { label: 'Notes', to: '/notes' },
-  { label: 'About', to: '/about' },
+  { labelKey: 'nav.desk', to: '/desk' },
+  { labelKey: 'nav.navigation', to: '/navigation' },
+  { labelKey: 'nav.projects', to: '/projects' },
+  { labelKey: 'nav.notes', to: '/notes' },
+  { labelKey: 'nav.tools', to: '/tools' },
+  { labelKey: 'nav.about', to: '/about' },
 ]
 
 export function isNavActive(path: string, item: AppNavItem): boolean {

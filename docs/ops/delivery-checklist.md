@@ -1,6 +1,6 @@
 # Delivery checklist (current milestone)
 
-Use this after clone / reboot / demo. It describes **what the platform can do today**, not future O2 cloud deploy.
+Use this after clone / reboot / demo. For Ubuntu VPS + HTTPS + release habit, follow [server-deploy.md](./server-deploy.md).
 
 ## A. Run modes
 
@@ -49,8 +49,9 @@ Use this after clone / reboot / demo. It describes **what the platform can do to
 ## E. Ops hygiene
 
 - [ ] `.env` is not committed (only `.env.example`)
-- [ ] `.\scripts\backup-mysql.ps1` produces a file under `backups/` (gitignored)
+- [ ] `.\scripts\backup-mysql.ps1` (Windows) or `./scripts/backup-mysql.sh` (Linux) produces a file under `backups/` (gitignored)
 - [ ] Optional: `docker compose down` keeps volume; `down -v` wipes DB (know the difference)
+- [ ] Cloud (when deployed): [server-deploy.md](./server-deploy.md) first-boot + HTTPS + `./scripts/deploy.sh` smoke
 
 ## F. Docs present
 
@@ -58,12 +59,18 @@ Use this after clone / reboot / demo. It describes **what the platform can do to
 - [ ] [architecture.md](../architecture/architecture.md) lists current modules
 - [ ] [11-界面与Desk要求.md](../plan/11-界面与Desk要求.md) matches shell + Desk behavior
 
+## Cloud deploy (ops O2) — when you have a VPS
+
+- [ ] [server-deploy.md](./server-deploy.md) §1–2: Docker installed, repo cloned, production `.env`, `compose up` healthy
+- [ ] §3: domain + HTTPS (Caddy or Nginx+Certbot) → `https://your.domain/api/health`
+- [ ] §4: cron backup + one restore drill
+- [ ] §5: feature release via `./scripts/deploy.sh`
+
 ## Explicitly out of scope (this milestone)
 
-- Public cloud Linux + HTTPS (ops O2)
 - Real calendar events API
 - Quick capture backend
-- CI/CD pipeline
+- CI/CD pipeline (SSH + `deploy.sh` is enough for now)
 - Redis / multi-tenant RBAC
 
 When those are needed, extend the plan docs first, then implement.

@@ -268,15 +268,15 @@ onMounted(() => {
   <section class="mx-auto max-w-4xl px-4 py-12">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="mb-2 text-sm tracking-wide text-teal-300/80">Navigation Admin</p>
-        <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">导航管理</h1>
-        <p class="mt-2 max-w-xl text-sm text-zinc-400">
+        <p class="mb-2 text-sm tracking-wide text-[var(--color-accent)]">Navigation Admin</p>
+        <h1 class="text-3xl font-semibold tracking-tight text-[var(--color-fg)]">导航管理</h1>
+        <p class="mt-2 max-w-xl text-sm text-[var(--color-fg-muted)]">
           分类与链接 CRUD。写接口需 JWT；删除进回收站，可恢复。有活跃链接时不能删分类。
         </p>
       </div>
       <div class="flex flex-wrap gap-4 text-sm">
-        <RouterLink to="/admin" class="text-teal-300 hover:underline">管理中心</RouterLink>
-        <RouterLink to="/navigation" class="text-zinc-400 hover:underline">返回公开导航</RouterLink>
+        <RouterLink to="/admin" class="text-[var(--color-accent)] hover:underline">管理中心</RouterLink>
+        <RouterLink to="/navigation" class="text-[var(--color-fg-muted)] hover:underline">返回公开导航</RouterLink>
       </div>
     </div>
 
@@ -289,30 +289,30 @@ onMounted(() => {
 
     <!-- Categories -->
     <section class="mb-12">
-      <h2 class="mb-4 text-xl font-medium text-zinc-100">分类</h2>
+      <h2 class="mb-4 text-xl font-medium text-[var(--color-fg)]">分类</h2>
 
       <form
-        class="mb-6 space-y-4 rounded-lg border border-white/10 bg-zinc-900/50 p-4"
+        class="mb-6 glass-surface space-y-4 p-4"
         @submit.prevent="submitCategoryForm"
       >
-        <h3 class="text-sm font-medium text-zinc-300">
+        <h3 class="text-sm font-medium text-[var(--color-fg-muted)]">
           {{ editingCategoryId == null ? '新增分类' : `编辑分类 #${editingCategoryId}` }}
         </h3>
         <div class="grid gap-4 sm:grid-cols-2">
-          <label class="block text-sm text-zinc-300">
+          <label class="block text-sm text-[var(--color-fg-muted)]">
             名称 *
             <input
               v-model="categoryForm.name"
-              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+              class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
               required
             />
           </label>
-          <label class="block text-sm text-zinc-300">
+          <label class="block text-sm text-[var(--color-fg-muted)]">
             排序
             <input
               v-model.number="categoryForm.sort"
               type="number"
-              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+              class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
             />
           </label>
         </div>
@@ -320,7 +320,7 @@ onMounted(() => {
         <div class="flex flex-wrap gap-3">
           <button
             type="submit"
-            class="rounded-md bg-teal-400 px-4 py-2 text-sm font-medium text-zinc-950 disabled:opacity-60"
+            class="rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[#120c22] disabled:opacity-60"
             :disabled="savingCategory"
           >
             {{ savingCategory ? '保存中…' : editingCategoryId == null ? '创建分类' : '更新分类' }}
@@ -328,7 +328,7 @@ onMounted(() => {
           <button
             v-if="editingCategoryId != null"
             type="button"
-            class="rounded-md border border-white/15 px-4 py-2 text-sm text-zinc-300"
+            class="rounded-md border border-white/15 px-4 py-2 text-sm text-[var(--color-fg-muted)]"
             @click="resetCategoryForm"
           >
             取消编辑
@@ -336,9 +336,9 @@ onMounted(() => {
         </div>
       </form>
 
-      <div class="overflow-x-auto rounded-lg border border-white/10">
+      <div class="glass-surface overflow-x-auto">
         <table class="min-w-full text-left text-sm">
-          <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+          <thead class="border-b border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] text-[var(--color-fg-muted)]">
             <tr>
               <th class="px-3 py-3 font-medium">名称</th>
               <th class="px-3 py-3 font-medium">排序</th>
@@ -350,15 +350,15 @@ onMounted(() => {
             <tr
               v-for="category in categories"
               :key="category.id"
-              class="border-b border-white/5 text-zinc-200"
+              class="border-b border-[var(--color-border)] text-[var(--color-fg)]"
             >
-              <td class="px-3 py-3 font-medium text-zinc-100">{{ category.name }}</td>
-              <td class="px-3 py-3 text-zinc-400">{{ category.sort }}</td>
-              <td class="px-3 py-3 text-zinc-400">{{ category.links.length }}</td>
+              <td class="px-3 py-3 font-medium text-[var(--color-fg)]">{{ category.name }}</td>
+              <td class="px-3 py-3 text-[var(--color-fg-muted)]">{{ category.sort }}</td>
+              <td class="px-3 py-3 text-[var(--color-fg-muted)]">{{ category.links.length }}</td>
               <td class="px-3 py-3">
                 <div class="flex gap-3">
                   <button
-                    class="text-teal-300 hover:underline"
+                    class="text-[var(--color-accent)] hover:underline"
                     type="button"
                     @click="startEditCategory(category)"
                   >
@@ -375,7 +375,7 @@ onMounted(() => {
               </td>
             </tr>
             <tr v-if="!loading && categories.length === 0">
-              <td colspan="4" class="px-3 py-8 text-center text-zinc-500">暂无分类</td>
+              <td colspan="4" class="px-3 py-8 text-center text-[var(--color-fg)]0">暂无分类</td>
             </tr>
           </tbody>
         </table>
@@ -384,46 +384,46 @@ onMounted(() => {
 
     <!-- Links -->
     <section>
-      <h2 class="mb-4 text-xl font-medium text-zinc-100">链接</h2>
+      <h2 class="mb-4 text-xl font-medium text-[var(--color-fg)]">链接</h2>
 
       <form
-        class="mb-6 space-y-4 rounded-lg border border-white/10 bg-zinc-900/50 p-4"
+        class="mb-6 glass-surface space-y-4 p-4"
         @submit.prevent="submitLinkForm"
       >
-        <h3 class="text-sm font-medium text-zinc-300">
+        <h3 class="text-sm font-medium text-[var(--color-fg-muted)]">
           {{ editingLinkId == null ? '新增链接' : `编辑链接 #${editingLinkId}` }}
         </h3>
 
         <div class="grid gap-4 sm:grid-cols-2">
-          <label class="block text-sm text-zinc-300">
+          <label class="block text-sm text-[var(--color-fg-muted)]">
             名称 *
             <input
               v-model="linkForm.name"
-              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+              class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
               required
             />
           </label>
-          <label class="block text-sm text-zinc-300">
+          <label class="block text-sm text-[var(--color-fg-muted)]">
             URL *
             <input
               v-model="linkForm.url"
               type="url"
-              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+              class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
               required
             />
           </label>
-          <label class="block text-sm text-zinc-300 sm:col-span-2">
+          <label class="block text-sm text-[var(--color-fg-muted)] sm:col-span-2">
             简介
             <input
               v-model="linkForm.description"
-              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+              class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
             />
           </label>
-          <label class="block text-sm text-zinc-300">
+          <label class="block text-sm text-[var(--color-fg-muted)]">
             分类 *
             <select
               v-model.number="linkForm.categoryId"
-              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+              class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
               required
             >
               <option v-for="category in categories" :key="category.id" :value="category.id">
@@ -431,19 +431,19 @@ onMounted(() => {
               </option>
             </select>
           </label>
-          <label class="block text-sm text-zinc-300">
+          <label class="block text-sm text-[var(--color-fg-muted)]">
             排序
             <input
               v-model.number="linkForm.sort"
               type="number"
-              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+              class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
             />
           </label>
-          <label class="block text-sm text-zinc-300 sm:col-span-2">
+          <label class="block text-sm text-[var(--color-fg-muted)] sm:col-span-2">
             图标 URL（可选）
             <input
               v-model="linkForm.icon"
-              class="mt-1 w-full rounded-md border border-white/10 bg-zinc-950 px-3 py-2 text-zinc-100 outline-none focus:border-teal-400/50"
+              class="mt-1 w-full rounded-md border border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] px-3 py-2 text-[var(--color-fg)] outline-none focus:border-[var(--color-accent)]/50"
             />
           </label>
         </div>
@@ -453,7 +453,7 @@ onMounted(() => {
         <div class="flex flex-wrap gap-3">
           <button
             type="submit"
-            class="rounded-md bg-teal-400 px-4 py-2 text-sm font-medium text-zinc-950 disabled:opacity-60"
+            class="rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[#120c22] disabled:opacity-60"
             :disabled="savingLink || categories.length === 0"
           >
             {{ savingLink ? '保存中…' : editingLinkId == null ? '创建链接' : '更新链接' }}
@@ -461,7 +461,7 @@ onMounted(() => {
           <button
             v-if="editingLinkId != null"
             type="button"
-            class="rounded-md border border-white/15 px-4 py-2 text-sm text-zinc-300"
+            class="rounded-md border border-white/15 px-4 py-2 text-sm text-[var(--color-fg-muted)]"
             @click="resetLinkForm"
           >
             取消编辑
@@ -471,14 +471,14 @@ onMounted(() => {
 
       <div
         v-if="loading"
-        class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
+        class="glass-surface px-4 py-6 text-[var(--color-fg-muted)]"
       >
         加载中…
       </div>
 
-      <div v-else class="overflow-x-auto rounded-lg border border-white/10">
+      <div v-else class="glass-surface overflow-x-auto">
         <table class="min-w-full text-left text-sm">
-          <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+          <thead class="border-b border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] text-[var(--color-fg-muted)]">
             <tr>
               <th class="px-3 py-3 font-medium">名称</th>
               <th class="px-3 py-3 font-medium">分类</th>
@@ -490,18 +490,18 @@ onMounted(() => {
             <tr
               v-for="link in flatLinks"
               :key="link.id"
-              class="border-b border-white/5 text-zinc-200"
+              class="border-b border-[var(--color-border)] text-[var(--color-fg)]"
             >
               <td class="px-3 py-3">
-                <div class="font-medium text-zinc-100">{{ link.name }}</div>
-                <div class="text-xs text-zinc-500">{{ link.url }}</div>
+                <div class="font-medium text-[var(--color-fg)]">{{ link.name }}</div>
+                <div class="text-xs text-[var(--color-fg)]0">{{ link.url }}</div>
               </td>
-              <td class="px-3 py-3 text-zinc-400">{{ link.categoryName }}</td>
-              <td class="px-3 py-3 text-zinc-400">{{ link.sort }}</td>
+              <td class="px-3 py-3 text-[var(--color-fg-muted)]">{{ link.categoryName }}</td>
+              <td class="px-3 py-3 text-[var(--color-fg-muted)]">{{ link.sort }}</td>
               <td class="px-3 py-3">
                 <div class="flex gap-3">
                   <button
-                    class="text-teal-300 hover:underline"
+                    class="text-[var(--color-accent)] hover:underline"
                     type="button"
                     @click="startEditLink(link)"
                   >
@@ -518,7 +518,7 @@ onMounted(() => {
               </td>
             </tr>
             <tr v-if="flatLinks.length === 0">
-              <td colspan="4" class="px-3 py-8 text-center text-zinc-500">暂无有效链接</td>
+              <td colspan="4" class="px-3 py-8 text-center text-[var(--color-fg)]0">暂无有效链接</td>
             </tr>
           </tbody>
         </table>
@@ -527,24 +527,24 @@ onMounted(() => {
 
     <!-- Trash -->
     <section class="mt-12">
-      <h2 class="mb-4 text-xl font-medium text-zinc-100">回收站</h2>
-      <p class="mb-4 text-sm text-zinc-500">
+      <h2 class="mb-4 text-xl font-medium text-[var(--color-fg)]">回收站</h2>
+      <p class="mb-4 text-sm text-[var(--color-fg)]0">
         软删除的分类与链接会出现在这里。恢复链接前，其所属分类必须是 ACTIVE。
       </p>
 
       <div
         v-if="trashLoading"
-        class="rounded-lg border border-white/10 bg-white/5 px-4 py-6 text-zinc-300"
+        class="glass-surface px-4 py-6 text-[var(--color-fg-muted)]"
       >
         回收站加载中…
       </div>
 
       <div v-else class="space-y-8">
         <div>
-          <h3 class="mb-3 text-sm font-medium text-zinc-300">已删除分类</h3>
-          <div class="overflow-x-auto rounded-lg border border-white/10">
+          <h3 class="mb-3 text-sm font-medium text-[var(--color-fg-muted)]">已删除分类</h3>
+          <div class="glass-surface overflow-x-auto">
             <table class="min-w-full text-left text-sm">
-              <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+              <thead class="border-b border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] text-[var(--color-fg-muted)]">
                 <tr>
                   <th class="px-3 py-3 font-medium">名称</th>
                   <th class="px-3 py-3 font-medium">排序</th>
@@ -555,13 +555,13 @@ onMounted(() => {
                 <tr
                   v-for="category in trashedCategories"
                   :key="category.id"
-                  class="border-b border-white/5 text-zinc-200"
+                  class="border-b border-[var(--color-border)] text-[var(--color-fg)]"
                 >
-                  <td class="px-3 py-3 font-medium text-zinc-100">{{ category.name }}</td>
-                  <td class="px-3 py-3 text-zinc-400">{{ category.sort }}</td>
+                  <td class="px-3 py-3 font-medium text-[var(--color-fg)]">{{ category.name }}</td>
+                  <td class="px-3 py-3 text-[var(--color-fg-muted)]">{{ category.sort }}</td>
                   <td class="px-3 py-3">
                     <button
-                      class="text-teal-300 hover:underline"
+                      class="text-[var(--color-accent)] hover:underline"
                       type="button"
                       @click="restoreCategoryItem(category)"
                     >
@@ -570,7 +570,7 @@ onMounted(() => {
                   </td>
                 </tr>
                 <tr v-if="trashedCategories.length === 0">
-                  <td colspan="3" class="px-3 py-6 text-center text-zinc-500">暂无已删除分类</td>
+                  <td colspan="3" class="px-3 py-6 text-center text-[var(--color-fg)]0">暂无已删除分类</td>
                 </tr>
               </tbody>
             </table>
@@ -578,10 +578,10 @@ onMounted(() => {
         </div>
 
         <div>
-          <h3 class="mb-3 text-sm font-medium text-zinc-300">已删除链接</h3>
-          <div class="overflow-x-auto rounded-lg border border-white/10">
+          <h3 class="mb-3 text-sm font-medium text-[var(--color-fg-muted)]">已删除链接</h3>
+          <div class="glass-surface overflow-x-auto">
             <table class="min-w-full text-left text-sm">
-              <thead class="border-b border-white/10 bg-zinc-900/80 text-zinc-400">
+              <thead class="border-b border-[var(--color-border)] bg-[var(--glass-panel-bg-strong)] text-[var(--color-fg-muted)]">
                 <tr>
                   <th class="px-3 py-3 font-medium">名称</th>
                   <th class="px-3 py-3 font-medium">分类</th>
@@ -592,13 +592,13 @@ onMounted(() => {
                 <tr
                   v-for="link in trashedLinks"
                   :key="link.id"
-                  class="border-b border-white/5 text-zinc-200"
+                  class="border-b border-[var(--color-border)] text-[var(--color-fg)]"
                 >
                   <td class="px-3 py-3">
-                    <div class="font-medium text-zinc-100">{{ link.name }}</div>
-                    <div class="text-xs text-zinc-500">{{ link.url }}</div>
+                    <div class="font-medium text-[var(--color-fg)]">{{ link.name }}</div>
+                    <div class="text-xs text-[var(--color-fg)]0">{{ link.url }}</div>
                   </td>
-                  <td class="px-3 py-3 text-zinc-400">
+                  <td class="px-3 py-3 text-[var(--color-fg-muted)]">
                     {{ link.categoryName }}
                     <span
                       v-if="link.categoryStatus !== 'ACTIVE'"
@@ -609,7 +609,7 @@ onMounted(() => {
                   </td>
                   <td class="px-3 py-3">
                     <button
-                      class="text-teal-300 hover:underline disabled:cursor-not-allowed disabled:opacity-40"
+                      class="text-[var(--color-accent)] hover:underline disabled:cursor-not-allowed disabled:opacity-40"
                       type="button"
                       :disabled="link.categoryStatus !== 'ACTIVE'"
                       @click="restoreLinkItem(link)"
@@ -619,7 +619,7 @@ onMounted(() => {
                   </td>
                 </tr>
                 <tr v-if="trashedLinks.length === 0">
-                  <td colspan="3" class="px-3 py-6 text-center text-zinc-500">暂无已删除链接</td>
+                  <td colspan="3" class="px-3 py-6 text-center text-[var(--color-fg)]0">暂无已删除链接</td>
                 </tr>
               </tbody>
             </table>

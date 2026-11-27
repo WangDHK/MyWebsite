@@ -14,6 +14,13 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 12MB
+      max-request-size: 12MB
+      # Stage multipart bodies under the same ephemeral tools dir (purged after retentionHours).
+      location: ${TOOLS_UPLOAD_DIR:./data/tools-uploads}
+      file-size-threshold: 0
 
 server:
   port: 8080
@@ -26,3 +33,13 @@ app:
   admin:
     bootstrap-username: ${ADMIN_USERNAME:admin}
     bootstrap-password: ${ADMIN_PASSWORD:123456}
+  purchase-ocr:
+    # Use PURCHASE_OCR_API_KEY only (do not fall back to a possibly stale DASHSCOPE_API_KEY in the OS env).
+    api-key: ${PURCHASE_OCR_API_KEY:}
+    base-url: ${PURCHASE_OCR_BASE_URL:https://cn-beijing.maas.qianwenaiapi.com/api/v1}
+    model: ${PURCHASE_OCR_MODEL:qwen3.8-flash}
+    provider: ${PURCHASE_OCR_PROVIDER:dashscope}
+  tools-upload:
+    # Ephemeral public-tool uploads; deleted after use and purged by scheduler.
+    dir: ${TOOLS_UPLOAD_DIR:./data/tools-uploads}
+    retention-hours: ${TOOLS_UPLOAD_RETENTION_HOURS:24}

@@ -1,0 +1,10 @@
+# Copy to /etc/caddy/Caddyfile and replace the hostname.
+# Requires: compose nginx listening on 127.0.0.1:8088 (HTTP_PORT=8088).
+#
+#   sudo cp docs/ops/caddy.Caddyfile.example /etc/caddy/Caddyfile
+#   sudo systemctl enable --now caddy
+
+your.domain {
+	encode gzip
+	reverse_proxy 127.0.0.1:8088
+}

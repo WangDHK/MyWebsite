@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/modules/auth/stores/auth'
 import { fetchAbout } from '@/modules/about/services/aboutService'
 import type { AboutProfile } from '@/modules/about/types/about'
 
+const { t } = useI18n()
 const authStore = useAuthStore()
 const profile = ref<AboutProfile | null>(null)
 const loading = ref(false)
@@ -27,16 +29,16 @@ onMounted(async () => {
   <section class="page-shell">
     <div class="page-header">
       <div>
-        <p class="page-kicker">About</p>
-        <h1 class="page-title">关于我</h1>
-        <p class="page-lead">个人介绍与联系方式，数据来自 MySQL。</p>
+        <p class="page-kicker">{{ t('pages.about.kicker') }}</p>
+        <h1 class="page-title">{{ t('pages.about.title') }}</h1>
+        <p class="page-lead">{{ t('pages.about.lead') }}</p>
       </div>
       <RouterLink v-if="authStore.isLoggedIn" to="/about/admin" class="page-admin-link">
-        编辑资料
+        {{ t('common.editProfile') }}
       </RouterLink>
     </div>
 
-    <div v-if="loading" class="state-box">加载中…</div>
+    <div v-if="loading" class="state-box">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="state-box state-box-error">{{ error }}</div>
 
     <article v-else-if="profile" class="space-y-6">

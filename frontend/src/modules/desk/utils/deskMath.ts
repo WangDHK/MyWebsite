@@ -1,3 +1,5 @@
+import { platformComingSoon } from '@/config/comingSoon'
+
 export const deskModuleShortcuts = [
   { title: 'Navigation', description: '分类导航与常用链接', to: '/navigation' },
   { title: 'Projects', description: '个人项目与作品', to: '/projects' },
@@ -9,17 +11,11 @@ export const deskModuleShortcuts = [
   { title: 'About', description: '关于我', to: '/about' },
 ] as const
 
-/** Desk placeholders for not-yet-shipped capabilities. */
-export const deskComingSoon = [
-  {
-    title: 'Calendar events',
-    description: '月历将可挂真实日程（当前仅 UI）。',
-  },
-  {
-    title: 'Quick capture',
-    description: '快速记一条备忘（登录后写入）。',
-  },
-] as const
+/** Desk placeholders — shared copy with Home bottom cards. */
+export const deskComingSoon = platformComingSoon.filter(
+  (item) =>
+    item.titleKey === 'comingSoon.calendarTitle' || item.titleKey === 'comingSoon.captureTitle',
+)
 
 export const DESK_RECENT_NOTES_LIMIT = 5
 

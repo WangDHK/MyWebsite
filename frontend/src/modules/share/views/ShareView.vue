@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/modules/auth/stores/auth'
 import { fetchShares } from '@/modules/share/services/shareService'
 import type { ShareItem } from '@/modules/share/types/share'
 
+const { t } = useI18n()
 const authStore = useAuthStore()
 const shares = ref<ShareItem[]>([])
 const loading = ref(false)
@@ -27,16 +29,16 @@ onMounted(async () => {
   <section class="page-shell">
     <div class="page-header">
       <div>
-        <p class="page-kicker">Share</p>
-        <h1 class="page-title">分享</h1>
-        <p class="page-lead">公开只读列表。对外推荐的链接与短评。</p>
+        <p class="page-kicker">{{ t('pages.share.kicker') }}</p>
+        <h1 class="page-title">{{ t('pages.share.title') }}</h1>
+        <p class="page-lead">{{ t('pages.share.lead') }}</p>
       </div>
       <RouterLink v-if="authStore.isLoggedIn" to="/share/admin" class="page-admin-link">
-        管理分享
+        {{ t('common.manageLink') }}
       </RouterLink>
     </div>
 
-    <div v-if="loading" class="state-box">加载中…</div>
+    <div v-if="loading" class="state-box">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="state-box state-box-error">{{ error }}</div>
 
     <ul v-else class="space-y-4">
